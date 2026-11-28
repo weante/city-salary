@@ -2432,8 +2432,8 @@ eq('柳州医保单位8.0%', A.CITIES.liuz.med.comp, 0.08);
 eq('北海社基数下限4204.8', A.CITIES.bh.pension.min, 4204.8);
 eq('北海社基数上限21024', A.CITIES.bh.pension.max, 21024);
 eq('北海note含桂人社发2026-32号', A.CITIES.bh.note.includes('桂人社发〔2026〕32号'), true);
-eq('北海医保单位6.5%暂不改', A.CITIES.bh.med.comp, 0.065);
-eq('北海warn保留', A.CITIES.bh.warn, true);
+eq('北海医保单位6.35%（2026-11-01起统账结合5.85%＋生育0.5%）', A.CITIES.bh.med.comp, 0.0635);
+eq('北海warn已清（2026-10-31 通知逐字坐实）', A.CITIES.bh.warn, undefined);
 eq('邯郸医保单位8%', A.CITIES.hd.med.comp, 0.08);
 eq('邯郸医保个人2%', A.CITIES.hd.med.emp, 0.02);
 eq('邯郸社基数下限4076', A.CITIES.hd.pension.min, 4076);
@@ -2564,39 +2564,65 @@ eq('陕西医保基数复用社保（无独立下限比例字段）', A.CITIES.x
 eq('防城港·医保单位费率6.5%', A.CITIES.fcg.med.comp, 0.065);
 eq('防城港·算式自校验 6% + 0.5%(生育) = 6.5%', 0.06 + 0.005, 0.065);
 eq('防城港·note引防医保发〔2024〕20号', A.CITIES.fcg.note.includes('防医保发〔2024〕20号'), true);
-eq('防城港·warn已新增', A.CITIES.fcg.warn, true);
+eq('防城港·warn已清（防医保发〔2024〕20号逐字）', A.CITIES.fcg.warn, undefined);
 eq('防城港·note记机关事业生育0.4%与企业0.5%的口径差', A.CITIES.fcg.note.includes('0.4%'), true);
 eq('玉林·医保单位费率6.5%（原6%漏算生育0.5%）', A.CITIES.yuln.med.comp, 0.065);
 eq('玉林·算式自校验 6% + 0.5%(生育) = 6.5%', 0.06 + 0.005, 0.065);
 eq('玉林·note引玉市医保发〔2025〕10号（基本医保）', A.CITIES.yuln.note.includes('玉市医保发〔2025〕10号'), true);
 eq('玉林·note引玉市医保发〔2023〕17号（生育）', A.CITIES.yuln.note.includes('玉市医保发〔2023〕17号'), true);
-eq('玉林·warn已新增', A.CITIES.yuln.warn, true);
+eq('玉林·warn已清（两件市级文件相加）', A.CITIES.yuln.warn, undefined);
 eq('玉林·社基数不变4204.8', A.CITIES.yuln.pension.min, 4204.8);
 eq('桂林·医保单位费率7.3%（含生育0.5%）不变', A.CITIES.gl.med.comp, 0.073);
 eq('桂林·算式自校验 7.3% - 0.5%(生育) = 6.8%', Math.round((0.073 - 0.005) * 10000) / 10000, 0.068);
 eq('桂林·机关事业7.2％已在note记录（全角百分号）', A.CITIES.gl.note.includes('7.2％'), true);
 eq('桂林·大额固定额字段已移除（0.2%比例型不可建模，默认0）', A.CITIES.gl.medFixEmp, 0);
-eq('桂林·warn已新增', A.CITIES.gl.warn, true);
+eq('桂林·warn已清（市政规〔2025〕19号第十四条逐字）', A.CITIES.gl.warn, undefined);
 eq('桂林·note引市政规〔2025〕19号', A.CITIES.gl.note.includes('市政规〔2025〕19号'), true);
 eq('桂林·note记第四十七条0.2%比例型', A.CITIES.gl.note.includes('第四十七条'), true);
-eq('桂林·note保留7.15%表述的更正说明', A.CITIES.gl.note.includes('7.15%'), true);
-eq('桂林·note记7.15%已删除', A.CITIES.gl.note.includes('已删除'), true);
-eq('桂林·note保留长护表述的更正说明', A.CITIES.gl.note.includes('长护'), true);
+eq('桂林·note记2027-01-01起7.15%（市政规〔2026〕11号）', A.CITIES.gl.note.includes('7.15%'), true);
+eq('桂林·note记2027-01-01生效日', A.CITIES.gl.note.includes('2027-01-01起'), true);
+eq('桂林·note记长护0.15%不计入medComp', A.CITIES.gl.note.includes('长护0.15%'), true);
 eq('广西14市医保单位费率均在6%~9%合理区间', (function () {
   var ks = ['nn', 'liuz', 'gl', 'wuz', 'bh', 'fcg', 'qinz', 'gg', 'yuln', 'bais', 'hezh', 'hech', 'lb', 'chz'];
   for (var i = 0; i < ks.length; i++) { var v = A.CITIES[ks[i]].med.comp; if (!(v >= 0.06 && v <= 0.09)) return false; }
   return true;
 })(), true);
-eq('广西14市企业口径均含生育0.5%（无低于6.5%的合计值）', (function () {
+eq('广西14市企业口径均含生育0.5%（北海2026-11-01下调后最低6.35%）', (function () {
   var ks = ['nn', 'liuz', 'gl', 'wuz', 'bh', 'fcg', 'qinz', 'gg', 'yuln', 'bais', 'hezh', 'hech', 'lb', 'chz'];
-  for (var i = 0; i < ks.length; i++) { if (A.CITIES[ks[i]].med.comp < 0.065) return false; }
+  for (var i = 0; i < ks.length; i++) { if (A.CITIES[ks[i]].med.comp < 0.0635) return false; }
   return true;
 })(), true);
 eq('南宁·医保单位费率6.5%（含生育0.5%）不变', A.CITIES.nn.med.comp, 0.065);
-eq('北海·医保单位费率6.5%不变', A.CITIES.bh.med.comp, 0.065);
-eq('柳州·柳政办〔2015〕50号查无此文→新增warn', A.CITIES.liuz.warn, true);
-eq('柳州·note记文号查无此文', A.CITIES.liuz.note.includes('查无此文'), true);
+eq('北海·医保单位费率6.35%（原6.5%已按2026-11-01新件改）', A.CITIES.bh.med.comp, 0.0635);
+eq('柳州·柳政办〔2015〕50号已取到原文→清warn', A.CITIES.liuz.warn, undefined);
+eq('柳州·note记该文位于医保局医疗保险待遇子栏目', A.CITIES.liuz.note.includes('医疗保险待遇'), true);
 eq('柳州·医保单位费率8.0%保留不动', A.CITIES.liuz.med.comp, 0.08);
+
+/* ===== 广西剩余 8 城 · 第一百一十九批 2026-11-28 =====
+   清 warn 6 城（柳州/桂林/北海/钦州/玉林/防城港），保留 2 城（梧州数据反推、来宾无市级费率件）
+   改值 1 处：北海 0.065 → 0.0635（2026-11-01 起统账结合单位 6%→5.85%，叠加生育 0.5%）
+   北海新增长护险 0.3%（单位/个人各 0.15%）→ ltc:{emp:.0015,comp:.0015}
+   桂林 2027-01-01 起 7.3%→7.15% + 长护 0.15%（市政规〔2026〕11号），届时单位合计仍 7.5% */
+eq('广西·清warn 6城均无 warn 标记', ['liuz', 'gl', 'bh', 'fcg', 'qinz', 'yuln'].filter(function (k) { return A.CITIES[k].warn === true; }).length, 0);
+eq('广西·保留warn 2城仍标 warn', ['wuz', 'lb'].filter(function (k) { return A.CITIES[k].warn === true; }).length, 2);
+eq('广西·全自治区 warn 仅剩 2 城', Object.keys(A.CITIES).filter(function (k) { return A.CITIES[k].region === '广西' && A.CITIES[k].warn; }).length, 2);
+eq('北海·warn已清', A.CITIES.bh.warn, undefined);
+eq('北海·长护险个人0.15%', A.CITIES.bh.ltc && A.CITIES.bh.ltc.emp, 0.0015);
+eq('北海·长护险单位0.15%', A.CITIES.bh.ltc && A.CITIES.bh.ltc.comp, 0.0015);
+eq('北海·算式自校验 5.85%+0.5%=6.35%', Math.round((0.0585 + 0.005) * 10000) / 10000, 0.0635);
+eq('北海·note引2026-10-31通知', A.CITIES.bh.note.includes('2026-10-31'), true);
+eq('北海·note记长护单独征缴不入medComp', A.CITIES.bh.note.includes('0.15%'), true);
+eq('钦州·note改引桂人社发〔2014〕6号', A.CITIES.qinz.note.includes('桂人社发〔2014〕6号'), true);
+eq('钦州·note记北部湾经济区统一费率', A.CITIES.qinz.note.includes('北部湾'), true);
+eq('钦州·note不再引电子税务局知识库', A.CITIES.qinz.note.includes('W230922001816063'), true);
+eq('防城港·note引防医保发〔2024〕20号', A.CITIES.fcg.note.includes('防医保发〔2024〕20号'), true);
+eq('玉林·note记降费链条10%→9%→8%', A.CITIES.yuln.note.includes('玉市医保发〔2024〕2号'), true);
+eq('柳州·note记机关事业7.9%', A.CITIES.liuz.note.includes('7.9%'), true);
+eq('柳州·note记柳社保发〔2019〕42号', A.CITIES.liuz.note.includes('柳社保发〔2019〕42号'), true);
+eq('桂林·note记大额0.2%不并入', A.CITIES.gl.note.includes('0.2%'), true);
+eq('梧州·保留warn理由为数据反推', A.CITIES.wuz.note.includes('推算'), true);
+eq('来宾·note记桂医保发2026-22号仅区本级', A.CITIES.lb.note.includes('自治区本级'), true);
+eq('来宾·note记数值巧合警示', A.CITIES.lb.note.includes('巧合'), true);
 
 /* ===== 广西 6 市 B 类医保费率逐字坐实（2026-11-25，第一百一十一批）=====
  * 5 市清 warn：贵港 贵医保规〔2022〕1号、贺州 贺政发〔2010〕70号+贺政办发〔2023〕44号、
@@ -2623,9 +2649,9 @@ eq('广西·来宾医保费率无市级件→保留warn与7%估算', A.CITIES.lb
 eq('广西·来宾note引来公积金〔2026〕5号', A.CITIES.lb.note.includes('来公积金〔2026〕5号'), true);
 eq('广西·贵港公积金文号更新为贵金管字〔2026〕6号', A.CITIES.gg.note.includes('贵金管字〔2026〕6号'), true);
 eq('广西·百色公积金文号更新为百金管委〔2026〕3号', A.CITIES.bais.note.includes('百金管委〔2026〕3号'), true);
-eq('广西14市企业口径均含生育（无低于6.5%的合计值，复核）', (function () {
+eq('广西14市企业口径均含生育（复核：北海下调后最低6.35%）', (function () {
   var ks = ['nn', 'liuz', 'gl', 'wuz', 'bh', 'fcg', 'qinz', 'gg', 'yuln', 'bais', 'hezh', 'hech', 'lb', 'chz'];
-  for (var i = 0; i < ks.length; i++) { if (A.CITIES[ks[i]].med.comp < 0.065) return false; }
+  for (var i = 0; i < ks.length; i++) { if (A.CITIES[ks[i]].med.comp < 0.0635) return false; }
   return true;
 })(), true);
 
@@ -4604,7 +4630,7 @@ section('23. 337 城数值自洽性审计与 P8 巡检工具契约');
 
   // 五、warn 集合与 dataYear 分布
   const warnC = K.filter(k => A.CITIES[k].warn);
-  eq('warn 城 151 个', warnC.length, 151);
+  eq('warn 城 145 个', warnC.length, 145);
   const dy = {};
   K.forEach(k => { dy[A.CITIES[k].dataYear] = (dy[A.CITIES[k].dataYear] || 0) + 1; });
   eq('dataYear 分布 2025-2026:30 / 2026:294 / 2025:13（江西 11 市 2026-11-27 转 2026 年度）',
