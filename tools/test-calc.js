@@ -2826,7 +2826,7 @@ eq('定西·算式自校验 91910÷12 向下取整 = 7659', Math.floor(91910 / 1
 eq('定西·算式自校验 7659×3 = 22977', 7659 * 3, 22977);
 eq('定西·note引用定市公积金函〔2026〕18号', A.CITIES.dx.note.includes('定市公积金函〔2026〕18号'), true);
 eq('定西·note写明执行期为自然年2026-01-01至2026-12-31（非7月起）', A.CITIES.dx.note.includes('2026-01-01至2026-12-31'), true);
-eq('定西·note保留2026-04-07无文号件并记录其上限待定口径', A.CITIES.dx.note.includes('待统计部门发布后按新标准执行'), true);
+eq('定西·note 记 2026-04-07 无文号通知载同一口径', A.CITIES.dx.note.includes('2026-04-07'), true);
 eq('定西·社保基数不变 4526~22626', A.CITIES.dx.pension.min + '~' + A.CITIES.dx.pension.max, '4526~22626');
 
 // ===== 2026-10-15 · 新疆 13 地州公积金 2026 年度市级一手件入 note（数值不变）=====
@@ -2978,35 +2978,42 @@ eq('西藏 日喀则/那曲/阿里 warn 保留（无一手件）', A.CITIES.rkz.
 /* 报告：REPORT_round53_gansu_gjj.md。改值 0 城：白银/陇南 取到 2026 年度市级一手件且与现值零偏差；
    天水/庆阳/临夏/金昌/酒泉 五城 2026 年度件在中心全部公开栏目里都不存在（临夏的州办法反证该通知应当存在）。 */
 eq('甘肃·白银 2026 年度件零偏差 2200~25059', A.CITIES.by.hf.min === 2200 && A.CITIES.by.hf.max === 25059, true);
-eq('甘肃·白银 note 含官方域名 baiyin.gov.cn', A.CITIES.by.note.indexOf('baiyin.gov.cn') >= 0, true);
+eq('甘肃·白银 note 记 2026-06-01 落款的本市通知', A.CITIES.by.note.indexOf('2026-06-01') >= 0, true);
 eq('甘肃·白银 上限 8353×3=25059 同件双数自校验', 8353 * 3 === 25059, true);
 eq('甘肃·白银 月缴存额上限单方 round(25059×12%)=3007', Math.round(25059 * 0.12), 3007);
 eq('甘肃·白银 月缴存额下限单方 round(2200×5%)=110', Math.round(2200 * 0.05), 110);
 eq('甘肃·陇南 2026 年度件零偏差 2130~23301', A.CITIES.ln.hf.min === 2130 && A.CITIES.ln.hf.max === 23301, true);
-eq('甘肃·陇南 note 含官方域名 longnan.gov.cn', A.CITIES.ln.note.indexOf('longnan.gov.cn') >= 0, true);
+eq('甘肃·陇南 note 记索引号 126226007565710650', A.CITIES.ln.note.indexOf('126226007565710650') >= 0, true);
 eq('甘肃·陇南 上限三数自校验 93211÷12→7767、7767×3=23301', Math.floor(93211 / 12) === 7767 && 7767 * 3 === 23301, true);
 eq('甘肃·陇南 月缴存额上限 round(23301×12%)×2=5592', Math.round(23301 * 0.12) * 2, 5592);
 eq('甘肃·陇南 月缴存额下限 round(2130×5%)×2=214（必须 half-up）', Math.round(2130 * 0.05) * 2, 214);
 eq('甘肃·陇南 下限取整判别点：floor 会得 212（错）', Math.floor(2130 * 0.05) * 2, 212);
 eq('甘肃·陇南 下限取整判别点：先乘10%再取整会得 213×2=426（错）', Math.floor(2130 * 0.10) * 2, 426);
-eq('甘肃·天水 无 2026 年度件 → 新增 warn', A.CITIES.tshui.warn === true, true);
-eq('甘肃·天水 note 记录 2025 年度件上限 21429 与 85715 基准', A.CITIES.tshui.note.indexOf('21429') >= 0 && A.CITIES.tshui.note.indexOf('85715') >= 0, true);
+eq('甘肃·天水 已取到 2026-06-29 中心通知 → 已清 warn', A.CITIES.tshui.warn === undefined, true);
+eq('甘肃·天水 note 记 93146 与上限 23287', A.CITIES.tshui.note.indexOf('93146') >= 0 && A.CITIES.tshui.note.indexOf('23287') >= 0, true);
+eq('甘肃·天水 上限自校验 round(93146÷12×3)=23287', Math.round(93146 / 12 * 3), 23287);
 eq('甘肃·天水 现值 2130~23287 未变', A.CITIES.tshui.hf.min === 2130 && A.CITIES.tshui.hf.max === 23287, true);
 eq('甘肃·天水 2025 年度件取整自校验 85715÷12→7143、7143×3=21429、round(1910×5%)=96、round(1850×5%)=93', Math.round(85715 / 12) === 7143 && 7143 * 3 === 21429 && Math.round(1910 * 0.05) === 96 && Math.round(1850 * 0.05) === 93, true);
-eq('甘肃·庆阳 现值 1910~27275 就是已届满的 2025 年度值 → 新增 warn', A.CITIES.qingy.warn === true && A.CITIES.qingy.hf.min === 1910 && A.CITIES.qingy.hf.max === 27275, true);
-eq('甘肃·庆阳 note 含真域 zgqingyang.gov.cn', A.CITIES.qingy.note.indexOf('zgqingyang.gov.cn') >= 0, true);
+eq('甘肃·庆阳 上限仍为已届满的 2025 年度值 27275 → warn 保留', A.CITIES.qingy.warn === true && A.CITIES.qingy.hf.max === 27275, true);
+eq('甘肃·庆阳 下限按甘政办发〔2025〕71号一类档 1910→2200', A.CITIES.qingy.hf.min, 2200);
+eq('甘肃·庆阳 note 记通知公告 43 条与 2026 年仅 3 条非基数件', A.CITIES.qingy.note.indexOf('43条') >= 0 && A.CITIES.qingy.note.indexOf('2026年仅3条') >= 0, true);
 eq('甘肃·庆阳 2025 年度件取整自校验 109102÷12→9091、9091×3=27273≠27275 故不作自校验', Math.round(109102 / 12) * 3 !== 27275, true);
-eq('甘肃·临夏 2026 年度公积金 2130~23112（2026-07-01 起执行） → warn 保留', A.CITIES.lx.warn === true && A.CITIES.lx.hf.min === 2130 && A.CITIES.lx.hf.max === 23112, true);
-eq('甘肃·临夏 note 含年度报告域名 linxia.gov.cn', A.CITIES.lx.note.indexOf('linxia.gov.cn') >= 0, true);
-eq('甘肃·临夏 note 记 2026-07-01 起执行与下限分档', A.CITIES.lx.note.indexOf('2026-07-01 起执行') >= 0, true);
-eq('甘肃·金昌 无任何缴存基数件 → warn 保留', A.CITIES.jc.warn === true && A.CITIES.jc.hf.min === 2020 && A.CITIES.jc.hf.max === 26166, true);
-eq('甘肃·金昌 note 含真域 jcs.gov.cn 与已失效的 jzgjj.gov.cn', A.CITIES.jc.note.indexOf('jcs.gov.cn') >= 0 && A.CITIES.jc.note.indexOf('jzgjj.gov.cn') >= 0, true);
-eq('甘肃·金昌 note 记三个管理办法均为征求意见稿故排除', A.CITIES.jc.note.indexOf('征求意见稿') >= 0, true);
+eq('甘肃·临夏 2026 年度公积金 2130~23112 → warn 保留', A.CITIES.lx.warn === true && A.CITIES.lx.hf.min === 2130 && A.CITIES.lx.hf.max === 23112, true);
+eq('甘肃·临夏 note 记仅见中心微信公众号通知、门户与政务网未见正文', A.CITIES.lx.note.indexOf('微信公众号通知') >= 0 && A.CITIES.lx.note.indexOf('均未见正文') >= 0, true);
+eq('甘肃·临夏 note 记执行期 2026-07-01 至 2027-06-30 与下限分档', A.CITIES.lx.note.indexOf('执行2026-07-01至2027-06-30') >= 0 && A.CITIES.lx.note.indexOf('其余7县2080') >= 0, true);
+eq('甘肃·金昌 2026 年度缴存基数通知未公布 → warn 保留', A.CITIES.jc.warn === true && A.CITIES.jc.hf.max === 26166, true);
+eq('甘肃·金昌 下限按最低工资规则 2020→2200（金川区一类）', A.CITIES.jc.hf.min, 2200);
+eq('甘肃·金昌 note 记规则件金公积金发〔2026〕6号与通知未公布', A.CITIES.jc.note.indexOf('金公积金发〔2026〕6号') >= 0 && A.CITIES.jc.note.indexOf('2026年度缴存基数通知未公布') >= 0, true);
+eq('甘肃·金昌 医保 7.8% 含生育0.3% 依金政办发〔2026〕71号第八条', A.CITIES.jc.med.comp === 0.078 && A.CITIES.jc.note.indexOf('金政办发〔2026〕71号第八条') >= 0, true);
 eq('甘肃·酒泉 下限2200（一类地区最低工资）/上限26246.49 → warn 保留', A.CITIES.jiuq.warn === true && A.CITIES.jiuq.hf.min === 2200 && A.CITIES.jiuq.hf.max === 26246.49, true);
-eq('甘肃·酒泉 note 含真子域 jiuquan.gov.cn', A.CITIES.jiuq.note.indexOf('gjj.jiuquan.gov.cn') >= 0, true);
-eq('甘肃·金昌2020/酒泉2200/庆阳1910/天水2130 分属甘政发〔2023〕83号（已取代）与甘政办发〔2025〕71号两套口径', A.CITIES.jc.hf.min === 2020 && A.CITIES.jiuq.hf.min === 2200 && A.CITIES.qingy.hf.min === 1910 && A.CITIES.tshui.hf.min === 2130 && A.CITIES.by.hf.min === 2200 && A.CITIES.ln.hf.min === 2130, true);
+eq('甘肃·酒泉 note 记 2025 年度件明文 2026-06-30 废止', A.CITIES.jiuq.note.indexOf('2026-06-30废止') >= 0, true);
+eq('甘肃·酒泉 医保 8%＝6.5%+1%+0.5% 依酒政办发〔2021〕162号', A.CITIES.jiuq.med.comp === 0.08 && A.CITIES.jiuq.note.indexOf('酒政办发〔2021〕162号') >= 0, true);
+eq('甘肃·14 城医保基数统一 4403~22014（甘医保发〔2025〕68号，锚 7338）', ['lzh','jyg','jc','by','tshui','ww','zyq','pl','jiuq','qingy','dx','ln','lx','gn'].every(function(k){ return A.CITIES[k].med.min === 4403 && A.CITIES[k].med.max === 22014; }), true);
+eq('甘肃·医保基数与三险基数分属两个基准 7338 与 7542', 7338 * 3 === 22014 && Math.ceil(7338 * 0.6) === 4403 && 7542 * 3 === 22626 && Math.ceil(7542 * 0.6) === 4526, true);
+eq('甘肃·嘉峪关公积金 2200~28026 依 2026 年 34 号图片件 9342×3', A.CITIES.jyg.hf.max === 28026 && 9342 * 3 === 28026, true);
+eq('甘肃·嘉峪关/天水/定西三城已清 warn', A.CITIES.jyg.warn === undefined && A.CITIES.tshui.warn === undefined && A.CITIES.dx.warn === undefined, true);
+eq('甘肃·四城 warn 保留（金昌/临夏/庆阳/酒泉）', A.CITIES.jc.warn === true && A.CITIES.lx.warn === true && A.CITIES.qingy.warn === true && A.CITIES.jiuq.warn === true, true);
 eq('甘肃·白银与陇南无 warn（已取到 2026 年度一手件）', A.CITIES.by.warn === undefined && A.CITIES.ln.warn === undefined, true);
-eq('甘肃·五城 warn 全部落地', A.CITIES.tshui.warn === true && A.CITIES.qingy.warn === true && A.CITIES.jiuq.warn === true && A.CITIES.lx.warn === true && A.CITIES.jc.warn === true, true);
 
 /* ---------------- 西宁公积金渠道穷举 + 辽宁 subagent 崩溃（2026-10-15）---------------- */
 eq('西宁 公积金现值 2080~31995 未改动', A.CITIES.xining.hf.min === 2080 && A.CITIES.xining.hf.max === 31995, true);
@@ -3164,7 +3171,7 @@ ok('辽宁块头已记 辽医保规〔2025〕2号 正本 PDF 与「7%~8% 是基�
 
 
 
-eq('定西·warn 保留', A.CITIES.dx.warn, true);
+eq('定西·已清 warn（2026 年度公积金一手件 + 医保费率件齐备）', A.CITIES.dx.warn === undefined, true);
 
 eq('沧州·公积金2380~25581零偏差', A.CITIES.cangz.hf.min + '~' + A.CITIES.cangz.hf.max, '2380~25581');
 eq('沧州·算式自校验 8527×3 = 25581', 8527 * 3, 25581);
@@ -4722,8 +4729,8 @@ section('23. 337 城数值自洽性审计与 P8 巡检工具契约');
     else injOther.push(k);
   });
   eq('inj 非 0/0 的城共 316 个（广东 21 市走工资总额制，其余走统一基数制）', injNZ, 316);
-  eq('inj 区间与 med 相同的城 259 个（四川 4 城 + 陕西 7 城医保基数市级化后脱离统一基数）', injMed, 259);
-  eq('inj 区间与 unemp 相同的城 57 个', injUnemp, 57);
+  eq('inj 区间与 med 相同的城 247 个（四川 4 城 + 陕西 7 城 + 甘肃 12 城医保基数脱离三险口径）', injMed, 247);
+  eq('inj 区间与 unemp 相同的城 69 个（甘肃 12 城医保基数下调后与三险口径分离）', injUnemp, 69);
   eq('inj 区间与 med/unemp 均不同的城 0 个', injOther.length, 0);
 
   // 三、injSpecial 只覆盖广东 21 市且取值唯一
@@ -4756,7 +4763,7 @@ section('23. 337 城数值自洽性审计与 P8 巡检工具契约');
 
   // 五、warn 集合与 dataYear 分布
   const warnC = K.filter(k => A.CITIES[k].warn);
-eq('warn 城 121 个', warnC.length, 121);
+eq('warn 城 118 个', warnC.length, 118);
   const dy = {};
   K.forEach(k => { dy[A.CITIES[k].dataYear] = (dy[A.CITIES[k].dataYear] || 0) + 1; });
   eq('dataYear 分布 2025-2026:30 / 2026:294 / 2025:13（江西 11 市 2026-11-27 转 2026 年度）',
