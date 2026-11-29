@@ -770,7 +770,7 @@ eq('曲靖·上限算式自校验 8631×3', 8631 * 3, A.CITIES.quj.hf.max);
 eq('曲靖·月缴存额下限算式自校验 2020×5%×2', 2020 * 0.05 * 2, 202);
 eq('曲靖·5县下限1870向上进位算式自校验（仅旁证，不参与计算）', 1870 * 0.05, 93.5);
 eq('大理·公积金下限2120（州中心2026-08-31件，云人社发〔2026〕9号二类）', A.CITIES.dali.hf.min, 2120);
-eq('大理·公积金上限26904（2026-07-01~2027-06-30 官方件）', A.CITIES.dali.hf.max, 26904);
+eq('大理·公积金上限26454（2026-07-01~2027-06-30 官方件暂按2024年上限）', A.CITIES.dali.hf.max, 26454);
 eq('大理·warn 仍为 true（上限件未取得）', A.CITIES.dali.warn, true);
 eq('朔州·公积金下限2150（朔城区/平鲁区，朔州市公积金中心2026-07-13件）', A.CITIES.shuoz.hf.min, 2150);
 eq('朔州·公积金上限25044（上一年度职工月平均工资×3）', A.CITIES.shuoz.hf.max, 25044);
@@ -1407,7 +1407,7 @@ eq('红河·9005.33×3=27015.99取整=27016', Math.round(9005.33 * 3), 27016);
 eq('红河·27016×24%=6483.84向下取整=6483（官网月缴存额上限）', Math.floor(27016 * 0.24), 6483);
 eq('红河·官网月缴存额下限202=2020×10%', 2020 * 0.1, 202);
 eq('红河·三类下限187=1870×10%（云人社发〔2025〕32号旧档）', 1870 * 0.1, 187);
-eq('红河·warn 保留（医保单位费率两个口径未确认）', A.CITIES.hongh.warn, true);
+eq('红河·warn 已清（7%单险与公积金27016均有官方件原文）', A.CITIES.hongh.warn, undefined);
 /* 平凉 平凉市住房公积金管理中心 2026-06-30 通知 http://gjj.pingliang.gov.cn/xwdt/tzgg/art/2026/art_257f27b9500e471fa5b3947350d75d9e.html
    官网原文「缴存基数上限为28342元/月」「崆峒区和平凉工业园区为2200元/月，华亭市和崇信县为2130元/月，静宁县、泾川县、灵台县和庄浪县为2080元/月」
    「2026年度全市住房公积金月缴存额上限为6802元。月缴存额下限：崆峒区/工业园区220元，华亭/崇信213元，静宁等208元」 */
@@ -1834,20 +1834,22 @@ eq('楚雄·医保单位6.8%（楚雄州医保局2023-01-03公开页）', A.CITI
 eq('楚雄·公积金2120~27208.5', A.CITIES.chux.hf.min + '~' + A.CITIES.chux.hf.max, '2120~27208.5');
 eq('楚雄·warn 已清', A.CITIES.chux.warn, undefined);
 eq('楚雄·note 记 2023-01-01 由9%调整为6.8%', A.CITIES.chux.note.indexOf('由9%调整为6.8%') >= 0, true);
-eq('德宏·医保单位合计8.5%＝基本7.5%+生育企业1.0%（两险未合并、叠加口径）', A.CITIES.deh.med.comp, 0.085);
-eq('德宏·8.5%＝0.075+0.010 自校验', Number((0.075 + 0.010).toFixed(3)), 0.085);
-eq('德宏·warn 保留（合计口径系两件叠加、公积金2026年度件未取得）', A.CITIES.deh.warn, true);
-eq('德宏·note 记第五十条把生育排除在办法之外', A.CITIES.deh.note.indexOf('生育保险制度等另有规定的从其规定') >= 0, true);
+eq('德宏·医保单位合计9.3%＝基本7.5%+企业生育1.8%（2024年度起）', A.CITIES.deh.med.comp, 0.093);
+eq('德宏·9.3%＝0.075+0.018 自校验', Number((0.075 + 0.018).toFixed(3)), 0.093);
+eq('德宏·warn 保留（2025/2026年度费率年度件原文未取得）', A.CITIES.deh.warn, true);
+eq('德宏·note 引 2024-01-31 公告 7.5% 与 1.8%', A.CITIES.deh.note.indexOf('企业单位生育保险缴费费率按1.8%执行') >= 0, true);
 eq('临沧·医保单位基准费率6%（临医保规〔2026〕1号第四条（三））', A.CITIES.linc.med.comp, 0.06);
 eq('临沧·note 记档位按结余可支付月数浮动', A.CITIES.linc.note.indexOf('累计结余可支付月数确定次年档位') >= 0, true);
-eq('临沧·warn 保留（基准费率非当年执行值，公积金上限无官方件）', A.CITIES.linc.warn, true);
-eq('怒江·医保单位7%（怒政规〔2020〕1号第八条，未载生育费率）', A.CITIES.nuj.med.comp, 0.07);
-eq('怒江·公积金撤回无源之值→1920~32107（2025年度官方件）', A.CITIES.nuj.hf.min + '~' + A.CITIES.nuj.hf.max, '1920~32107');
-eq('怒江·warn 保留', A.CITIES.nuj.warn, true);
-eq('玉溪·note 已改引玉医保规〔2025〕1号', A.CITIES.yux.note.indexOf('玉医保规〔2025〕1号') >= 0, true);
-eq('玉溪·note 记基本医疗8%无现行件、9%属倒算推断', A.CITIES.yux.note.indexOf('倒算') >= 0, true);
+eq('临沧·warn 保留（基准费率非当年执行值）', A.CITIES.linc.warn, true);
+eq('临沧·公积金上限27945→28242（2026年度官方口径）', A.CITIES.linc.hf.max, 28242);
+eq('怒江·医保单位7.7%＝基本7%+生育0.7%（泸水市医保局件）', A.CITIES.nuj.med.comp, 0.077);
+eq('怒江·7.7%＝0.070+0.007 自校验', Number((0.070 + 0.007).toFixed(3)), 0.077);
+eq('怒江·warn 保留（合计仅县级件、2026年度通知未取得）', A.CITIES.nuj.warn, true);
+eq('怒江·公积金1920~32107（32107＝月均10702.42×3）', A.CITIES.nuj.hf.min + '~' + A.CITIES.nuj.hf.max, '1920~32107');
+eq('玉溪·note 已改引 玉政办发〔2016〕55号 与 玉医保规〔2025〕1号', A.CITIES.yux.note.indexOf('玉政办发〔2016〕55号') >= 0, true);
+eq('玉溪·医保单位9%＝8%+1% 企业口径', A.CITIES.yux.med.comp, 0.09);
 eq('玉溪·公积金上限28064（玉市金发〔2026〕20号）', A.CITIES.yux.hf.max, 28064);
-eq('玉溪·warn 保留（基本医疗8%无现行件）', A.CITIES.yux.warn, true);
+eq('玉溪·warn 已清（8%与生育1%均有官方件、公积金双件齐全）', A.CITIES.yux.warn, undefined);
 eq('昭通·医保单位5%且明载不含生育（昭医保〔2022〕123号）', A.CITIES.zhaot.med.comp, 0.05);
 eq('昭通·note 记结余低于9个月时次年单位费率上调1%', A.CITIES.zhaot.note.indexOf('上调1%') >= 0, true);
 eq('昭通·warn 保留（含生育合计无官方口径、公积金2026件未取得）', A.CITIES.zhaot.warn, true);
@@ -1856,13 +1858,16 @@ eq('丽江·note 记按结余浮动6/7/8%', A.CITIES.lij.note.indexOf('8%') >= 0
 eq('丽江·公积金28584仍为已证伪占位值', A.CITIES.lij.hf.max, 28584);
 eq('丽江·warn 保留', A.CITIES.lij.warn, true);
 eq('文山·医保单位基本医疗8%（文政规〔2023〕4号第六条（二））', A.CITIES.wens.med.comp, 0.08);
-eq('文山·note 记2024年费率调整正式件未取得', A.CITIES.wens.note.indexOf('文政办发〔2024〕65号') >= 0, true);
+eq('文山·note 记意见稿有效期至2026-04-30', A.CITIES.wens.note.indexOf('2026-04-30') >= 0, true);
 eq('文山·warn 保留（含生育合计未坐实、公积金2026件未取得）', A.CITIES.wens.warn, true);
 eq('红河·医保单位7%（2024-09-01起统一）', A.CITIES.hongh.med.comp, 0.07);
-eq('红河·warn 保留（公积金上限件正文未能复核）', A.CITIES.hongh.warn, true);
-eq('大理·warn 保留（全站403阻断）', A.CITIES.dali.warn, true);
-eq('云南·12 城 warn 处置：清 3 城（保山/楚雄/迪庆）、保留 9 城', ['baosh','chux','diq'].every(function(k){return A.CITIES[k].warn === undefined;}) && ['deh','yux','zhaot','lij','wens','hongh','linc','nuj','dali'].every(function(k){return A.CITIES[k].warn === true;}), true);
-eq('云南·16 市州 warn 由 12 降至 9', ['baosh','chux','diq','deh','yux','zhaot','lij','wens','hongh','linc','nuj','dali','km','quj','pe','xsbn'].filter(function(k){return A.CITIES[k].warn === true;}).length, 9);
+eq('红河·warn 已清（7%与公积金2120~27016 均有官方件原文）', A.CITIES.hongh.warn, undefined);
+eq('红河·note 记生育企业1.5%/机关0.7%、单位合计8.5%', A.CITIES.hongh.note.indexOf('企业1.5%') >= 0, true);
+eq('大理·warn 保留（8%单险且是否含生育未直给、公积金上限为暂定值）', A.CITIES.dali.warn, true);
+eq('大理·公积金上限26904→26454（2026年度件暂按2024年上限）', A.CITIES.dali.hf.max, 26454);
+eq('大理·note 引 B19877400/2022-00001', A.CITIES.dali.note.indexOf('B19877400/2022-00001') >= 0, true);
+eq('云南·12 城 warn 处置：清 3 城（保山/楚雄/迪庆）', ['baosh','chux','diq'].every(function(k){return A.CITIES[k].warn === undefined;}), true);
+eq('云南·本批清 warn 2 城（玉溪/红河）', ['yux','hongh'].every(function(k){return A.CITIES[k].warn === undefined;}), true);
 eq('昆明·医保单位7.9%仍保留', A.CITIES.km.note.indexOf('医保单位7.9%') >= 0, true);
 // ---------- 湖北 / 河南：省级域名修正 + 市级公积金件补齐 ----------
 const _HUB = A.CITIES.wuha, _XYF = A.CITIES.xf, _KF = A.CITIES.kf, _SMX = A.CITIES.smx, _SQIU = A.CITIES.sqiu;
@@ -4685,7 +4690,7 @@ section('23. 337 城数值自洽性审计与 P8 巡检工具契约');
 
   // 五、warn 集合与 dataYear 分布
   const warnC = K.filter(k => A.CITIES[k].warn);
-  eq('warn 城 140 个', warnC.length, 140);
+eq('warn 城 138 个', warnC.length, 138);
   const dy = {};
   K.forEach(k => { dy[A.CITIES[k].dataYear] = (dy[A.CITIES[k].dataYear] || 0) + 1; });
   eq('dataYear 分布 2025-2026:30 / 2026:294 / 2025:13（江西 11 市 2026-11-27 转 2026 年度）',
