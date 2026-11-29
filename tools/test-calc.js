@@ -1247,8 +1247,10 @@ eq('江西·上饶公积金下限 1960 自洽 196/10%', A.CITIES.sr.hf.min, 1960
 eq('江西·上饶公积金上限 23085 自洽 floor(92342/12*3)', Math.floor(92342 / 12 * 3), A.CITIES.sr.hf.max);
 eq('江西·上饶月缴存额上限 5540 自洽 23085×12%×2 取整', Math.round(23085 * 0.12 * 2), 5540);
 eq('江西·景德镇公积金 1950~23000 为 2026 年度件直给值', A.CITIES.jdz.hf.min === 1950 && A.CITIES.jdz.hf.max === 23000, true);
-eq('江西·仍保留 warn 的 9 市（5 市医保基数省级暂借 + 新余/鹰潭无原文 + 吉安/宜春公积金下限缺官方比例）',
-  ['nanch', 'jdz', 'px', 'ganzh', 'fuzho', 'xinyu', 'yingt', 'jian', 'yichun'].every(function(k){return A.CITIES[k].warn === true;}), true);
+eq('江西·仍保留 warn 的 5 市（医保基数无本市 2026 年度件、现借用省级养老口径 3915~19575）',
+  ['nanch', 'jdz', 'px', 'ganzh', 'fuzho'].every(function(k){return A.CITIES[k].warn === true;}), true);
+eq('江西·已清 warn 的 6 市（医保基数与公积金比例均有本市官方件）',
+  ['jj', 'sr', 'xinyu', 'yingt', 'jian', 'yichun'].every(function(k){return A.CITIES[k].warn === undefined;}), true);
 eq('江西·11 市医保基数口径互不相同（江西特色，按各市全口径核定）',
   new Set(JX11.map(function(k){return A.CITIES[k].med.max;})).size >= 6, true);
 eq('江西·南昌/景德镇/萍乡/赣州/抚州 5 市医保基数仍为省级暂借 3915~19575',
@@ -1263,6 +1265,35 @@ eq('江西·上饶医保基数 3737~18684 由全口径 6228 按 60%/300% 核定'
   Math.round(6228 * 0.6) === 3737 && Math.round(6228 * 3) === 18684, true);
 eq('江西·11 市 note 均不出现「赣医保字〔2024〕35号」被当作费率依据的张冠李戴',
   JX11.every(function(k){var t = A.CITIES[k].note; var i = t.indexOf('赣医保字〔2024〕35号'); return i < 0 || t.indexOf('基数') >= 0;}), true);
+
+/* ===== 第一百二十批（2026-11-29）· 江西 9 市：医保基数 7 市有本市件 + 公积金比例明文补齐 + 宜春上限纠 22296 + 4 市清 warn ===== */
+eq('江西·宜春公积金上限改 22296（宜金发〔2026〕16号直给，旧值 22300 系反算）', A.CITIES.yichun.hf.max, 22296);
+eq('江西·宜春上限自洽 7432×3=22296', 7432 * 3, A.CITIES.yichun.hf.max);
+eq('江西·宜春月缴存额上限自洽 22296×12% 逐人进位 2676×2=5352（件内直给 5352）', Math.round(Math.round(22296 * 0.12) * 2), 5352);
+eq('江西·宜春下限 2100 自洽 210÷(5%×2)', Math.round(210 / (0.05 * 2)), A.CITIES.yichun.hf.min);
+eq('江西·宜春已清 warn（比例明文与上限直给均在宜金发〔2026〕16号）', A.CITIES.yichun.warn, undefined);
+eq('江西·新余医保基数 4084~20418（2025 年度现行有效件，全口径 6806）', A.CITIES.xinyu.med.min === 4084 && A.CITIES.xinyu.med.max === 20418, true);
+eq('江西·新余全口径 6806 按 60%/300% 闭合（此前记 6806.67 有 2 元不闭合属反解假象）',
+  Math.round(6806 * 0.6) === 4084 && 6806 * 3 === 20418, true);
+eq('江西·新余已清 warn（医保基数现行有效件 + 公积金比例明文）', A.CITIES.xinyu.warn, undefined);
+eq('江西·鹰潭医保基数 4110~20550（鹰医保字〔2026〕27号，全口径 6850）', A.CITIES.yingt.med.min === 4110 && A.CITIES.yingt.med.max === 20550, true);
+eq('江西·鹰潭全口径 6850 按 60%/300% 闭合', Math.round(6850 * 0.6) === 4110 && 6850 * 3 === 20550, true);
+eq('江西·鹰潭公积金 2090~24863 已坐实', A.CITIES.yingt.hf.min === 2090 && A.CITIES.yingt.hf.max === 24863, true);
+eq('江西·鹰潭已清 warn（医保与公积金均已逐字坐实）', A.CITIES.yingt.warn, undefined);
+eq('江西·吉安公积金下限 4120（比例明文见吉房金委字〔2020〕4号第十九条）', A.CITIES.jian.hf.min, 4120);
+eq('江西·吉安下限自洽 412÷(5%×2)', Math.round(412 / (0.05 * 2)), A.CITIES.jian.hf.min);
+eq('江西·吉安已清 warn（比例明文已补齐，60% 口径冲突已在 note 标注）', A.CITIES.jian.warn, undefined);
+eq('江西·吉安 note 载明比例明文出处吉房金委字〔2020〕4号', /吉房金委字〔2020〕4号/.test(A.CITIES.jian.note), true);
+eq('江西·吉安 note 标注细则第十七条 60% 口径 4800.6 与实际执行 4120 的冲突', /4800\.6/.test(A.CITIES.jian.note), true);
+eq('江西·新余 note 载明执行期无终止日（纠正「执行期已届满」旧记）', /无终止日/.test(A.CITIES.xinyu.note), true);
+eq('江西·鹰潭 note 不再写「官网不可达」「未经原文核实」', /官网不可达/.test(A.CITIES.yingt.note) === false && /未经原文核实/.test(A.CITIES.yingt.note) === false, true);
+eq('江西·宜春 note 不再写「两端均为反算」', /两端均为反算/.test(A.CITIES.yichun.note), false);
+eq('江西·保留 warn 的 5 市 note 均写明 3915~19575 属省级口径、非本市医保基数',
+  ['nanch', 'jdz', 'px', 'ganzh', 'fuzho'].every(function(k){var t = A.CITIES[k].note; return t.indexOf('3915~19575') >= 0 && (t.indexOf('省级') >= 0);}), true);
+eq('江西·9 市 note 均不含「暂按」「待核实」（H-2 不确定措辞）',
+  ['nanch', 'jdz', 'px', 'xinyu', 'yingt', 'ganzh', 'jian', 'yichun', 'fuzho'].every(function(k){var t = A.CITIES[k].note; return t.indexOf('暂按') < 0 && t.indexOf('待核实') < 0;}), true);
+eq('江西·全省 warn 由 9 城降至 5 城',
+  ['nanch', 'jdz', 'px', 'jj', 'xinyu', 'yingt', 'ganzh', 'jian', 'yichun', 'fuzho', 'sr'].filter(function(k){return A.CITIES[k].warn === true;}).length, 5);
 eq('三门峡·大额220元/年≈18.33元/月', A.CITIES.smx.medFixEmp, 18.33);
 eq('商丘·大额150元/年=12.5元/月', A.CITIES.sqiu.medFixEmp, 12.5);
 ok('南阳大额按0.6%总额、单位个人各50%即得19.56元/月', Math.round(6520*0.006/2*100)/100, A.CITIES.ny.medFixEmp);
@@ -4630,7 +4661,7 @@ section('23. 337 城数值自洽性审计与 P8 巡检工具契约');
 
   // 五、warn 集合与 dataYear 分布
   const warnC = K.filter(k => A.CITIES[k].warn);
-  eq('warn 城 145 个', warnC.length, 145);
+  eq('warn 城 141 个', warnC.length, 141);
   const dy = {};
   K.forEach(k => { dy[A.CITIES[k].dataYear] = (dy[A.CITIES[k].dataYear] || 0) + 1; });
   eq('dataYear 分布 2025-2026:30 / 2026:294 / 2025:13（江西 11 市 2026-11-27 转 2026 年度）',
