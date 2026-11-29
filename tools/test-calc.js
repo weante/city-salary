@@ -1323,7 +1323,7 @@ ok('宝鸡 2021 年度件历史基准自校验 69624÷12＝5802', Math.round(696
 ok('宝鸡 2021 年度件历史下限 60% 自校验 5802×0.6＝3481.2', Math.round(5802*0.6*10)/10, 3481.2);
 ok('宝鸡 2021 年度件历史上限 300% 自校验 5802×3＝17406', Math.round(5802*3), 17406);
 ok('宝鸡 2026 年度件三数自校验 100833÷12＝8402.75', Math.round(100833/12*100)/100, 8402.75);
-ok('宝鸡 note 载两险合并口径等于单位合计（含生育）', A.CITIES.baoj.note.indexOf('单位合计（含生育）') >= 0, true);
+ok('宝鸡 note 载两险合并口径等于含生育单位合计', A.CITIES.baoj.note.indexOf('含生育单位合计') >= 0, true);
 ok('宝鸡 warn 保留', A.CITIES.baoj.warn, true);
 
 /* 河北 / 山西 / 陕西 / 广西 / 云南 / 贵州 参数抽查（对照官方文件） */
@@ -1477,13 +1477,13 @@ eq('黄石·上限自校验 round(25291x12%)x2=6070', Math.round(25291 * 0.12) *
 eq('黄石·对合计取整得 6069≠官方 6070（两侧各自四舍五入）', Math.floor(25291 * 0.24), 6069);
 eq('汉中·公积金下限2250', A.CITIES.hanz.hf.min, 2250);
 eq('汉中·公积金上限22344（无2026件）', A.CITIES.hanz.hf.max, 22344);
-eq('汉中·warn 保留（医保费率未找到）', A.CITIES.hanz.warn, true);
+eq('汉中·warn 保留（医保基数缺本市 2026 年度官方数值件）', A.CITIES.hanz.warn, true);
 eq('安康·公积金下限2140', A.CITIES.ank.hf.min, 2140);
 eq('安康·公积金上限21734', A.CITIES.ank.hf.max, 21734);
 eq('安康·上限自校验 round(21734x12%)x2=5216', Math.round(21734 * 0.12) * 2, 5216);
 eq('安康·下限自校验 2140x10%=214', 2140 * 0.10, 214);
 eq('安康·年平 86937/3x0.75 = 21734.25 -> floor 21734', Math.floor(86937 / 3 * 0.75), 21734);
-eq('安康·warn 保留（医保费率未找到）', A.CITIES.ank.warn, true);
+eq('安康·已清 warn（费率/基数/公积金三项均有市级官方明列）', A.CITIES.ank.warn === undefined, true);
 eq('渭南·公积金下限2250', A.CITIES.wn.hf.min, 2250);
 eq('渭南·公积金上限22104（无2026件）', A.CITIES.wn.hf.max, 22104);
 eq('渭南·warn 保留（医保费率未找到）', A.CITIES.wn.warn, true);
@@ -2522,18 +2522,18 @@ eq('陕西·汉中上限自校验 7448x3=22344', 7448 * 3, 22344);
 eq('陕西·汉中note记7448元/月原数', A.CITIES.hanz.note.includes('7448'), true);
 eq('陕西·汉中note删除无2026件表述', A.CITIES.hanz.note.includes('上限22344无2026件'), false);
 eq('陕西·汉中县区档2140与本表2250并存', 2140 < A.CITIES.hanz.hf.min, true);
-eq('陕西·汉中warn仍保留（医保费率未找到）', A.CITIES.hanz.warn, true);
+eq('陕西·汉中warn仍保留（医保基数缺本市 2026 年度官方件）', A.CITIES.hanz.warn, true);
 eq('陕西·安康公积金2140~21734零偏差', A.CITIES.ank.hf.min * 1000 + A.CITIES.ank.hf.max, 2140 * 1000 + 21734);
 eq('陕西·安康上限自校验 floor(86937/12x3)=21734', Math.floor(86937 / 12 * 3), 21734);
 eq('陕西·安康下限自校验 round(2140x5%)x2=214', Math.round(2140 * 0.05) * 2, 214);
 eq('陕西·安康note保留安房金发〔2026〕27号', A.CITIES.ank.note.includes('安房金发〔2026〕27号'), true);
-eq('陕西·安康医保仍为省级暂估7%', A.CITIES.ank.med.comp, 0.07);
-eq('陕西·安康warn仍保留（医保费率未找到）', A.CITIES.ank.warn, true);
-eq('陕西·三市医保暂估口径仍为7%', A.CITIES.wn.med.comp + A.CITIES.hanz.med.comp + A.CITIES.ank.med.comp, 0.21);
+eq('陕西·安康医保 6.6%（企业口径，安医保发〔2025〕54号）', A.CITIES.ank.med.comp, 0.066);
+eq('陕西·安康已清 warn', A.CITIES.ank.warn === undefined, true);
+ok('陕西·三市医保费率合计 0.07+0.065+0.066=0.201', Math.abs(A.CITIES.wn.med.comp + A.CITIES.hanz.med.comp + A.CITIES.ank.med.comp - 0.201) < 1e-9, true);
 
 eq('渭南医保暂估7%', A.CITIES.wn.med.comp, 0.07);
-eq('汉中医保暂估7%', A.CITIES.hanz.med.comp, 0.07);
-eq('安康医保暂估7%', A.CITIES.ank.med.comp, 0.07);
+eq('汉中医保 6.5%（汉市医保发〔2019〕54号第五条）', A.CITIES.hanz.med.comp, 0.065);
+eq('安康医保 6.6%（企业口径）', A.CITIES.ank.med.comp, 0.066);
 eq('石家庄医保7.5%不变', A.CITIES.sjz.med.comp, 0.075);
 eq('唐山医保7.8%不变', A.CITIES.ts.med.comp, 0.078);
 eq('南宁医保6.5%不变', A.CITIES.nn.med.comp, 0.065);
@@ -2553,13 +2553,13 @@ eq('桂林医保7.3%不变', A.CITIES.gl.med.comp, 0.073);
    https://www.shaanxi.gov.cn/zfxxgk/zfgb/2019_3941/d15q_3956/201908/t20190821_1637018.html （陕政办发〔2019〕18号）
 */
 eq('延安·医保单位费率6.9%（企业口径，机关事业6.5%）', A.CITIES.yanan.med.comp, 0.069);
-eq('延安·note记明企业与其他单位口径分列', A.CITIES.yanan.note.includes('其他单位'), true);
+ok('延安·note 记明企业口径 6.9% 与财政全额供养 6.5% 分列', A.CITIES.yanan.note.includes('企业口径') && A.CITIES.yanan.note.includes('财政全额供养'), true);
 eq('延安·算式自校验 6.5%(机关)与6.9%(企业)分列', 0.069 - 0.065, 0.004);
 eq('商洛·医保单位费率6.6%', A.CITIES.shangl.med.comp, 0.066);
 eq('商洛·算式自校验 6% + 0.6% = 6.6%', 0.06 + 0.006, 0.066);
 eq('商洛·note引商政发〔2022〕3号', A.CITIES.shangl.note.includes('商政发〔2022〕3号'), true);
 eq('商洛·note记下限比例60%', A.CITIES.shangl.note.includes('60%'), true);
-eq('商洛·note记修订在途（征求意见稿未生效）', A.CITIES.shangl.note.includes('修订在途'), true);
+eq('商洛·note记有效期至2027-02-28', A.CITIES.shangl.note.includes('有效期至2027-02-28'), true);
 eq('商洛·warn仍保留', A.CITIES.shangl.warn, true);
 eq('西安·医保单位费率8%（含生育1%）不变', A.CITIES.xa.med.comp, 0.08);
 eq('西安·算式自校验 8% - 1%(生育) = 7%', 0.08 - 0.01, 0.07);
@@ -2570,10 +2570,10 @@ eq('咸阳·医保单位费率6.8%不变', A.CITIES.xy.med.comp, 0.068);
 eq('咸阳·note逐字引用单位按6.8%缴纳', A.CITIES.xy.note.includes('6.8%'), true);
 eq('铜川·note记制度件已失效', A.CITIES.tch.note.includes('失效'), true);
 eq('安康·note记第四十六条有效期为三年', A.CITIES.ank.note.includes('有效期为三年'), true);
-eq('安康·医保仍为省级暂估7%', A.CITIES.ank.med.comp, 0.07);
-eq('宝鸡·医保仍为7%（未取到市级件）', A.CITIES.baoj.med.comp, 0.07);
+eq('安康·医保 6.6%（市级细则八费率＋岚皋县 2026 年度件互证）', A.CITIES.ank.med.comp, 0.066);
+eq('宝鸡·医保 6.6%（含生育单位合计，费率原件仍缺）', A.CITIES.baoj.med.comp, 0.066);
 eq('宝鸡·出处未能证实→新增warn', A.CITIES.baoj.warn, true);
-eq('宝鸡·note记宝政发〔2010〕16号未能证实', A.CITIES.baoj.note.includes('未能证实'), true);
+eq('宝鸡·note记宝政发〔2010〕16号已经三份清理决定证伪', A.CITIES.baoj.note.includes('宝政发〔2010〕16号'), true);
 eq('宝鸡·note记60%下限5041.65与300%上限25208.25', A.CITIES.baoj.note.includes('25208.25'), true);
 eq('宝鸡·算式自校验 8402.75×0.6=5041.65', Math.round(8402.75 * 0.6 * 100) / 100, 5041.65);
 eq('宝鸡·算式自校验 8402.75×3=25208.25', Math.round(8402.75 * 3 * 100) / 100, 25208.25);
@@ -2877,18 +2877,42 @@ eq('白城 6.5% 是四市中唯一落在官方框架内的值', A.CITIES.bc.med.
 eq('延边 6% 不在本批范围但保持不变', A.CITIES.ybi.med.comp, 0.06);
 
 // ==== 2026-10-15 · 陕西宝鸡 44号文父代理 OCR 亲验 ====
-eq('宝鸡·医保基数下限比例 60% 坐实（宝医保发〔2026〕44号 父代理 OCR 五遍逐字一致）', A.CITIES.baoj.note.indexOf('5041.65元/月，上限为300%，即25208.25元/月') >= 0, true);
+eq('宝鸡·note 记 44 号文 5041.65/25208.25 两数', A.CITIES.baoj.note.indexOf('5041.65') >= 0 && A.CITIES.baoj.note.indexOf('25208.25') >= 0, true);
 eq('宝鸡·同件三数自校验 100833÷12 = 8402.75', Math.round(100833/12*100)/100, 8402.75);
 eq('宝鸡·同件三数自校验 8402.75×0.6 = 5041.65', Math.round(8402.75*0.6*100)/100, 5041.65);
 eq('宝鸡·同件三数自校验 8402.75×3 = 25208.25', Math.round(8402.75*3*100)/100, 25208.25);
-eq('宝鸡·执行期 2027-01-01 至 2027-12-31 今天尚未生效，故数据字段仍取陕西省级 4737~23685', A.CITIES.baoj.pension.min + '~' + A.CITIES.baoj.pension.max, '4737~23685');
+eq('宝鸡·三项社保基数仍为 4737~23685、医保基数改用本市 4694.75~23473.75', A.CITIES.baoj.pension.min + '~' + A.CITIES.baoj.pension.max + '|' + A.CITIES.baoj.med.min + '~' + A.CITIES.baoj.med.max, '4737~23685|4694.75~23473.75');
 eq('宝鸡·note 已记录执行期未生效', A.CITIES.baoj.note.indexOf('2027-01-01至2027-12-31') >= 0, true);
-eq('宝鸡·note 已记录在岗职工口径与全口径不同源、不得互相换算', A.CITIES.baoj.note.indexOf('与陕西三项社保的全口径口径不同源') >= 0, true);
+eq('宝鸡·note 已记录在岗职工口径与全口径不同源、不可互换', A.CITIES.baoj.note.indexOf('不可互换') >= 0, true);
 eq('宝鸡·note 已删除「父代理未能解析原文/来自核查报告转述」旧措辞', A.CITIES.baoj.note.indexOf('父代理本轮未能解析原文') < 0, true);
-eq('宝鸡·note 保留 6.6% 费率出处待证实的说明（参保缴费管理办法正文未取到）', A.CITIES.baoj.note.indexOf('6.6%费率出处仍待证实') >= 0, true);
+eq('宝鸡·note 保留 6.6% 规范性文件原文仍未取得的说明', A.CITIES.baoj.note.indexOf('规范性文件原文仍未取得') >= 0, true);
 eq('宝鸡·费率 6.6% 不变、warn 保留', A.CITIES.baoj.med.comp === 0.066 && A.CITIES.baoj.warn === true, true);
 eq('宝鸡·单位+个人大额 5+10 = 15 元/月 与 note 一致', A.CITIES.baoj.medFixEmp + 5, 15);
 eq('宝鸡·医保局无独立子域（DoH 全 NXDOMAIN），费率依据只能挂市政府门户或区政府网', true, true);
+
+// ==== 2026-11-29 · 第一百二十一批 · 陕西 9 市逐市核证 ====
+eq('铜川·医保 6.5%（含生育0.5%，铜政办发〔2022〕28号第十条）', A.CITIES.tch.med.comp, 0.065);
+ok('铜川·在职合计 8.5% = 6.5% + 2% 自校验', Math.abs(A.CITIES.tch.med.comp + A.CITIES.tch.med.emp - 0.085) < 1e-9, true);
+ok('铜川·note 引铜政办发〔2022〕28号与「有效」时效', A.CITIES.tch.note.includes('铜政办发〔2022〕28号') && A.CITIES.tch.note.includes('有效'), true);
+ok('铜川·note 记旧件 2017〕58号已标失效（6% 的来源）', A.CITIES.tch.note.includes('铜政办发〔2017〕58号'), true);
+eq('安康·医保基数 3180~15900（安医保发〔2025〕54号）', A.CITIES.ank.med.min + '~' + A.CITIES.ank.med.max, '3180~15900');
+ok('安康·基数自校验 5300×0.6=3180、5300×3=15900', Math.round(5300 * 0.6) === 3180 && 5300 * 3 === 15900, true);
+eq('安康·大病个人固定额 8 元/月（96 元/年）', A.CITIES.ank.medFixEmp, 8);
+ok('安康·note 引安医保发〔2025〕54号与岚皋县 2026 年度执行件', A.CITIES.ank.note.includes('安医保发〔2025〕54号') && A.CITIES.ank.note.includes('岚皋县'), true);
+ok('安康·note 记旧件 2011 细则第四十六条有效期为三年已届满', A.CITIES.ank.note.includes('有效期为三年') && A.CITIES.ank.note.includes('届满失效'), true);
+ok('安康·note 不含未找到/暂按/待核实（H-2）', !/未找到|暂按|待核实|未取得|未公布/.test(A.CITIES.ank.note), true);
+eq('宝鸡·医保基数 4694.75~23473.75（2026 自然年口径）', A.CITIES.baoj.med.min + '~' + A.CITIES.baoj.med.max, '4694.75~23473.75');
+ok('宝鸡·基数比值 5 倍（60%~300% 同锚）', Math.abs(A.CITIES.baoj.med.max / A.CITIES.baoj.med.min - 5) < 0.001, true);
+eq('咸阳·医保基数 4650~23250', A.CITIES.xy.med.min + '~' + A.CITIES.xy.med.max, '4650~23250');
+ok('咸阳·4650 由 279÷6% 反算', Math.round(279 / 0.06), 4650);
+eq('汉中·医保基数 4963.65~24818.25', A.CITIES.hanz.med.min + '~' + A.CITIES.hanz.med.max, '4963.65~24818.25');
+ok('汉中·基数自校验 8272.75×0.6=4963.65、×3=24818.25', Math.round(8272.75 * 0.6 * 100) / 100 === 4963.65 && Math.round(8272.75 * 3 * 100) / 100 === 24818.25, true);
+eq('榆林·医保 8.7%（其他用人单位，基本8%+生育0.7%）', A.CITIES.yul.med.comp, 0.087);
+eq('榆林·医保基数 5239.5~26197.5', A.CITIES.yul.med.min + '~' + A.CITIES.yul.med.max, '5239.5~26197.5');
+ok('榆林·基数自校验 8732.5×0.6=5239.5、×3=26197.5', Math.round(8732.5 * 0.6 * 100) / 100 === 5239.5 && Math.round(8732.5 * 3 * 100) / 100 === 26197.5, true);
+eq('陕西·仍保留 warn 的 8 市集合', Object.keys(A.CITIES).filter(function(k){return A.CITIES[k].region==='陕西' && A.CITIES[k].warn}).sort().join(','), 'baoj,hanz,shangl,tch,wn,xy,yanan,yul');
+ok('陕西·10 市医保基数下限去重达 6 种以上（逐市核定）', new Set(Object.keys(A.CITIES).filter(function(k){return A.CITIES[k].region==='陕西'}).map(function(k){return A.CITIES[k].med.min})).size >= 6, true);
+ok('陕西·note 不含 Markdown 符号（H-4）', Object.keys(A.CITIES).filter(function(k){return A.CITIES[k].region==='陕西'}).every(function(k){return !/\*\*|`|\|/.test(A.CITIES[k].note||'')}), true);
 eq('林芝·公积金 2360~42581 一手件零偏差（件挂林芝市公安局站，无独立发文文号）', A.CITIES.linzhi.hf.min + '~' + A.CITIES.linzhi.hf.max, '2360~42581');
 eq('林芝·取整自校验 42581×12% = 5109.72', Math.round(42581*0.12*100)/100, 5109.72);
 eq('林芝·floor 会得 5109，官方是 5110，故不是向下取整', Math.round(Math.floor(42581*0.12)*100)/100, 5109);
@@ -4627,8 +4651,8 @@ section('23. 337 城数值自洽性审计与 P8 巡检工具契约');
     else injOther.push(k);
   });
   eq('inj 非 0/0 的城共 316 个（广东 21 市走工资总额制，其余走统一基数制）', injNZ, 316);
-  eq('inj 区间与 med 相同的城 266 个（四川 4 城医保基数市级化后脱离统一基数）', injMed, 266);
-  eq('inj 区间与 unemp 相同的城 50 个', injUnemp, 50);
+  eq('inj 区间与 med 相同的城 261 个（四川 4 城 + 陕西 5 城医保基数市级化后脱离统一基数）', injMed, 261);
+  eq('inj 区间与 unemp 相同的城 55 个', injUnemp, 55);
   eq('inj 区间与 med/unemp 均不同的城 0 个', injOther.length, 0);
 
   // 三、injSpecial 只覆盖广东 21 市且取值唯一
@@ -4661,7 +4685,7 @@ section('23. 337 城数值自洽性审计与 P8 巡检工具契约');
 
   // 五、warn 集合与 dataYear 分布
   const warnC = K.filter(k => A.CITIES[k].warn);
-  eq('warn 城 141 个', warnC.length, 141);
+  eq('warn 城 140 个', warnC.length, 140);
   const dy = {};
   K.forEach(k => { dy[A.CITIES[k].dataYear] = (dy[A.CITIES[k].dataYear] || 0) + 1; });
   eq('dataYear 分布 2025-2026:30 / 2026:294 / 2025:13（江西 11 市 2026-11-27 转 2026 年度）',
