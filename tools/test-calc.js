@@ -2276,6 +2276,27 @@ eq('株洲·2026年度缴存基数件已取得，warn 已解除', !A.CITIES.zhuz
 eq('衡阳·门户WAF拦截未取得缴存基数件，保留 warn', A.CITIES.hengy.warn, true);
 eq('张家界·中心仅有网厅无内容站，保留 warn', A.CITIES.zjj.warn, true);
 eq('郴州·门户WAF拦截未取得缴存基数件，保留 warn', A.CITIES.chenz.warn, true);
+  /* 第一百三十批（2026-11-29）· 湖南 5 城 warn 复核：湘西改正下限并清 warn、娄底清 warn、其余 3 城保留 */
+  eq('湖南·湘西·公积金下限2000（月缴存额保底200元折算：200÷(5%×2)=2000）', A.CITIES.xiangx.hf.min, 2000);
+  eq('湖南·湘西·算式自校验 200÷0.1', 200 / 0.1, 2000);
+  eq('湖南·湘西·公积金上限23319（2024年在岗月均7773×3）', A.CITIES.xiangx.hf.max, 23319);
+  eq('湖南·湘西·算式自校验 7773×3', 7773 * 3, 23319);
+  eq('湖南·湘西·上限月缴存额单方2798', Math.round(23319 * 0.12), 2798);
+  eq('湖南·湘西·2026年度件全文经团结报报道，warn 已清', !A.CITIES.xiangx.warn, true);
+  eq('湖南·娄底·公积金下限1800（湘人社规〔2025〕22号第三档）', A.CITIES.loud.hf.min, 1800);
+  eq('湖南·娄底·公积金上限21950（娄公积金发〔2026〕10号）', A.CITIES.loud.hf.max, 21950);
+  eq('湖南·娄底·算式自校验 21950/3 进位', Math.ceil(21950 / 3), 7317);
+  eq('湖南·娄底·上限月缴存额单方2634', Math.round(21950 * 0.12), 2634);
+  eq('湖南·娄底·下限月缴存额合计180', 1800 * 0.05 * 2, 180);
+  eq('湖南·娄底·大病固定额15元/月为省级统一（湘政办发〔2022〕66号第五十条）', A.CITIES.loud.medFixEmp, 15);
+  eq('湖南·娄底·省级件自校验 180元/年=15元/月', 180 / 12, 15);
+  eq('湖南·娄底·2026年度缴存核定件已取得，warn 已清', !A.CITIES.loud.warn, true);
+  eq('湖南·第一百三十批·仅衡阳/张家界/郴州 3 城保留 warn', ['chsh','zhuz','xt','hengy','shaoy','yy','chde','zjj','yiy','chenz','yzh','huaih','loud','xiangx'].filter(k => A.CITIES[k].warn === true).join(','), 'hengy,zjj,chenz');
+  eq('湖南·第一百三十批·14 市州医保单位费率仍全省统一 8.7%', ['chsh','zhuz','xt','hengy','shaoy','yy','chde','zjj','yiy','chenz','yzh','huaih','loud','xiangx'].every(k => A.CITIES[k].med.comp === 0.087), true);
+  eq('湖南·第一百三十批·14 市州大病固定额仍全省统一 15 元/月', ['chsh','zhuz','xt','hengy','shaoy','yy','chde','zjj','yiy','chenz','yzh','huaih','loud','xiangx'].every(k => A.CITIES[k].medFixEmp === 15), true);
+  eq('湖南·第一百三十批·14 市州医保基数仍统一 4106~20529', ['chsh','zhuz','xt','hengy','shaoy','yy','chde','zjj','yiy','chenz','yzh','huaih','loud','xiangx'].every(k => A.CITIES[k].med.min === 4106 && A.CITIES[k].med.max === 20529), true);
+  eq('湖南·第一百三十批·湘西下限不再是 1800（旧值按最低工资直取，与 200 元保底冲突）', A.CITIES.xiangx.hf.min === 1800, false);
+  eq('湖南·第一百三十批·衡阳下限 1700 不在现行三档内，待核定故保留 warn', A.CITIES.hengy.hf.min === 1700 && A.CITIES.hengy.warn === true, true);
 eq('宁夏·基数下限(宁人社发〔2026〕152号)', A.CITIES.ychuan.pension.min, 5023);
 eq('宁夏·基数上限', A.CITIES.ychuan.pension.max, 25113);
 eq('宁夏·失业单位0.5%', A.CITIES.ychuan.unemp.comp, 0.005);
@@ -4807,7 +4828,7 @@ section('23. 337 城数值自洽性审计与 P8 巡检工具契约');
 
   // 五、warn 集合与 dataYear 分布
   const warnC = K.filter(k => A.CITIES[k].warn);
-eq('warn 城 115 个', warnC.length, 115);
+eq('warn 城 113 个', warnC.length, 113);
   const dy = {};
   K.forEach(k => { dy[A.CITIES[k].dataYear] = (dy[A.CITIES[k].dataYear] || 0) + 1; });
   eq('dataYear 分布 2025-2026:30 / 2026:294 / 2025:13（江西 11 市 2026-11-27 转 2026 年度）',
