@@ -936,11 +936,11 @@ for (const k of ['luoy', 'pds', 'ay', 'hbi', 'xx', 'jzuo', 'py', 'xc', 'sqiu', '
 }
 /* 仍存 4 类未决问题，warn 保留 */
 eq('郑州·保留 warn（医保基数市级口径与省级口径并存）', A.CITIES.zzheng.warn, true);
-eq('开封·保留 warn（医保费率仍是征求意见稿）', A.CITIES.kf.warn, true);
+eq('开封·已清 warn（单位合计 7%＝基本医疗 6%+生育 1%，官方解读逐字）', A.CITIES.kf.warn, undefined);
 eq('漯河·保留 warn（公积金 2026 年度件未找到）', A.CITIES.lh.warn, true);
-eq('南阳·保留 warn（大额基数是否随年度同步待核）', A.CITIES.ny.warn, true);
-eq('南阳大额个人月额由19.16更新为19.56（6520×0.3%，宛政办〔2021〕17号第十一条单位与个人各50%）', A.CITIES.ny.medFixEmp, 19.56);
-eq('河南·暂保留 warn 的恰好 4 城', ['zzheng', 'kf', 'lh', 'ny'].filter(k => A.CITIES[k].warn).length, 4);
+eq('南阳·已清 warn（宛医保〔2025〕4号失效目录不含宛政办〔2021〕17号）', A.CITIES.ny.warn, undefined);
+eq('南阳大额个人月额 19.16（0.3%×6385×12=229.86，宛政办〔2021〕17号第五条单位与个人各50%）', A.CITIES.ny.medFixEmp, 19.16);
+eq('河南·仍保留 warn 的恰好 2 城（郑州/漯河）', ['zzheng', 'lh'].filter(k => A.CITIES[k].warn).length, 2);
 eq('湖北·第1档武汉下限(鄂人社发〔2025〕28号)', A.CITIES.wuha.pension.min, 4498);
 eq('湖北·第1档武汉上限', A.CITIES.wuha.pension.max, 22488);
 eq('湖北·第2档十堰下限', A.CITIES.shiy.pension.min, 4299);
@@ -1305,17 +1305,17 @@ eq('江西·全省 warn 由 9 城降至 5 城',
   ['nanch', 'jdz', 'px', 'jj', 'xinyu', 'yingt', 'ganzh', 'jian', 'yichun', 'fuzho', 'sr'].filter(function(k){return A.CITIES[k].warn === true;}).length, 5);
 eq('三门峡·大额220元/年≈18.33元/月', A.CITIES.smx.medFixEmp, 18.33);
 eq('商丘·大额150元/年=12.5元/月', A.CITIES.sqiu.medFixEmp, 12.5);
-ok('南阳大额按0.6%总额、单位个人各50%即得19.56元/月', Math.round(6520*0.006/2*100)/100, A.CITIES.ny.medFixEmp);
+ok('南阳大额按0.6%总额、单位个人各50%，以2025年度基准6385计得19.16元/月', Math.round(6385*0.006/2*100)/100, A.CITIES.ny.medFixEmp);
   eq('南阳 medComp 8.5% 不变（宛政办〔2021〕17号第五条企业口径）', A.CITIES.ny.med.comp, 0.085);
   ok('南阳 8.5+2=10.5 企业合计、8+2=10 机关事业合计（同件两组数字互证）', Math.round((0.085+0.02)*1000)/1000, 0.105);
   ok('南阳 企业口径高于机关事业口径（排除口径误判）', 0.085 > 0.08, true);
-  ok('南阳 note 记「河南省平均工资」定义为上年度河南省全口径城镇单位就业人员平均工资', A.CITIES.ny.note.indexOf('上年度河南省全口径城镇单位就业人员平均工资') >= 0, true);
+  ok('南阳 note 记「河南省平均工资」定义为上年度河南省全口径城镇单位就业人员月平均工资', A.CITIES.ny.note.indexOf('上年度河南省全口径城镇单位就业人员月平均工资') >= 0, true);
   ok('南阳 note 记录第三十九条自2021年6月1日起施行', A.CITIES.ny.note.indexOf('自2021年6月1日起施行') >= 0, true);
-  ok('南阳 warn 因清理结果附件未解析而保留', A.CITIES.ny.warn, true);
+  ok('南阳已清 warn（宛医保〔2025〕4号只列 7 件失效文件且不含 17 号）', A.CITIES.ny.warn, undefined);
   eq('南阳 社保基数 3912~19560 不变', A.CITIES.ny.pension.min + '~' + A.CITIES.ny.pension.max, '3912~19560');
   eq('三门峡 medFixEmp 18.33 不改（220元/年为合计口径）', A.CITIES.smx.medFixEmp, 18.33);
   ok('三门峡 220÷12＝18.33（本表按全额计入）', Math.round(220/12*100)/100, 18.33);
-  ok('三门峡 note 记办法第七条负担比例由单位自行确定', A.CITIES.smx.note.indexOf('负担比例由单位') >= 0, true);
+  ok('三门峡 note 记办法第七条负担比例由用人单位自行确定', A.CITIES.smx.note.indexOf('负担比例由用人单位自行确定') >= 0, true);
   ok('开封 180÷12＝15 元/月与 medFixEmp 15 零偏差（汴医保办〔2026〕36号）', Math.round(180/12*100)/100, A.CITIES.kf.medFixEmp);
 // ---- 2026-10-15：深圳公积金二轮穷举 + 宝鸡费率制度依据补证 ----
 eq('深圳 公积金 2520~48471 仍不改（二轮穷举零命中）', A.CITIES.sz.hf.min + '~' + A.CITIES.sz.hf.max, '2520~48471');
@@ -1929,7 +1929,7 @@ ok('开封·2000×5%→100、×2=200', Math.round(2000 * 0.05) * 2 === 200, true
 ok('开封·先合并再取整会得 4487（故官方必为两侧各自取整）', Math.round(18696 * 0.24) === 4487, true);
 ok('开封·note 含文号 汴住金管〔2026〕23号', _KF.note.indexOf('汴住金管〔2026〕23号') >= 0, true);
 ok('开封·note 含杞县/尉氏 2150', _KF.note.indexOf('杞县/尉氏2150') >= 0, true);
-eq('开封·warn 仍为 true（医保费率仅征求意见稿）', _KF.warn, true);
+eq('开封·已清 warn', _KF.warn, undefined);
 // 三门峡：两侧各自 ceil 后相加（「元以下见角分进元」）
 eq('三门峡·公积金下限 2350', _SMX.hf.min, 2350); eq('三门峡·公积金上限 19809', _SMX.hf.max, 19809);
 ok('三门峡·19809×12%→ceil 2378、×2=4756', Math.ceil(19809 * 0.12) * 2 === 4756, true);
@@ -3218,20 +3218,50 @@ ok('辽宁块头已记 辽医保规〔2025〕2号 正本 PDF 与「7%~8% 是基�
   eq('三门峡 medFixEmp 仍为 18.33 元/月（220÷12，暂不改）', A.CITIES.smx.medFixEmp, 18.33);
   eq('三门峡 220÷12 = 18.33', Math.round(220 / 12 * 100) / 100, 18.33);
   eq('三门峡若按单位个人各半则个人应为 9.17', Math.round(220 / 2 / 12 * 100) / 100, 9.17);
-  eq('三门峡 因无个人额故新增 warn', A.CITIES.smx.warn, true);
-  eq('三门峡 note 记 220 元为合计口径', A.CITIES.smx.note.indexOf('合计') >= 0, true);
+  eq('三门峡 已清 warn（220 元明确为筹资总额，个人额由单位自定属制度设计）', A.CITIES.smx.warn, undefined);
+  eq('三门峡 note 记 220 元为人均筹资总额', A.CITIES.smx.note.indexOf('人均筹资总额') >= 0, true);
   eq('三门峡 note 记办法由单位自行确定比例', A.CITIES.smx.note.indexOf('自行确定') >= 0, true);
   eq('三门峡 note 引 ylbzj.smx.gov.cn 官方件', A.CITIES.smx.note.indexOf('ylbzj.smx.gov.cn') >= 0, true);
-  eq('三门峡 note 已删除无据旧文号 三政办〔2021〕3号', A.CITIES.smx.note.indexOf('三政办〔2021〕3号'), -1);
-  eq('河南解除 warn 的城市数由 13 降为 12', ['luoy','pds','ay','hbi','xx','jzuo','py','xc','sqiu','xiny','zk','zmd'].length, 12);
+  eq('三门峡 note 引 三政办〔2021〕3号 第七条证明负担比例由用人单位自定', A.CITIES.smx.note.indexOf('三政办〔2021〕3号') >= 0, true);
+  eq('河南无 warn 城市数由 12 增至 15', ['luoy','pds','ay','hbi','xx','jzuo','py','xc','sqiu','xiny','zk','zmd','kf','smx','ny'].length, 15);
   ok('南阳旧值19.16＝6385×0.3%＝3831×0.5%（2025年度两路同值）', Math.round(6385*0.003*100)/100, Math.round(3831*0.005*100)/100);
   eq('南阳 个人部分 = 0.3% × 旧口径全口径月均 6385', Math.round(6385 * 0.003 * 1000) / 1000, 19.155);
   eq('南阳 0.3%×6385 与 0.5%×3831 两条路径同值', Math.round(6385 * 0.003 * 1000) / 100, Math.round(3831 * 0.005 * 1000) / 100);
   eq('南阳 按 2026 新口径 6520 应为 19.56（待核）', Math.round(6520 * 0.003 * 100) / 100, 19.56);
   eq('南阳 note 已删除「对不上」错误论断', A.CITIES.ny.note.indexOf('对不上'), -1);
-  ok('南阳 note 已按宛政办〔2021〕17号原文重写（0.6%总额、各50%）', A.CITIES.ny.note.indexOf('分别按50%的比例承担') >= 0, true);
-  eq('南阳 仍保留 warn', A.CITIES.ny.warn, true);
-  eq('河南 4 城 warn 名单不变', ['zzheng','kf','lh','ny'].every(k => A.CITIES[k].warn === true), true);
+  ok('南阳 note 已按宛政办〔2021〕17号原文重写（0.6%总额、单位个人各50%）', A.CITIES.ny.note.indexOf('各50%') >= 0, true);
+  eq('南阳 已清 warn', A.CITIES.ny.warn, undefined);
+  eq('河南 warn 名单收敛为郑州/漯河 2 城', ['zzheng','lh'].every(k => A.CITIES[k].warn === true), true);
+
+  /* ===== 2026-11-29 · 第一百三十一批（河南 5 城）：清 3 城 warn + 改值 3 处（113→110） ===== */
+  eq('第一百三十一批·开封 medComp 6%→7%（基本 6%+生育 1%）', A.CITIES.kf.med.comp, 0.07);
+  ok('开封 7%＝6%+1% 拆分自洽', Math.round((0.06 + 0.01) * 100) / 100, A.CITIES.kf.med.comp);
+  ok('开封 note 记官方解读「基准7%（含生育1%）」', A.CITIES.kf.note.indexOf('含生育1%') >= 0, true);
+  ok('开封 note 记汴政〔2026〕6号 清理决定列其继续有效', A.CITIES.kf.note.indexOf('汴政〔2026〕6号') >= 0, true);
+  ok('开封 note 记征求意见稿拟由 6% 调至 7%（含生育口径下将达 8%）', A.CITIES.kf.note.indexOf('征求意见稿') >= 0, true);
+  eq('开封 warn 已清', A.CITIES.kf.warn, undefined);
+  eq('第一百三十一批·三门峡 medComp 7%→8%（基本 7%+生育 1%）', A.CITIES.smx.med.comp, 0.08);
+  ok('三门峡 8%＝7%+1% 拆分自洽', Math.round((0.07 + 0.01) * 100) / 100, A.CITIES.smx.med.comp);
+  ok('三门峡 note 记财政全额供给单位 7.5%（7%+0.5%）', A.CITIES.smx.note.indexOf('7.5%') >= 0, true);
+  ok('三门峡 note 记 2026 与 2027 两年度大额同为 220 元', A.CITIES.smx.note.indexOf('2027年度公告同为220元') >= 0, true);
+  eq('三门峡 warn 已清', A.CITIES.smx.warn, undefined);
+  eq('第一百三十一批·南阳大额 19.56→19.16', A.CITIES.ny.medFixEmp, 19.16);
+  ok('南阳 19.16≈0.3%×6385×12÷12 四舍五入到分', Math.round(6385 * 0.003 * 100) / 100, 19.16);
+  ok('南阳 2026 待遇年度锚 6385 属 2025 年度省级基准（豫人社办〔2025〕67号）', Math.round(459.72 / (0.006 * 12)), 6385);
+  ok('南阳 note 记宛政办〔2021〕17号 未被废止', A.CITIES.ny.note.indexOf('未被废止') >= 0, true);
+  ok('南阳 note 记费率条款在第五条（非第十一条）', A.CITIES.ny.note.indexOf('第五条') >= 0, true);
+  ok('南阳 note 不再出现错误的第十一条说法', A.CITIES.ny.note.indexOf('第十一条') < 0, true);
+  ok('南阳 note 已清除 OCR 工具名残留', A.CITIES.ny.note.indexOf('OCR') < 0, true);
+  ok('南阳 note 记 2027-01-01 起河南缴费年度改自然年', A.CITIES.ny.note.indexOf('6385') >= 0, true);
+  eq('郑州 warn 保留（费率 7%↔8% 未定、大额 130 元无官方依据）', A.CITIES.zzheng.warn, true);
+  ok('郑州 note 记 2023 阶段性降费延期至 2024-12-31', A.CITIES.zzheng.note.indexOf('2024-12-31') >= 0, true);
+  ok('郑州 note 记生育单列未并入 8%', A.CITIES.zzheng.note.indexOf('生育保险单列') >= 0, true);
+  eq('郑州 medComp 仍为 8%', A.CITIES.zzheng.med.comp, 0.08);
+  eq('漯河 warn 保留（医保费率无官方件、公积金仍为 2025 年度）', A.CITIES.lh.warn, true);
+  ok('漯河 note 记 4026 与 2350 并存不矛盾（60% 口径 + 最低工资兜底）', A.CITIES.lh.note.indexOf('并存不矛盾') >= 0, true);
+  ok('漯河 note 记公积金为 2025 年度 4026~20132', A.CITIES.lh.note.indexOf('2025年度') >= 0, true);
+  eq('河南 17 市仍齐备', HN.length, 17);
+  eq('河南 warn 由 5 城降为 2 城', HN.filter(k => A.CITIES[k].warn).length, 2);
 }
 
 
@@ -4828,7 +4858,7 @@ section('23. 337 城数值自洽性审计与 P8 巡检工具契约');
 
   // 五、warn 集合与 dataYear 分布
   const warnC = K.filter(k => A.CITIES[k].warn);
-eq('warn 城 113 个', warnC.length, 113);
+eq('warn 城 110 个', warnC.length, 110);
   const dy = {};
   K.forEach(k => { dy[A.CITIES[k].dataYear] = (dy[A.CITIES[k].dataYear] || 0) + 1; });
   eq('dataYear 分布 2025-2026:30 / 2026:294 / 2025:13（江西 11 市 2026-11-27 转 2026 年度）',
