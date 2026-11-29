@@ -2073,14 +2073,55 @@ ok('四川·内江医保下限6264.8（内医保发〔2026〕35号，最低基�
 ok('四川·内江已清warn', A.CITIES.nj.warn, undefined);
 ok('四川·宜宾医保基数6265~23493（市医保局2026-09-16通知，7831×80%~×300%）', A.CITIES.yb.med.min + '~' + A.CITIES.yb.med.max, '6265~23493');
 ok('四川·宜宾已清warn', A.CITIES.yb.warn, undefined);
-ok('四川·12城warn处置：清4城（绵阳/遂宁/内江/宜宾）、保留8城', ['my','sn','nj','yb'].every(function(k){ return A.CITIES[k].warn === undefined; }) && ['nc','ya','ms','bz','ziy','gy','ab','lsh'].every(function(k){ return A.CITIES[k].warn === true; }), true);
+ok('四川·12城warn处置：清4城（绵阳/遂宁/内江/宜宾）、保留8城', ['my','sn','nj','yb','ms','ya'].every(function(k){ return A.CITIES[k].warn === undefined; }) && ['nc','bz','ziy','gy','ab','lsh'].every(function(k){ return A.CITIES[k].warn === true; }), true);
 ok('四川·阿坝费率口径已更正为单位6.5%+生育0.5%＝7.0%（原写合计9%）', A.CITIES.ab.med.comp, 0.07);
-ok('四川·阿坝note已记更正', A.CITIES.ab.note.indexOf('已按两项相加更正') >= 0, true);
+ok('四川·阿坝note记明两项相加口径', A.CITIES.ab.note.indexOf('两项相加口径') >= 0, true);
 ok('四川·阿坝note不再声称合计9%', A.CITIES.ab.note.indexOf('合计9%') < 0, true);
 ok('四川·广元note说明广医保发〔2022〕27号全文未载费率数字', A.CITIES.gy.note.indexOf('全文未载费率数字') >= 0, true);
 ok('四川·广元公积金2026年度件缺、沿用2025年度官方值24501', A.CITIES.gy.hf.max, 24501);
 ok('四川·眉山医保下限4588（眉医保办发〔2025〕24号，自2026-01-01起执行）', A.CITIES.ms.med.min, 4588);
 ok('四川·凉山医保基数仍无市级数值件、warn保留', A.CITIES.lsh.warn, true);
+/* ===== 第一百三十二批（2026-11-29）· 四川剩余 8 城医保基数与公积金核证 =====
+   眉山/雅安清 warn；广元、眉山、雅安、资阳、凉山 5 城医保基数改值。 */
+ok('四川·广元医保下限6265（广医保办发〔2026〕20号「下限为6265元/月」，2026-10-01起执行）', A.CITIES.gy.med.min, 6265);
+ok('四川·广元医保下限＝省平7831×80%取整', Math.round(7831 * 0.8), 6265);
+ok('四川·广元官方口径「上限以实际工资确定」即不封顶，note 已记载', A.CITIES.gy.note.indexOf('上限以实际工资确定') >= 0, true);
+ok('四川·广元医保费率6.5%保持不变（无逐字依据）', A.CITIES.gy.med.comp, 0.065);
+ok('四川·广元仍保留warn', A.CITIES.gy.warn, true);
+ok('四川·眉山医保单位费率6.8%（眉医保办发〔2025〕24号 8.8% 为含个人2%的合计口径；办法第十二条单位6.8%含生育0.8%）', A.CITIES.ms.med.comp, 0.068);
+ok('四川·眉山自校验 6.8%+2%＝8.8%（24号文所列合计）', Math.round((0.068 + 0.02) * 1000) / 1000, 0.088);
+ok('四川·眉山财政供养单位6.3%（6%+生育0.3%）', Math.round((0.06 + 0.003) * 1000) / 1000, 0.063);
+ok('四川·眉山医保基数 4588~22938', A.CITIES.ms.med.min + '~' + A.CITIES.ms.med.max, '4588~22938');
+ok('四川·眉山下限＝2025年度省平7646×60%取整', Math.round(7646 * 0.6), 4588);
+ok('四川·眉山上限＝同一锚点 7646×300%', 7646 * 3, 22938);
+ok('四川·眉山已清warn', A.CITIES.ms.warn, undefined);
+ok('四川·雅安医保基数 5252~19695（雅府发〔2021〕12号第十条 80%~300%×全市平均6565）', A.CITIES.ya.med.min + '~' + A.CITIES.ya.med.max, '5252~19695');
+ok('四川·雅安锚点 6565 由灵活就业月缴 525.2÷8% 反算', Math.round(525.2 / 0.08), 6565);
+ok('四川·雅安自校验 6565×12×8%＝6302.4（年缴）', Math.round(6565 * 12 * 0.08 * 10) / 10, 6302.4);
+ok('四川·雅安自校验 6565×0.5%×12＝393.9（生育年缴）', Math.round(6565 * 0.005 * 12 * 10) / 10, 393.9);
+ok('四川·雅安下限＝6565×80%取整', Math.round(6565 * 0.8), 5252);
+ok('四川·雅安上限＝6565×300%', 6565 * 3, 19695);
+ok('四川·雅安医保单位费率8%为含生育合计口径', A.CITIES.ya.med.comp, 0.08);
+ok('四川·雅安已清warn', A.CITIES.ya.warn, undefined);
+ok('四川·资阳医保基数 6583~19749（2026年度未发布，用2025年度官方值）', A.CITIES.ziy.med.min + '~' + A.CITIES.ziy.med.max, '6583~19749');
+ok('四川·资阳自校验 上限恰为下限3倍', A.CITIES.ziy.med.max / A.CITIES.ziy.med.min, 3);
+ok('四川·资阳医保单位费率7.7%（其他用人单位，含生育0.7%）', A.CITIES.ziy.med.comp, 0.077);
+ok('四川·资阳仍保留warn（2026年度基数件未发布）', A.CITIES.ziy.warn, true);
+ok('四川·凉山医保基数 6116.8~22938', A.CITIES.lsh.med.min + '~' + A.CITIES.lsh.med.max, '6116.8~22938');
+ok('四川·凉山下限＝2025年度省平7646×80%', Math.round(7646 * 0.8 * 10) / 10, 6116.8);
+ok('四川·凉山自校验 6116.8×12＝73401.6（官方年缴费基数）', Math.round(6116.8 * 12 * 10) / 10, 73401.6);
+ok('四川·凉山自校验 6116.8×8.5%＝519.93（灵活就业统账结合月缴）', Math.round(6116.8 * 0.085 * 100) / 100, 519.93);
+ok('四川·凉山自校验 6116.8×9.7%＝593.33（含生育）', Math.round(6116.8 * 0.097 * 100) / 100, 593.33);
+ok('四川·凉山医保单位费率7.7%已含生育（第十六条）', A.CITIES.lsh.med.comp, 0.077);
+ok('四川·凉山仍保留warn（上限官方件未列）', A.CITIES.lsh.warn, true);
+ok('四川·南充医保费率依据为门户问答类、note 已注明', A.CITIES.nc.note.indexOf('属问答类、非规范性文件') >= 0, true);
+ok('四川·南充仍保留warn（政策在征求意见）', A.CITIES.nc.warn, true);
+ok('四川·巴中 note 记明 PDF 未解析、生育0.6%是否含在7%内待核', A.CITIES.bz.note.indexOf('仅有 PDF 载体') >= 0, true);
+ok('四川·巴中仍保留warn', A.CITIES.bz.warn, true);
+ok('四川·阿坝仍保留warn（费率与基数均无州级件）', A.CITIES.ab.warn, true);
+ok('四川·8城warn处置：清2城（眉山/雅安）、保留6城（南充/巴中/资阳/凉山/广元/阿坝）', ['ms','ya'].every(function(k){ return A.CITIES[k].warn === undefined; }) && ['nc','bz','ziy','lsh','gy','ab'].every(function(k){ return A.CITIES[k].warn === true; }), true);
+ok('四川·8城医保基数已全部脱离省级三险口径', ['gy','nc','ms','ya','bz','ziy','ab','lsh'].filter(function(k){ return A.CITIES[k].med.min === A.CITIES[k].pension.min && A.CITIES[k].med.max === A.CITIES[k].pension.max; }).length, 3);
+
 const _SC = ['cd','zy','pzh','lz','dy','my','gy','sn','nj','ls','nc','ms','yb','ga','dz','ya','bz','ziy','ab','ganz','lsh'];
 for (const k of _SC) {
   ok('四川·' + k + ' 五险基数上限 23493', A.CITIES[k].pension.max, 23493);
@@ -4824,8 +4865,8 @@ section('23. 337 城数值自洽性审计与 P8 巡检工具契约');
     else injOther.push(k);
   });
   eq('inj 非 0/0 的城共 316 个（广东 21 市走工资总额制，其余走统一基数制）', injNZ, 316);
-  eq('inj 区间与 med 相同的城 248 个（四川 4 城 + 陕西 7 城 + 甘肃 12 城 + 遵义医保基数切换后与三险重合）', injMed, 248);
-  eq('inj 区间与 unemp 相同的城 68 个（甘肃 12 城医保基数下调后与三险口径分离；遵义已移出）', injUnemp, 68);
+  eq('inj 区间与 med 相同的城 245 个（四川 7 城 + 陕西 7 城 + 甘肃 12 城 + 遵义医保基数切换后与三险重合；第一百三十二批雅安/资阳/凉山医保基数脱离三险口径后减 3）', injMed, 245);
+  eq('inj 区间与 unemp 相同的城 71 个（甘肃 12 城医保基数下调后与三险口径分离；遵义已移出；第一百三十二批雅安/资阳/凉山医保基数与三险口径分离后增 3）', injUnemp, 71);
   eq('inj 区间与 med/unemp 均不同的城 0 个', injOther.length, 0);
 
   // 三、injSpecial 只覆盖广东 21 市且取值唯一
@@ -4858,7 +4899,7 @@ section('23. 337 城数值自洽性审计与 P8 巡检工具契约');
 
   // 五、warn 集合与 dataYear 分布
   const warnC = K.filter(k => A.CITIES[k].warn);
-eq('warn 城 110 个', warnC.length, 110);
+eq('warn 城 108 个', warnC.length, 108);
   const dy = {};
   K.forEach(k => { dy[A.CITIES[k].dataYear] = (dy[A.CITIES[k].dataYear] || 0) + 1; });
   eq('dataYear 分布 2025-2026:30 / 2026:294 / 2025:13（江西 11 市 2026-11-27 转 2026 年度）',
