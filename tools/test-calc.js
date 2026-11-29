@@ -1500,13 +1500,13 @@ eq('遵义·公积金下限2130', A.CITIES.zuny.hf.min, 2130);
 eq('遵义·公积金上限24405（本批唯一改值）', A.CITIES.zuny.hf.max, 24405);
 eq('遵义·上限自校验 round(24405x12%)x2=5858', Math.round(24405 * 0.12) * 2, 5858);
 eq('遵义·下限自校验 round(2130x5%)x2=214', Math.round(2130 * 0.05) * 2, 214);
-eq('遵义·warn → true（医保基数为过渡执行值、2026年度件未取到）', A.CITIES.zuny.warn, true);
+eq('遵义·已清 warn（2026 年度参保缴费通知取得，基数两段式切换）', A.CITIES.zuny.warn === undefined, true);
 eq('铜仁·公积金下限2130', A.CITIES.trn.hf.min, 2130);
 eq('铜仁·公积金上限20650', A.CITIES.trn.hf.max, 20650);
 eq('铜仁·上限自校验 round(19544x12%)x2=4690', Math.round(19544 * 0.12) * 2, 4690);
 eq('铜仁·下限一档 round(2130x5%)x2=214', Math.round(2130 * 0.05) * 2, 214);
 eq('铜仁·下限三档 round(1890x5%)x2=190', Math.round(1890 * 0.05) * 2, 190);
-eq('铜仁·warn 保留（医保费率未找到）', A.CITIES.trn.warn, true);
+eq('铜仁·已清 warn（费率+基数比例+基数绝对值三向坐实）', A.CITIES.trn.warn === undefined, true);
 eq('黔东南·公积金下限2130', A.CITIES.qdn.hf.min, 2130);
 eq('黔东南·公积金上限20696', A.CITIES.qdn.hf.max, 20696);
 eq('黔东南·上限自校验 20696x24%=4967.04', Math.round(20696 * 0.24 * 100) / 100, 4967.04);
@@ -1514,7 +1514,7 @@ eq('黔东南·下限一档 2130x10%=213', 2130 * 0.10, 213);
 eq('黔东南·下限二档 1980x10%=198', 1980 * 0.10, 198);
 eq('黔东南·下限三档 1890x10%=189', 1890 * 0.10, 189);
 eq('黔东南·round(20696x24%)=4967≠官方 4967.04（保留两位小数）', Math.round(20696 * 0.24), 4967);
-eq('黔东南·warn 保留（医保费率未找到）', A.CITIES.qdn.warn, true);
+eq('黔东南·已清 warn（费率 7%、基数 60%~300%、大额 80 元/年均坐实）', A.CITIES.qdn.warn === undefined, true);
 // ---- 广东 茂名（医保 茂医保〔2025〕36号 + 2026 年度公积金基数通知） ----
 // 医保件：茂名市医保局+财政局+税务局，2025-12-27 印发，自 2026-01-01 至 2026-12-31。
 //   「我市职工基本医疗保险（含生育保险）缴费基数上限和下限分别调整为我市 2024 年全口径
@@ -1710,41 +1710,41 @@ eq('铜仁·医保基数上限22130.25（300%，未动）', A.CITIES.trn.med.max
 eq('铜仁·单位费率6.5%（含生育0.5%）未动', A.CITIES.trn.med.comp, .065);
 eq('铜仁·note 含铜医保发〔2025〕9号', A.CITIES.trn.note.indexOf('铜医保发〔2025〕9号') >= 0, true);
 eq('铜仁·note 含70％－300％逐字', A.CITIES.trn.note.indexOf('70％－300％') >= 0, true);
-eq('铜仁·note 说明未给绝对值', A.CITIES.trn.note.indexOf('未给绝对值') >= 0, true);
+eq('铜仁·note 引市人社局九档表坐实绝对值', A.CITIES.trn.note.indexOf('九档表') >= 0, true);
 eq('黔东南·医保基数下限5901.4→4426.05（60%）', A.CITIES.qdn.med.min, 4426.05);
 eq('黔东南·医保基数上限22130.25（300%，未动）', A.CITIES.qdn.med.max, 22130.25);
 eq('黔东南·单位费率7%未动', A.CITIES.qdn.med.comp, .07);
 eq('黔东南·note 含第十四条60%', A.CITIES.qdn.note.indexOf('第十四条') >= 0, true);
-eq('黔东南·note 含291件穷举', A.CITIES.qdn.note.indexOf('291件') >= 0, true);
+eq('黔东南·note 含「是否有效」为「是」的效力确认', A.CITIES.qdn.note.indexOf('是否有效') >= 0, true);
 eq('黔东南·下限与其社保基数下限同值（均7376.75×60%）', A.CITIES.qdn.med.min === A.CITIES.qdn.pension.min, true);
 eq('贵阳·医保基数下限5901.40（80%）保持不变', A.CITIES.guiy.med.min, 5901.4);
 eq('黔南·医保基数下限5901.40（80%）保持不变', A.CITIES.qn.med.min, 5901.4);
-eq('遵义·医保基数下限4394.70（改按贵州省2026年度全口径基数执行）', A.CITIES.zuny.med.min, 4394.7);
+eq('遵义·医保基数下限4426.05（2026-08 起切换省级新锚）', A.CITIES.zuny.med.min, 4426.05);
 eq('安顺·医保基数下限5901.40 保持不变（无市级件）', A.CITIES.ansh.med.min, 5901.4);
 eq('毕节·医保基数下限5901.40 保持不变（无市级件）', A.CITIES.bij.med.min, 5901.4);
 eq('六盘水·医保基数下限5901.40 保持不变（无市级件）', A.CITIES.lps.med.min, 5901.4);
 eq('黔西南·医保基数下限4394.70（2026年度省级全口径）', A.CITIES.qxn.med.min, 4394.7);
-eq('贵州9市州上限22130.25，例外为遵义与黔西南（21973.5）', ['guiy','lps','ansh','bij','trn','qxn','qdn','qn','zuny'].filter(function(k){return A.CITIES[k].med.max!==22130.25;}).length, 2);
+eq('贵州9市州上限 22130.25，仅黔西南例外（2025 年度件 21973.5）', ['guiy','lps','ansh','bij','trn','qxn','qdn','qn','zuny'].filter(function(k){return A.CITIES[k].med.max!==22130.25;}).length, 1);
 eq('铜仁下限严格小于贵阳下限', A.CITIES.trn.med.min < A.CITIES.guiy.med.min, true);
 eq('黔东南下限严格小于铜仁下限', A.CITIES.qdn.med.min < A.CITIES.trn.med.min, true);
-eq('铜仁warn 保留', A.CITIES.trn.warn, true);
-eq('黔东南warn 保留', A.CITIES.qdn.warn, true);
+eq('铜仁已清 warn', A.CITIES.trn.warn === undefined, true);
+eq('黔东南已清 warn', A.CITIES.qdn.warn === undefined, true);
 /* ===== 2026-10-14 · 贵州 5 市州医保基数下限比例与锚点逐市核实（改值 1 城）===== */
-eq('遵义·医保基数下限4394.70（省级全口径口径）', A.CITIES.zuny.med.min, 4394.7);
-eq('遵义·医保基数上限21973.50（省级全口径口径）', A.CITIES.zuny.med.max, 21973.5);
-eq('遵义·医保基数下限与黔西南省级锚一致 4394.70', A.CITIES.zuny.med.min, A.CITIES.qxn.med.min);
-eq('遵义·医保基数上限与黔西南省级锚一致 21973.50', A.CITIES.zuny.med.max, A.CITIES.qxn.med.max);
+eq('遵义·医保基数下限4426.05（＝7376.75×60%）', A.CITIES.zuny.med.min, 4426.05);
+eq('遵义·医保基数上限22130.25（＝7376.75×300%）', A.CITIES.zuny.med.max, 22130.25);
+eq('遵义已切换新锚、黔西南仍为 2025 年度件（两者下限相差 31.35）', Math.round((A.CITIES.zuny.med.min - A.CITIES.qxn.med.min) * 100) / 100, 31.35);
+eq('遵义上限 22130.25 高于黔西南 2025 年度件上限 21973.50', A.CITIES.zuny.med.max > A.CITIES.qxn.med.max, true);
 eq('遵义·单位费率6.5%未动（基本6.0%+生育0.5%）', A.CITIES.zuny.med.comp, .065);
 eq('遵义·个人2%未动', A.CITIES.zuny.med.emp, .02);
 eq('遵义·大额个人10元/月未动', A.CITIES.zuny.medFixEmp, 10);
-eq('遵义·社保基数4426.05~22130.25未动（养老口径与医保口径不同源）', A.CITIES.zuny.med.min !== A.CITIES.zuny.pension.min, true);
-eq('遵义·warn 新增 true（过渡执行值、2026年度件未取到）', A.CITIES.zuny.warn, true);
+eq('遵义·医保基数与养老基数同区间（均 4426.05~22130.25，切换后重合）', A.CITIES.zuny.med.min === A.CITIES.zuny.pension.min, true);
+eq('遵义·已清 warn（第一百二十九批）', A.CITIES.zuny.warn === undefined, true);
 eq('遵义·note 明写2026年度省级全口径基数区间', A.CITIES.zuny.note.indexOf('4394.70~21973.50') >= 0, true);
 eq('遵义·note 含官方件标题《关于做好2025年度职工基本医疗（生育）保险参保缴费工作的通知》', A.CITIES.zuny.note.indexOf('参保缴费工作的通知') >= 0, true);
-eq('遵义·note 含「2024年社平工资发布后」这一过渡条款', A.CITIES.zuny.note.indexOf('2024年社平工资发布后') >= 0, true);
-eq('遵义·note 含单位1%划入大额（比例型、不可建模）', A.CITIES.zuny.note.indexOf('按基本医疗单位缴费总额的1%划入') >= 0, true);
-eq('遵义医保基数上限与省级锚一致（不高于其余贵州城）', A.CITIES.zuny.med.max === A.CITIES.qxn.med.max, true);
-eq('黔东南(60%省级) < 遵义(省级全口径) < 铜仁(70%) < 贵阳黔南(80%)', [A.CITIES.qdn.med.min, A.CITIES.zuny.med.min, A.CITIES.trn.med.min, A.CITIES.guiy.med.min].join(','), '4426.05,4394.7,5163.73,5901.4');
+eq('遵义·note 含「2025年度社平工资发布后」这一切换条款', A.CITIES.zuny.note.indexOf('2025年度社平工资发布后') >= 0, true);
+eq('遵义·note 含单位按基本医疗缴费总额 1% 划入大额（比例型、不可建模）', A.CITIES.zuny.note.indexOf('按基本医疗单位缴费总额的 1% 划入') >= 0, true);
+eq('遵义医保基数上限＝全省 300% 锚 22130.25', A.CITIES.zuny.med.max, 22130.25);
+eq('黔东南(60%) = 遵义(60%切换后) < 铜仁(70%) < 贵阳黔南(80%)', [A.CITIES.qdn.med.min, A.CITIES.zuny.med.min, A.CITIES.trn.med.min, A.CITIES.guiy.med.min].join(','), '4426.05,4426.05,5163.73,5901.4');
 eq('安顺·值不改（安府办发〔2016〕31号口径过旧）', A.CITIES.ansh.med.min, 5901.4);
 eq('安顺·note 记入安府办发〔2016〕31号', A.CITIES.ansh.note.indexOf('安府办发〔2016〕31号') >= 0, true);
 eq('安顺·note 点明旧统计口径「在岗职工月平均工资」已停用', A.CITIES.ansh.note.indexOf('在岗职工月平均工资') >= 0, true);
@@ -1755,10 +1755,10 @@ eq('毕节·note 记入毕府发〔2023〕9号', A.CITIES.bij.note.indexOf('毕�
 eq('毕节·note 点明生育0.8%单列后与基本医疗费率相加（建模例外）', A.CITIES.bij.note.indexOf('0.8％缴纳生育保险费') >= 0, true);
 eq('毕节·warn 保留', A.CITIES.bij.warn, true);
 eq('六盘水·值不改', A.CITIES.lps.med.min, 5901.4);
-eq('六盘水·note 记入穷举件数（医保局28+64、人社231、市政府10）', A.CITIES.lps.note.indexOf('231件') >= 0, true);
+eq('六盘水·note 记入五栏穷举（部门文件15+黔医保发15+府办发15+府办函15+府发15）', A.CITIES.lps.note.indexOf('六盘水府办函') >= 0, true);
 eq('黔西南·医保基数下限4394.70（2026年度省级全口径）', A.CITIES.qxn.med.min, 4394.7);
-eq('黔西南·note 标注大额30.5元/月所引黔府办发〔2021〕4号未取到原文', A.CITIES.qxn.note.indexOf('黔府办发〔2021〕4号') >= 0, true);
-eq('黔西南·note 标注州医保局6个子栏穷举', A.CITIES.qxn.note.indexOf('6个子栏') >= 0, true);
+eq('黔西南·note 标注 30.5 系已废止件推算值、现行 21 元/月', A.CITIES.qxn.note.indexOf('逐年递增至 2025 年') >= 0, true);
+eq('黔西南·note 记入 2026 年度通告翻查无对应条目', A.CITIES.qxn.note.indexOf('2026 年度通告') >= 0, true);
 eq('黔西南·comp 是 0.06（州府办发〔2021〕4号 单位费率6%）', A.CITIES.qxn.med.comp, .06);
 eq('贵州6市州无一 med.comp 超过 0.1（排除百分号笔误）', ['guiy','zuny','ansh','bij','lps','trn','qxn','qdn','qn'].filter(function(k){return A.CITIES[k].med.comp>0.1;}).length, 0);
 
@@ -1983,12 +1983,12 @@ eq('黔东南·医保基数下限5901.40→4426.05（按州件60%口径修正，
 eq('黔东南·医保基数上限22130.25', A.CITIES.qdn.med.max, 22130.25);
 eq('黔东南·个人费率仍2%', A.CITIES.qdn.med.emp, .02);
 eq('黔东南·note 含第十五条', A.CITIES.qdn.note.indexOf('第十五条') >= 0, true);
-eq('黔东南·note 含自2024-01-01施行', A.CITIES.qdn.note.indexOf('自2024-01-01施行') >= 0, true);
+eq('黔东南·note 含第四十三条自 2024-01-01 施行', A.CITIES.qdn.note.indexOf('第四十三条自') >= 0, true);
 eq('黔东南·note 含大额160元（单位50）', A.CITIES.qdn.note.indexOf('160元') >= 0, true);
-eq('黔东南·warn 保留（医保单位费率之外的缺口见）', A.CITIES.qdn.warn, true);
+eq('黔东南·已清 warn（第一百二十九批）', A.CITIES.qdn.warn === undefined, true);
 eq('铜仁·医保单位费率6.5%官方坐实（含生育0.5%）', A.CITIES.trn.med.comp, .065);
 eq('铜仁·note 第十四条', A.CITIES.trn.note.indexOf('第十四条') >= 0, true);
-eq('铜仁·note 大额单位0.3%+个人48元', A.CITIES.trn.note.indexOf('个人48元/年') >= 0, true);
+eq('铜仁·note 含大额个人 48 元/年逐字', A.CITIES.trn.note.indexOf('职工每年个人缴纳48元') >= 0, true);
 eq('铜仁·公积金20650（2026年度）', A.CITIES.trn.hf.max, 20650);
 eq('三明·公积金下限1895（明住房〔2026〕2号）', A.CITIES.sm.hf.min, 1895);
 eq('三明·公积金上限26810', A.CITIES.sm.hf.max, 26810);
@@ -2171,7 +2171,51 @@ eq('贵阳·租金1500', A.CITIES.guiy.rent, 1500);
 eq('遵义·租金1100（三区户籍约196.8万）', A.CITIES.zuny.rent, 1100);
 eq('毕节·公积金上限21678.72', A.CITIES.bij.hf.max, 21678.72);
 eq('铜仁·租金800', A.CITIES.trn.rent, 800);
-eq('黔西南·大额30.5元/月', A.CITIES.qxn.medFixEmp, 30.5);
+eq('黔西南·大额个人 21 元/月（黔西南府办发〔2022〕13号第十三条（二））', A.CITIES.qxn.medFixEmp, 21);
+eq('黔西南·旧记 30.5 系已废止〔2021〕4号的 2025 年推算值（22.5+2×4）', Math.round((22.5 + 2 * 4) * 10) / 10, 30.5);
+
+/* ===== 2026-11-29 · 贵州 8 城 warn 复核（第一百二十九批）：清 3 城、改值 5 处 =====
+   省级边界：黔人社发〔2026〕7号（成文 2026-07-08、发布 2026-07-14，四部门联发）逐字
+   「2025年贵州省全口径城镇单位就业人员年平均工资为88521元」→ 月均 7376.75，×0.6=4426.05、×3=22130.25。
+   该件是统计指标公布件，省里只定「哪些项目计入基数」（黔医保发〔2019〕35号 + 黔医保函〔2021〕9号），
+   上下限比例与执行起点由各统筹区自行发文（黔府办发〔2024〕19号 推进省级统筹但未统一）。
+   清 warn 3 城：遵义（2026 年度参保缴费通知取得）、铜仁（费率+比例+绝对值三向坐实）、黔东南（费率/基数/大额齐备）。
+   保留 warn 5 城：六盘水/安顺/毕节（无本市 2026 年度费率与基数件）、黔西南（2026 年度基数件缺）、黔南（费率仅摘要级）。 */
+eq('贵州·9 市州 med.min 全部落在 4394.70（上一个省级 60% 锚）~5901.40（80% 锚）之间', ['guiy','lps','ansh','bij','trn','qxn','qdn','qn','zuny'].every(function(k){var c=A.CITIES[k];return c.med.min>=4394.7-0.01&&c.med.min<=5901.4+0.01;}), true);
+eq('贵州·锚点自校验 7376.75×0.6=4426.05', Math.round(7376.75 * 0.6 * 100) / 100, 4426.05);
+eq('贵州·锚点自校验 7376.75×0.7=5163.725，官方进位到 5163.73', Math.ceil(Math.round(7376.75 * 0.7 * 10000) / 100) / 100, 5163.73);
+eq('贵州·锚点自校验 7376.75×0.8=5901.40', Math.round(7376.75 * 0.8 * 100) / 100, 5901.4);
+eq('贵州·锚点自校验 88521÷12=7376.75', Math.round(88521 / 12 * 100) / 100, 7376.75);
+eq('六盘水·公积金上限 21774→21354（中心办事指南「当前执行标准」）', A.CITIES.lps.hf.max, 21354);
+eq('六盘水·公积金下限 1980 未动', A.CITIES.lps.hf.min, 1980);
+eq('六盘水·上限＝本市 2025 年度职工月均 7118×3', 7118 * 3, 21354);
+eq('六盘水·医保费率仍为占位值 6.5%', A.CITIES.lps.med.comp, .065);
+eq('六盘水·warn 保留（无本市 2026 年度费率与基数件）', A.CITIES.lps.warn, true);
+eq('安顺·医保 7% 为 2016 年不含生育口径，仍标 warn', A.CITIES.ansh.warn, true);
+eq('安顺·公积金上限 20874＝本市 2025 年度全口径月均 6958×3', 6958 * 3, 20874);
+eq('安顺·公积金下限 2130（西秀/平坝）', A.CITIES.ansh.hf.min, 2130);
+eq('毕节·生育 0.8% 单列、基本医疗费率缺，仍标 warn', A.CITIES.bij.warn, true);
+eq('毕节·公积金上限 21678.72 逐字坐实', A.CITIES.bij.hf.max, 21678.72);
+eq('毕节·单方月缴存额上限 21678.72×12%=2601.4464→2601.45', Math.round(21678.72 * 0.12 * 100 + 0.5) / 100, 2601.45);
+eq('毕节·合计月缴存额上限 2601.45×2=5202.90（官方件记 5,202.89，差额 0.01 系官方按未截断值×2 取整）', Math.round(2601.45 * 2 * 100) / 100 - 5202.89 < 0.02, true);
+eq('铜仁·医保基数下限 5163.73＝7376.75×70%（官方九档表二档值）', A.CITIES.trn.med.min, 5163.73);
+eq('铜仁·大额个人 48 元/年→4 元/月', A.CITIES.trn.medFixEmp, 4);
+eq('铜仁·48÷12=4', 48 / 12, 4);
+eq('黔西南·医保费率 6% 由 13 号第十三条（一）坐实', A.CITIES.qxn.med.comp, .06);
+eq('黔西南·医保基数仍为 2025 年度值 4394.70~21973.50（2026 年度通告缺）', A.CITIES.qxn.med.min, 4394.7);
+eq('黔西南·warn 保留（2026 年度基数件缺）', A.CITIES.qxn.warn, true);
+eq('黔西南·公积金上限 21781＝州 2025 年度年均 87125.22÷12×3 取整', Math.round(87125.22 / 12 * 3), 21781);
+eq('黔东南·医保 7% 未动', A.CITIES.qdn.med.comp, .07);
+eq('黔东南·大额 80 元/年含账户划入 30 元→现金 50 元/年→4.17 元/月', A.CITIES.qdn.medFixEmp, 4.17);
+eq('黔东南·现金口径 50÷12 四舍五入两位=4.17', Math.round(50 / 12 * 100) / 100, 4.17);
+eq('黔东南·医保基数与社保基数同区间（均 60%~300%）', A.CITIES.qdn.med.min === A.CITIES.qdn.pension.min, true);
+eq('黔南·医保费率仍为占位值 6.5%，warn 保留', A.CITIES.qn.warn, true);
+eq('黔南·公积金上限 20658＝州 2025 年度全口径月均 6886×3', 6886 * 3, 20658);
+eq('黔南·州全口径月均 82635÷12=6886.25→6886', Math.round(82635 / 12), 6886);
+eq('贵州 5 城仍标 warn（六盘水/安顺/毕节/黔西南/黔南）', ['lps','ansh','bij','qxn','qn'].every(function(k){return A.CITIES[k].warn===true;}), true);
+eq('贵州 3 城已清 warn（遵义/铜仁/黔东南）', ['zuny','trn','qdn'].every(function(k){return A.CITIES[k].warn===undefined;}), true);
+eq('贵州 9 市州 warn 数 5', ['guiy','lps','ansh','bij','trn','qxn','qdn','qn','zuny'].filter(function(k){return A.CITIES[k].warn===true;}).length, 5);
+
 
 /* 甘肃 / 宁夏 / 内蒙古 / 新疆 / 青海 / 海南 参数抽查（对照官方文件） */
 eq('甘肃·基数下限(甘人社通〔2026〕218号)', A.CITIES.lzh.pension.min, 4526);
@@ -4729,8 +4773,8 @@ section('23. 337 城数值自洽性审计与 P8 巡检工具契约');
     else injOther.push(k);
   });
   eq('inj 非 0/0 的城共 316 个（广东 21 市走工资总额制，其余走统一基数制）', injNZ, 316);
-  eq('inj 区间与 med 相同的城 247 个（四川 4 城 + 陕西 7 城 + 甘肃 12 城医保基数脱离三险口径）', injMed, 247);
-  eq('inj 区间与 unemp 相同的城 69 个（甘肃 12 城医保基数下调后与三险口径分离）', injUnemp, 69);
+  eq('inj 区间与 med 相同的城 248 个（四川 4 城 + 陕西 7 城 + 甘肃 12 城 + 遵义医保基数切换后与三险重合）', injMed, 248);
+  eq('inj 区间与 unemp 相同的城 68 个（甘肃 12 城医保基数下调后与三险口径分离；遵义已移出）', injUnemp, 68);
   eq('inj 区间与 med/unemp 均不同的城 0 个', injOther.length, 0);
 
   // 三、injSpecial 只覆盖广东 21 市且取值唯一
@@ -4763,7 +4807,7 @@ section('23. 337 城数值自洽性审计与 P8 巡检工具契约');
 
   // 五、warn 集合与 dataYear 分布
   const warnC = K.filter(k => A.CITIES[k].warn);
-eq('warn 城 118 个', warnC.length, 118);
+eq('warn 城 115 个', warnC.length, 115);
   const dy = {};
   K.forEach(k => { dy[A.CITIES[k].dataYear] = (dy[A.CITIES[k].dataYear] || 0) + 1; });
   eq('dataYear 分布 2025-2026:30 / 2026:294 / 2025:13（江西 11 市 2026-11-27 转 2026 年度）',
