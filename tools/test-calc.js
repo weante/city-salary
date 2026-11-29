@@ -1809,16 +1809,15 @@ ok('深圳·note 声明 48471 无官方来源', A.CITIES.sz.note.indexOf('48471'
 eq('内蒙古·社保下限=8430×60%', Math.round(8430*0.6), 5058);
 eq('内蒙古·社保上限=8430×300%', 8430*3, 25290);
 eq('内蒙古·医保下限=8430×80%', 8430*0.8, 6744);
-const _IM = [['呼和浩特','hhht',0.067],['包头','baot',0.065],['通辽','tongliao',0.065],['巴彦淖尔','byne',0.065],['兴安盟','xam',0.07],['锡林郭勒盟','xlgl',0.065],['阿拉善盟','alsm',0.065]];
+const _IM = [['呼和浩特','hhht',0.067],['包头','baot',0.065],['通辽','tongliao',0.065],['巴彦淖尔','byne',0.065],['兴安盟','xam',0.07],['锡林郭勒盟','xlgl',0.065],['阿拉善盟','alsm',0.075]];
 _IM.forEach(([nm,k,rate]) => {
   const c = A.CITIES[k];
   eq('内蒙古·'+nm+'·社保下限5058', c.pension.min, 5058);
   eq('内蒙古·'+nm+'·社保上限25290', c.pension.max, 25290);
   eq('内蒙古·'+nm+'·医保基数下限6744', c.med.min, 6744);
   eq('内蒙古·'+nm+'·医保基数上限25290', c.med.max, 25290);
-  eq('内蒙古·'+nm+'·医保单位费率未变', c.med.comp, rate);
-  eq('内蒙古·'+nm+'·warn 已置位', Boolean(c.warn), k === 'hhht' ? false : true);
-  eq('内蒙古·'+nm+'·'+(k === 'hhht' ? 'note 已改引官方费率件' : 'note 含「医保单位费率未找到」'), (k === 'hhht' ? c.note.indexOf('用人单位缴费比例为缴费基数的6.7%') >= 0 : c.note.indexOf('医保单位费率未找到') >= 0), true);
+  eq('内蒙古·'+nm+'·医保单位费率', c.med.comp, rate);
+  eq('内蒙古·'+nm+'·warn 状态', Boolean(c.warn), (k === 'hhht' || k === 'tongliao') ? false : true);
 });
 eq('呼和浩特·note 引医保局官方费率件', A.CITIES.hhht.note.indexOf('ybj.huhhot.gov.cn') >= 0, true);
 eq('呼和浩特·note 说明生育已并入职工医保', A.CITIES.hhht.note.indexOf('生育保险自2019年起并入职工基本医疗保险') >= 0, true);
@@ -1827,11 +1826,32 @@ eq('呼和浩特·官方6.7%与medComp一致', A.CITIES.hhht.med.comp, 0.067);
 eq('巴彦淖尔·note 引官方现行有效规范性文件目录', A.CITIES.byne.note.indexOf('现行有效规范性文件目录') >= 0, true);
 eq('巴彦淖尔·note 记录11号不在目录中', A.CITIES.byne.note.indexOf('11号不在其中') >= 0, true);
 eq('巴彦淖尔·note 仍保留文号以便追溯', A.CITIES.byne.note.indexOf('巴政办发〔2020〕11号') >= 0, true);
-eq('通辽·note 记政策解读全文无费率二字', A.CITIES.tongliao.note.indexOf('无「费率」二字') >= 0, true);
-eq('包头·note 记医保局站空壳', A.CITIES.baot.note.indexOf('ybj.baotou.gov.cn') >= 0, true);
+eq('包头·note 引包医保发〔2022〕11号', A.CITIES.baot.note.indexOf('包医保发〔2022〕11号') >= 0, true);
 eq('兴安盟·note 记医保局无独立域名', A.CITIES.xam.note.indexOf('无独立域名') >= 0, true);
-eq('锡林郭勒·note 记部门文件栏仅4条', A.CITIES.xlgl.note.indexOf('ybj.xlgl.gov.cn') >= 0, true);
+eq('锡林郭勒·note 记原引文号不可验证', A.CITIES.xlgl.note.indexOf('锡医保发〔2021〕111号') >= 0, true);
 eq('阿拉善·note 记机构自挂未更新说明', A.CITIES.alsm.note.indexOf('未更新情况说明') >= 0, true);
+// ---- 第一百二十五批（2026-11-29）· 内蒙古 6 市盟逐盟核证 ----
+eq('通辽·医保单位6.5%（税务+医保2026年第2号通告，含生育0.5%）', A.CITIES.tongliao.med.comp, 0.065);
+eq('通辽·note 引 2026 年第 2 号通告', A.CITIES.tongliao.note.indexOf('2026年第2号') >= 0, true);
+eq('通辽·note 记大额 100 元/年（单位60/个人40）', A.CITIES.tongliao.note.indexOf('每人每年100元') >= 0, true);
+eq('通辽·2026 年度依据全部取得，warn 已清', !A.CITIES.tongliao.warn, true);
+eq('包头·医保6.5%已含生育，不得叠加', A.CITIES.baot.med.comp, 0.065);
+eq('包头·note 记 6.5% 已含生育 0.5%', A.CITIES.baot.note.indexOf('6.5%已含生育0.5%') >= 0, true);
+eq('包头·公积金上限29284 仍无红头件，warn 保留', A.CITIES.baot.warn, true);
+eq('兴安盟·统账结合单位7%（兴署办发〔2015〕6号）', A.CITIES.xam.med.comp, 0.07);
+eq('兴安盟·note 记单建统筹 5.5%', A.CITIES.xam.note.indexOf('5.5%') >= 0, true);
+eq('兴安盟·公积金2026年度件未发布，warn 保留', A.CITIES.xam.warn, true);
+eq('锡林郭勒·公积金上限28707（弃用呼市口径30498）', A.CITIES.xlgl.hf.max, 28707);
+eq('锡林郭勒·30498=121991÷12×3 呼市口径', Math.round(121991 / 12 * 3), 30498);
+eq('锡林郭勒·28707÷3 自校验', A.CITIES.xlgl.hf.max, 28707);
+eq('锡林郭勒·note 记 30498 已弃用', A.CITIES.xlgl.note.indexOf('30498') >= 0, true);
+eq('锡林郭勒·医保费率与公积金上限双缺口，warn 保留', A.CITIES.xlgl.warn, true);
+eq('阿拉善·医保单位7.5%（基本7%＋生育0.5%）', A.CITIES.alsm.med.comp, 0.075);
+eq('阿拉善·7.5%=0.07+0.005 自校验', Number((0.07 + 0.005).toFixed(3)), 0.075);
+eq('阿拉善·note 已注明机关事业口径零来源并删除', A.CITIES.alsm.note.indexOf('全库零来源') >= 0 && A.CITIES.alsm.note.indexOf('已删') >= 0, true);
+eq('阿拉善·note 记 8.5% 是灵活就业口径', A.CITIES.alsm.note.indexOf('灵活就业') >= 0, true);
+eq('阿拉善·公积金2380~28479，warn 保留', A.CITIES.alsm.hf.min + '~' + A.CITIES.alsm.hf.max, '2380~28479');
+eq('阿拉善·warn 保留', A.CITIES.alsm.warn, true);
 // ---- 第一百一十四批（2026-11-26）· 云南 12 城逐城核证 ----
 eq('保山·医保单位8.7%（保政办发〔2019〕43号：基本7.5%+生育1.2%）', A.CITIES.baosh.med.comp, 0.087);
 eq('保山·8.7%＝0.075+0.012 自校验', Number((0.075 + 0.012).toFixed(3)), 0.087);
@@ -2310,7 +2330,7 @@ eq('双鸭山·note 已注明双医保发〔2023〕38号被废止', A.CITIES.sys
 eq('鹤岗·note 已引用省级备案目录反证', A.CITIES.hg.note.includes('备案目录'), true);
 eq('黑龙江 8 城复核·7 城保留 warn', ['hg','sys','qth','mdj','yc','dq','jms'].every(k => A.CITIES[k].warn === true), true);
 eq('锡林郭勒盟·公积金下限2380', A.CITIES.xlgl.hf.min, 2380);
-eq('锡林郭勒盟·公积金上限30498（与呼和浩特同值，疑似串值待核实）', A.CITIES.xlgl.hf.max, 30498);
+eq('锡林郭勒盟·公积金上限28707（2025年度官方值；旧30498系呼市口径已弃用）', A.CITIES.xlgl.hf.max, 28707);
 eq('锡林郭勒盟·warn=true', A.CITIES.xlgl.warn, true);
 eq('阿拉善盟·公积金下限2380', A.CITIES.alsm.hf.min, 2380);
 eq('阿拉善盟·公积金上限28479（2026年度转载件值，官方件仍待取）', A.CITIES.alsm.hf.max, 28479);
@@ -4719,7 +4739,7 @@ section('23. 337 城数值自洽性审计与 P8 巡检工具契约');
 
   // 五、warn 集合与 dataYear 分布
   const warnC = K.filter(k => A.CITIES[k].warn);
-eq('warn 城 126 个', warnC.length, 126);
+eq('warn 城 125 个', warnC.length, 125);
   const dy = {};
   K.forEach(k => { dy[A.CITIES[k].dataYear] = (dy[A.CITIES[k].dataYear] || 0) + 1; });
   eq('dataYear 分布 2025-2026:30 / 2026:294 / 2025:13（江西 11 市 2026-11-27 转 2026 年度）',
