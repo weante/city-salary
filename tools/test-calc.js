@@ -2354,8 +2354,8 @@ eq('伊犁·最低比例 5%：单位/个人各 ceil(1750×5%)=88', Math.ceil(175
 eq('伊犁·月缴存额下限 88×2=176（官方按每侧取整后再相加）', Math.ceil(1750 * 0.05) * 2, 176);
 eq('伊犁·上限÷3=2025 年月均工资8728', 26184 / 3, 8728);
 /* 医保费率仍是死路：14 地州逐地州自定（6.5%~9.8%，含生育 0.5%~1%），自治区医保局无统件 */
-eq('新疆·后 8 城 warn（阿勒泰取到在职口径已撤，新增乌鲁木齐/克拉玛依/昌吉/阿克苏/克孜勒苏/喀什）', XJ.filter(k => A.CITIES[k].warn).map(k => A.CITIES[k].name).join(','), '乌鲁木齐,克拉玛依,昌吉,阿克苏,克孜勒苏,喀什,伊犁,塔城');
-eq('新疆·warn 恰好 8 城', XJ.filter(k => A.CITIES[k].warn).length, 8);
+eq('新疆·仅塔城仍 warn（第一百二十三批清 7 城）', XJ.filter(k => A.CITIES[k].warn).map(k => A.CITIES[k].name).join(','), '塔城');
+eq('新疆·warn 恰好 1 城', XJ.filter(k => A.CITIES[k].warn).length, 1);
 eq('伊犁·医保单位费率8.5%（含生育，已坐实）', A.CITIES.ylz.med.comp, 0.085);
 eq('阿勒泰·医保单位费率 9.5%（由退休/灵活就业口径误判改正）', A.CITIES.alt.med.comp, 0.095);
 eq('新疆·乌鲁木齐租金1500', A.CITIES.wlmq.rent, 1500);
@@ -2856,7 +2856,7 @@ ok('新疆·阿克苏note写明分档', A.CITIES.aks.note.includes('其余 7 县
 ok('新疆·喀什note写明塔什库尔干县1900', A.CITIES.kashi.note.includes('塔什库尔干县 1900'), true);
 ok('新疆·哈密note写明巴里坤伊吾1750', A.CITIES.hami.note.includes('巴里坤/伊吾1750'), true);
 eq('新疆·14市州社保基数统一不变 5246~26231', ["wlmq","klmy","tlf","hami","cjz","boz","bygl","aks","kzls","kashi","ht","tc","alt"].concat(['ylz']).every(function (k) { return A.CITIES[k].pension.min === 5246 && A.CITIES[k].pension.max === 26231; }), true);
-ok('新疆·医保单位费率未取到市级件的2城仍标 warn（阿勒泰已取到在职口径故撤）', ['ylz','tc'].every(function (k) { return A.CITIES[k].warn === true; }), true);
+ok('新疆·仅塔城仍标 warn（伊犁 8.5% 已由2026版待遇手册坐实）', A.CITIES.tc.warn === true && A.CITIES.ylz.warn === undefined, true);
 eq('新疆·公积金14地州全部有官方件（新增的 6 个 warn 均因医保费率缺口而非公积金）', ["wlmq","klmy","tlf","hami","cjz","boz","bygl","aks","kzls","kashi","ht","tc","alt"].concat(['ylz']).every(function (k) { return A.CITIES[k].hf.min > 0 && A.CITIES[k].hf.max > A.CITIES[k].hf.min; }), true);
 eq('定西·医保单位费率6.7%不变', A.CITIES.dx.med.comp, 0.067);
 
@@ -2993,18 +2993,18 @@ eq('青海 8 市州中仅西宁与海西有中心自有域名（xnzfgjj.com / hx
   ok('阿勒泰 社保基数 5246~26231 不变', A.CITIES.alt.pension.min === 5246 && A.CITIES.alt.pension.max === 26231, true);
 
   // --- 新增 warn 的 6 城（费率只有一半或完全没有官方件）---
-  eq('乌鲁木齐 warn 新增（生育 0.8% 已证、单位基本医保 9.0% 无件）', A.CITIES.wlmq.warn, true);
-  eq('克拉玛依 warn 新增（基本医保 7.3% 属反推）', A.CITIES.klmy.warn, true);
-  eq('昌吉 warn 新增（9%+0.5% 属反推）', A.CITIES.cjz.warn, true);
-  eq('阿克苏 warn 新增（阿地医保发〔2019〕26号 未取到）', A.CITIES.aks.warn, true);
-  eq('克孜勒苏 warn 新增（无任何市级费率件）', A.CITIES.kzls.warn, true);
-  eq('喀什 warn 新增（站点对本机出口 403）', A.CITIES.kashi.warn, true);
-  ok('乌鲁木齐 note 说明乌政办〔2019〕111号 不在规范性文件库', A.CITIES.wlmq.note.indexOf('不在乌市 37 页规范性文件库') >= 0, true);
-  ok('克拉玛依 note 说明基本医保 7.3% 属反推', A.CITIES.klmy.note.indexOf('属反推') >= 0, true);
-  ok('昌吉 note 说明 9%+0.5% 属反推', A.CITIES.cjz.note.indexOf('属反推') >= 0, true);
-  ok('阿克苏 note 说明本轮未取到该件', A.CITIES.aks.note.indexOf('本轮站内检索未取到该件') >= 0, true);
-  ok('克孜勒苏 note 说明 29 条规范性文件全是农业林草水价燃气', A.CITIES.kzls.note.indexOf('农业林草水价燃气') >= 0, true);
-  ok('喀什 note 说明整站 403', A.CITIES.kashi.note.indexOf('403') >= 0, true);
+  eq('乌鲁木齐 warn 已清（乌政办〔2019〕111号逐字 9.8%）', A.CITIES.wlmq.warn, undefined);
+  eq('克拉玛依 warn 已清（2021解读逐字 8.3% 含生育1%）', A.CITIES.klmy.warn, undefined);
+  eq('昌吉 warn 已清（昌州医保发〔2022〕3号明示 0.5% 生育为另加之数）', A.CITIES.cjz.warn, undefined);
+  eq('阿克苏 warn 已清（政策问答逐字 7%+0.5%=7.5%）', A.CITIES.aks.warn, undefined);
+  eq('克孜勒苏 warn 已清（克政办发〔2019〕23号 统一按8.5%）', A.CITIES.kzls.warn, undefined);
+  eq('喀什 warn 已清（2026-07-15 解读逐字 6.8%）', A.CITIES.kashi.warn, undefined);
+  ok('乌鲁木齐 note 含 乌政办〔2019〕111号 与 9.8% 逐字', A.CITIES.wlmq.note.indexOf('乌政办〔2019〕111号') >= 0 && A.CITIES.wlmq.note.indexOf('统一按9.8%执行') >= 0, true);
+  ok('克拉玛依 note 含 8.3% 含生育1% 与 克医保规〔2026〕4号', A.CITIES.klmy.note.indexOf('含生育保险1%') >= 0 && A.CITIES.klmy.note.indexOf('克医保规〔2026〕4号') >= 0, true);
+  ok('昌吉 note 含 昌州医保发〔2022〕3号 与 不含0.5%生育费率', A.CITIES.cjz.note.indexOf('昌州医保发〔2022〕3号') >= 0 && A.CITIES.cjz.note.indexOf('不含0.5%生育费率') >= 0, true);
+  ok('阿克苏 note 含 阿地医保发〔2019〕26号 与 政策问答逐字', A.CITIES.aks.note.indexOf('阿地医保发〔2019〕26号') >= 0 && A.CITIES.aks.note.indexOf('合计7.5%') >= 0, true);
+  ok('克孜勒苏 note 含 克政办发〔2019〕23号 与 统一按8.5%', A.CITIES.kzls.note.indexOf('克政办发〔2019〕23号') >= 0 && A.CITIES.kzls.note.indexOf('统一按8.5%') >= 0, true);
+  ok('喀什 note 含 6.8% 含生育0.8% 与 84号未核实说明', A.CITIES.kashi.note.indexOf('含6%基本医疗保险、0.8%生育保险') >= 0 && A.CITIES.kashi.note.indexOf('喀署办发〔2021〕84号') >= 0, true);
 
   // --- 补 URL 的 5 城（报告转述、父代理复取 000 未复核）---
   ok('和田 note 含和行办规〔2025〕3号与 URL', A.CITIES.ht.note.indexOf('和行办规〔2025〕3号') >= 0 && A.CITIES.ht.note.indexOf('xjht.gov.cn/xjht/') >= 0, true);
@@ -3017,10 +3017,30 @@ eq('青海 8 市州中仅西宁与海西有中心自有域名（xnzfgjj.com / hx
   ok('5 城 medComp 数值全部不变', A.CITIES.ht.med.comp === 0.065 && A.CITIES.bygl.med.comp === 0.07 && A.CITIES.boz.med.comp === 0.095 && A.CITIES.tlf.med.comp === 0.067 && A.CITIES.hami.med.comp === 0.065, true);
 
   // --- 未动的 3 城保持 warn（估算值）---
-  eq('伊犁 warn 保留（现行明确值仍未取到）', A.CITIES.ylz.warn, true);
-  eq('塔城 warn 保留（现行明确值仍未取到）', A.CITIES.tc.warn, true);
+  eq('伊犁 warn 已清（2026版待遇手册逐字 单位承担8.5%）', A.CITIES.ylz.warn, undefined);
+  eq('塔城 warn 保留（唯一费率件仅给降费后 7.5% 不含生育）', A.CITIES.tc.warn, true);
   ok('新疆 14 地州社保基数仍统一 5246~26231', ['wlmq','klmy','tlf','hami','cjz','boz','bygl','aks','kzls','kashi','ht','ylz','tc','alt'].every(k => A.CITIES[k].pension.min === 5246 && A.CITIES[k].pension.max === 26231), true);
   ok('阿勒泰 medComp 与昌吉、博州同为 9.5%', A.CITIES.alt.med.comp === A.CITIES.cjz.med.comp && A.CITIES.alt.med.comp === A.CITIES.boz.med.comp, true);
+
+  /* ===== 2026-11-29 · 新疆 8 城 warn 复核（第一百二十三批，warn 138→131）===== */
+  eq('乌鲁木齐 9.8% 不变', A.CITIES.wlmq.med.comp, 0.098);
+  ok('乌鲁木齐 note 引 乌政办〔2019〕111号 扫描件 URL', A.CITIES.wlmq.note.indexOf('44c0ea80cedf4acab618ef303176a1df.shtml') >= 0, true);
+  eq('克拉玛依 8.3% 不变', A.CITIES.klmy.med.comp, 0.083);
+  ok('克拉玛依 note 记 单险7.3% 由灵活就业 9%=7.3%+1.7% 坐实', A.CITIES.klmy.note.indexOf('9%=7.3%（统筹）+1.7%（个账）') >= 0, true);
+  ok('克拉玛依 note 记 大额单位 0.6% 另计', A.CITIES.klmy.note.indexOf('大额医疗费用补助单位0.6% 另计') >= 0, true);
+  eq('昌吉 9.5% 不变', A.CITIES.cjz.med.comp, 0.095);
+  ok('昌吉 note 记 降费到期恢复原费率', A.CITIES.cjz.note.indexOf('阶段性降费到期后恢复至原费率') >= 0, true);
+  eq('阿克苏 7.5% 不变', A.CITIES.aks.med.comp, 0.075);
+  ok('阿克苏 note 记 26号正文未上网、数值引政策问答', A.CITIES.aks.note.indexOf('正文未上网') >= 0, true);
+  eq('克州 8.5% 不变', A.CITIES.kzls.med.comp, 0.085);
+  ok('克州 note 引 克政办发〔2019〕23号 统一按8.5%', A.CITIES.kzls.note.indexOf('克政办发〔2019〕23号') >= 0 && A.CITIES.kzls.note.indexOf('统一按8.5%') >= 0, true);
+  eq('喀什 6.8% 不变', A.CITIES.kashi.med.comp, 0.068);
+  eq('伊犁 8.5% 不变', A.CITIES.ylz.med.comp, 0.085);
+  ok('伊犁 note 引 2026版待遇手册 URL', A.CITIES.ylz.note.indexOf('be6f7d68f38b480796d6da63de68b41c.shtml') >= 0, true);
+  eq('塔城 8% 不变（估算值保留）', A.CITIES.tc.med.comp, 0.08);
+  ok('塔城 note 记 唯一费率件只给降费后 7.5%（不含生育）', A.CITIES.tc.note.indexOf('不含生育保险）单位缴费率至7.5%') >= 0, true);
+  ok('7 城已清 warn、仅塔城保留', ['wlmq','klmy','cjz','aks','kzls','kashi','ylz'].every(function (k) { return A.CITIES[k].warn === undefined; }) && A.CITIES.tc.warn === true, true);
+  ok('新疆 8 城医保基数仍为自治区统一 5246~26231', ['wlmq','klmy','cjz','aks','kzls','kashi','ylz','tc'].every(function (k) { return A.CITIES[k].med.min === 5246 && A.CITIES[k].med.max === 26231; }), true);
 
   /* ===== 2026-10-15 · 辽宁 6 城医保费率渠道穷举 + 朝阳医保基数现行性坐实 ===== */
   ok('辽宁·费率已清 warn 7 城（鞍山/营口/铁岭/辽阳/葫芦岛/朝阳/丹东）', ['as','yk','tl','lyo','hld','cy','dd'].every(k => A.CITIES[k].warn === undefined), true);
@@ -4690,7 +4710,7 @@ section('23. 337 城数值自洽性审计与 P8 巡检工具契约');
 
   // 五、warn 集合与 dataYear 分布
   const warnC = K.filter(k => A.CITIES[k].warn);
-eq('warn 城 138 个', warnC.length, 138);
+eq('warn 城 131 个', warnC.length, 131);
   const dy = {};
   K.forEach(k => { dy[A.CITIES[k].dataYear] = (dy[A.CITIES[k].dataYear] || 0) + 1; });
   eq('dataYear 分布 2025-2026:30 / 2026:294 / 2025:13（江西 11 市 2026-11-27 转 2026 年度）',
