@@ -804,8 +804,13 @@ eq('南京·医保单位7.8%(含生育)', A.CITIES.nanj.med.comp, 0.078);
 eq('南京·大病救助10元/月(个人)', A.CITIES.nanj.medFixEmp, 10);
 eq('南京·公积金下限2660', A.CITIES.nanj.hf.min, 2660);
 eq('南京·公积金上限42400', A.CITIES.nanj.hf.max, 42400);
+eq('苏州·公积金下限5025（本市社保最低缴费基数，苏州房金〔2026〕41号）', A.CITIES.su.hf.min, 5025);
 eq('苏州·公积金上限40600', A.CITIES.su.hf.max, 40600);
-eq('徐州·个人固定额=大病6元+长护险70元/年≈11.83', A.CITIES.xz.medFixEmp, 11.83);
+eq('苏州·医保7.8%=基本7%苏医保待医〔2020〕23号+生育0.8%苏州政规〔2026〕10号', A.CITIES.su.med.comp, 0.078);
+eq('苏州·已清warn', A.CITIES.su.warn !== true, true);
+eq('徐州·个人固定额=大病6元/月（长护险个人20元/年从个人账户划转、不计入）', A.CITIES.xz.medFixEmp, 6);
+eq('徐州·医保单位合计10%=基本9%徐政规〔2023〕8号+生育1%', A.CITIES.xz.med.comp, 0.10);
+eq('徐州·已清warn', A.CITIES.xz.warn !== true, true);
 eq('徐州·公积金下限2430(徐公积金委〔2026〕1号)', A.CITIES.xz.hf.min, 2430);
 eq('徐州·公积金上限32917(徐公积金委〔2026〕1号)', A.CITIES.xz.hf.max, 32917);
 eq('淮安·公积金下限2430(淮房委〔2026〕3号)', A.CITIES.ha.hf.min, 2430);
@@ -873,14 +878,14 @@ ok('浙江·丽水医保单位费率仍标注未找到市级值', A.CITIES.lish.
     if (c.pension.min !== 5025 || c.pension.max !== 25127) { bad++; emit('  ✗ ' + k + ' 基数未落地'); }
     if (c.med.min !== 5025 || c.med.max !== 25127) { bad++; emit('  ✗ ' + k + ' 医保基数未同步'); }
     if (c.dataYear !== '2026' || (c.dataNext || null) !== null) { badYr++; emit('  ✗ ' + k + ' 年度口径未改'); }
-    const shouldWarn = ['nanj', 'su', 'wx', 'xz', 'lyg', 'yz', 'sq'].indexOf(k) >= 0;
+    const shouldWarn = ['nanj', 'yz'].indexOf(k) >= 0;
     if (shouldWarn ? c.warn !== true : !!c.warn) { badWarn++; emit('  ✗ ' + k + (shouldWarn ? ' warn 被误清' : ' warn 应清未清')); }
     if ((c.note || '').indexOf('24762') >= 0 || (c.note || '').indexOf('4952；') >= 0) { badNote++; emit('  ✗ ' + k + ' note 残留旧值'); }
   }
   eq('江苏·13 城五险基数全部落地 5025~25127', bad, 0);
   eq('江苏·13 城医保基数与养老同口径', bad, 0);
   eq('江苏·13 城 dataYear=2026 / dataNext=null', badYr, 0);
-  eq('江苏·13 城 warn 处置正确（6 城逐字坐实清 warn，7 城保留）', badWarn, 0);
+  eq('江苏·13 城 warn 处置正确（第一百二十四批再清 5 城，仅南京/扬州保留）', badWarn, 0);
   eq('江苏·13 城 note 无旧值残留', badNote, 0);
   eq('江苏·note 逐城引用苏人社发〔2026〕30号', JS13.filter(k => (A.CITIES[k].note || '').indexOf('苏人社发〔2026〕30号') >= 0).length, 13);
   eq('江苏·note 已删除从未证实的「苏税发」文号', JS13.filter(k => (A.CITIES[k].note || '').indexOf('苏税发') >= 0).length, 0);
@@ -1085,7 +1090,11 @@ eq('浙江·丽水·公积金上限37485（2026年度）', A.CITIES.lish.hf.max,
 eq('浙江·丽水·note含丽政办发〔2021〕61号', A.CITIES.lish.note.indexOf('丽政办发〔2021〕61号') >= 0, true);
 eq('南通已清warn（通政规〔2025〕7号与通金管〔2026〕77号均逐字坐实）', A.CITIES.nt.warn !== true, true);
 eq('泰州已清warn（2026-01-22补充通知坐实下限2660）', A.CITIES.tz.warn !== true, true);
-eq('无锡仍warn（生育费率无件）', A.CITIES.wx.warn, true);
+eq('无锡已清warn（生育0.8%见锡政办发〔2017〕167号）', A.CITIES.wx.warn !== true, true);
+eq('连云港已清warn（连政规发〔2020〕3号8%含生育）', A.CITIES.lyg.warn !== true, true);
+eq('宿迁已清warn（基本7%宿医保发〔2023〕8号+生育1%苏政复〔2018〕45号）', A.CITIES.sq.warn !== true, true);
+eq('南京仍warn（2024年以来无市级费率延续件）', A.CITIES.nanj.warn, true);
+eq('扬州仍warn（8.5%仅见政策问答、2024年后无规范性文件重申）', A.CITIES.yz.warn, true);
 ['czh','nt','ha','ych','tz','zjh'].forEach(k => eq('江苏·' + k + ' 已清warn', A.CITIES[k].warn !== true, true));
 eq('金华仍warn（公积金上限无官方文本）', A.CITIES.jh.warn, true);
 eq('宁波已清warn（医保8.5%与公积金2026年度件均已坐实）', A.CITIES.nb.warn !== true, true);
@@ -4710,7 +4719,7 @@ section('23. 337 城数值自洽性审计与 P8 巡检工具契约');
 
   // 五、warn 集合与 dataYear 分布
   const warnC = K.filter(k => A.CITIES[k].warn);
-eq('warn 城 131 个', warnC.length, 131);
+eq('warn 城 126 个', warnC.length, 126);
   const dy = {};
   K.forEach(k => { dy[A.CITIES[k].dataYear] = (dy[A.CITIES[k].dataYear] || 0) + 1; });
   eq('dataYear 分布 2025-2026:30 / 2026:294 / 2025:13（江西 11 市 2026-11-27 转 2026 年度）',
