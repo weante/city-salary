@@ -718,7 +718,10 @@ eq('重庆·医保单位8.5%(含生育0.5%)', A.CITIES.cq.med.comp, 0.085);
 eq('重庆·医保个人2%', A.CITIES.cq.med.emp, 0.02);
 eq('重庆·大额医疗互助5元/月', A.CITIES.cq.medFixEmp, 5);
 eq('重庆·公积金下限2330', A.CITIES.cq.hf.min, 2330);
-eq('重庆·公积金上限(渝公积金发〔2026〕51号)', A.CITIES.cq.hf.max, 31393);
+eq('重庆·公积金上限31393（中心官网「公积金缴存」栏目26条中无对应件，来源仍缺）', A.CITIES.cq.hf.max, 31393);
+  eq('重庆·公积金下限出自渝公积金发〔2025〕7号', A.CITIES.cq.note.includes('渝公积金发〔2025〕7号'), true);
+  eq('重庆·note 不再引用已证伪的渝公积金发〔2026〕51号', !A.CITIES.cq.note.includes('〔2026〕51号'), true);
+  eq('重庆·保留 warn（公积金上限无官方来源）', A.CITIES.cq.warn === true, true);
 eq('重庆·房租扣除1500', A.CITIES.cq.rent, 1500);
 eq('山东·五险下限(鲁人社字〔2026〕75号)', A.CITIES.jn.pension.min, 4573);
 eq('山东·五险上限', A.CITIES.jn.pension.max, 22863);
@@ -796,6 +799,23 @@ eq('天津·大额医疗救助260元/年≈21.67元/月', A.CITIES.tj.medFixEmp,
 eq('天津·公积金下限2510', A.CITIES.tj.hf.min, 2510);
 eq('天津·公积金上限(津公积金委〔2026〕3号)', A.CITIES.tj.hf.max, 28917);
 eq('天津·房租扣除1500', A.CITIES.tj.rent, 1500);
+  eq('天津·已清 warn（第一百三十五批）', A.CITIES.tj.warn === undefined, true);
+  eq('天津·note 写明失业总费率1%（单位0.5%、个人0.5%）', A.CITIES.tj.note.includes('失业保险合计1%') && A.CITIES.tj.note.includes('单位0.5%') && A.CITIES.tj.note.includes('个人0.5%'), true);
+  eq('天津·note 不再出现歧义表述「失业1%延续文件未找到」', !A.CITIES.tj.note.includes('失业1%延续文件未找到'), true);
+  eq('天津·note 写明医保总费率12.5%口径', A.CITIES.tj.note.includes('12.5%') && A.CITIES.tj.note.includes('津医保规字〔2026〕1号'), true);
+  eq('天津·note 写明公积金上限出处津公积金委〔2026〕3号', A.CITIES.tj.note.includes('津公积金委〔2026〕3号'), true);
+  eq('天津·失业单位0.5%', A.CITIES.tj.unemp.comp, 0.005);
+  eq('天津·失业个人0.5%', A.CITIES.tj.unemp.emp, 0.005);
+  eq('天津·公积金下限2510（津公积金委〔2026〕3号）', A.CITIES.tj.hf.min, 2510);
+  eq('天津·公积金上限28917（津公积金委〔2026〕3号）', A.CITIES.tj.hf.max, 28917);
+  eq('天津·社保基数下限5180（津人社局发〔2026〕5号）', A.CITIES.tj.pension.min, 5180);
+  eq('天津·社保基数上限25902（津人社局发〔2026〕5号）', A.CITIES.tj.pension.max, 25902);
+  eq('重庆·失业单位0.5%（2026-09-03市人社局人大建议答复函）', A.CITIES.cq.unemp.comp, 0.005);
+  eq('重庆·失业个人0.5%（2026-09-03市人社局人大建议答复函）', A.CITIES.cq.unemp.emp, 0.005);
+  eq('重庆·五险基数4553~22765（渝人社规〔2026〕18号）', A.CITIES.cq.med.min + '~' + A.CITIES.cq.med.max, '4553~22765');
+  eq('重庆·note 写明失业合计1%（单位0.5%、个人0.5%）', A.CITIES.cq.note.includes('失业保险合计1%') && A.CITIES.cq.note.includes('单位0.5%'), true);
+  eq('重庆·note 写明公积金上限无对应文件', A.CITIES.cq.note.includes('未找到对应文件'), true);
+  eq('直辖市 4 城中仅重庆保留 warn', ['bj','sh','cq','tj'].filter(k => A.CITIES[k].warn).length, 1);
 eq('江苏·五险下限(苏人社发〔2026〕30号)', A.CITIES.nanj.pension.min, 5025);
 eq('江苏·五险上限(苏人社发〔2026〕30号)', A.CITIES.nanj.pension.max, 25127);
 eq('江苏·失业单位0.5%', A.CITIES.nanj.unemp.comp, 0.005);
@@ -4910,7 +4930,7 @@ section('23. 337 城数值自洽性审计与 P8 巡检工具契约');
 
   // 五、warn 集合与 dataYear 分布
   const warnC = K.filter(k => A.CITIES[k].warn);
-eq('warn 城 101 个', warnC.length, 101);
+eq('warn 城 100 个', warnC.length, 100);
   const dy = {};
   K.forEach(k => { dy[A.CITIES[k].dataYear] = (dy[A.CITIES[k].dataYear] || 0) + 1; });
   eq('dataYear 分布 2025-2026:30 / 2026:294 / 2025:13（江西 11 市 2026-11-27 转 2026 年度）',
