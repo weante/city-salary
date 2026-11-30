@@ -2634,9 +2634,11 @@ eq('河北·承德note写明7.3%', A.CITIES.chengd.note.includes('医保单位7.
 eq('河北·承德note写明财政供养单位6.8%以免口径误用', A.CITIES.chengd.note.includes('6.8%'), true);
 eq('河北·承德note不再写暂估8%', A.CITIES.chengd.note.includes('暂按8%估算'), false);
 eq('河北·承德不设med区间（医保不设300%上限）', Boolean(A.CITIES.chengd.med.min === A.CITIES.chengd.pension.min), true);
-eq('河北·承德warn保留（公积金2025年度件已届满）', A.CITIES.chengd.warn, true);
-eq('河北·承德公积金上限23008（2025年度、已届满）', A.CITIES.chengd.hf.max, 23008);
-eq('河北·承德公积金自校验 92032x300%/12=23008', Math.round(92032 * 3 / 12), 23008);
+eq('河北·承德warn已清（2026年度公积金件已取得，上限24287.25）', Boolean(A.CITIES.chengd.warn), false);
+eq('河北·承德公积金上限24287.25（2026年度官方件）', A.CITIES.chengd.hf.max, 24287.25);
+eq('河北·承德公积金自校验 97149x300%/12=24287.25（保留两位小数）', Math.round(97149 * 3 / 12 * 100) / 100, 24287.25);
+eq('河北·承德公积金月缴存额上限5828.94=24287.25x12%x2（官方值按分计）', Math.round(24287.25 * 0.12 * 100) / 100 * 2, 5828.94);
+eq('河北·承德公积金下限2230（市区档，冀人社字〔2025〕137号二类）', A.CITIES.chengd.hf.min, 2230);
 eq('河北·衡水医保单位费率7.8%（衡政规〔2019〕11号第十一条）', A.CITIES.hshui.med.comp, 0.078);
 eq('河北·衡水医保个人2%', A.CITIES.hshui.med.emp, 0.02);
 eq('河北·衡水费率自校验 9.8%-2%=7.8%', 0.098 - 0.02, 0.078);
@@ -2869,7 +2871,10 @@ eq('秦皇岛·算式自校验 8582×3 = 25746', 8582 * 3, 25746);
 eq('秦皇岛·note记三县2230（原note误写2000）', A.CITIES.qhd.note.includes('2230'), true);
 eq('秦皇岛·note引冀人社字〔2025〕137号与秦人社字〔2025〕165号', A.CITIES.qhd.note.includes('冀人社字〔2025〕137号') && A.CITIES.qhd.note.includes('秦人社字〔2025〕165号'), true);
 eq('秦皇岛·已无暂按省级区间8%估算的无据表述', A.CITIES.qhd.note.includes('暂按省级区间'), false);
-eq('秦皇岛·warn保留（大额医疗补助单位固定额未取到官方件）', A.CITIES.qhd.warn, true);
+eq('秦皇岛·warn已清（大额并入职工大病保险150元/人年、由单位缴纳、个人固定额0）', Boolean(A.CITIES.qhd.warn), false);
+eq('秦皇岛·个人无大额固定额（medFixEmp=0）', A.CITIES.qhd.medFixEmp, 0);
+eq('秦皇岛·note记大额并入职工大病保险', A.CITIES.qhd.note.includes('职工大病保险') && A.CITIES.qhd.note.includes('150元'), true);
+eq('秦皇岛·note记第八条由用人单位缴纳', A.CITIES.qhd.note.includes('由用人单位缴纳'), true);
 eq('秦皇岛·社保基数4076~20382不变（冀人社字〔2026〕57号）', A.CITIES.qhd.pension.min + '~' + A.CITIES.qhd.pension.max, '4076~20382');
 
 eq('保定·公积金2380~24345零偏差', A.CITIES.bd.hf.min + '~' + A.CITIES.bd.hf.max, '2380~24345');
@@ -2881,7 +2886,10 @@ eq('保定·医保单位费率6.9%不变', A.CITIES.bd.med.comp, 0.069);
 eq('邢台·医保单位费率7.8%不变（2025-01-01新办法第七条）', A.CITIES.xingt.med.comp, 0.078);
 eq('邢台·算式自校验 7% + 0.8%(生育) = 7.8%', 0.07 + 0.008, 0.078);
 eq('邢台·note已换用2025-01-01新办法', A.CITIES.xingt.note.includes('邢台市职工基本医疗保险和生育保险实施办法'), true);
-eq('邢台·note记新办法未设300%上限的口径冲突', A.CITIES.xingt.note.includes('未设300%上限'), true);
+eq('邢台·note记新办法未设300%上限的口径冲突', A.CITIES.xingt.note.includes('没有 300% 上限'), true);
+eq('邢台·note记大额108元/年由单位或个人缴纳', A.CITIES.xingt.note.includes('108元') && A.CITIES.xingt.note.includes('由单位或个人缴纳'), true);
+eq('邢台·个人无大额固定额（分担比例未定，按0计）', A.CITIES.xingt.medFixEmp, 0);
+eq('邢台·租金1100（市辖区三区合计已超100万）', A.CITIES.xingt.rent, 1100);
 eq('邢台·note保留邢医保发〔2019〕52号的取代说明', A.CITIES.xingt.note.includes('邢医保发〔2019〕52号'), true);
 eq('邢台·因口径冲突新增warn（guard H-2：note承认不确定即须标warn）', A.CITIES.xingt.warn, true);
 eq('河北11市社保基数统一4076~20382（冀人社字〔2026〕57号，市级不发布）', (function () {
@@ -4902,7 +4910,7 @@ section('23. 337 城数值自洽性审计与 P8 巡检工具契约');
 
   // 五、warn 集合与 dataYear 分布
   const warnC = K.filter(k => A.CITIES[k].warn);
-eq('warn 城 103 个', warnC.length, 103);
+eq('warn 城 101 个', warnC.length, 101);
   const dy = {};
   K.forEach(k => { dy[A.CITIES[k].dataYear] = (dy[A.CITIES[k].dataYear] || 0) + 1; });
   eq('dataYear 分布 2025-2026:30 / 2026:294 / 2025:13（江西 11 市 2026-11-27 转 2026 年度）',
