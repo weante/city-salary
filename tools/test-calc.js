@@ -2544,10 +2544,12 @@ eq('西宁·租金1500', A.CITIES.xining.rent, 1500);
 eq('海西·公积金上限37166', A.CITIES.hxz.hf.max, 37166);
 eq('青海海南州命名为「海南州」', A.CITIES.hnan.name, '海南州');
 eq('黄南·warn（2026年度公积金基数未取得官方件）', A.CITIES.hnz.warn, true);
-eq('海南州·warn（2026年度公积金基数未取得官方件）', A.CITIES.hnan.warn, true);
+eq('海南州·已清warn（公积金2026年度基数经年度报告坐实）', A.CITIES.hnan.warn, undefined);
 eq('果洛·warn（2026年度公积金基数未取得官方件）', A.CITIES.glz.warn, true);
-eq('玉树·warn（缴存基数仅2020年度数值）', A.CITIES.ysz.warn, true);
-eq('玉树·公积金上限35283（2025年度缴存基数公告转载值，2026年度待公布）', A.CITIES.ysz.hf.max, 35283);
+eq('玉树·warn（缴存基数仅第三方聚合值）', A.CITIES.ysz.warn, true);
+eq('海东·已清warn（公积金基数经年度报告坐实）', A.CITIES.haid.warn, undefined);
+eq('海东·公积金上限28392（2025年年度报告逐字，2026调整通知同值）', A.CITIES.haid.hf.max, 28392);
+eq('海南州·公积金上限28976（2025年年度报告逐字载2026年度）', A.CITIES.hnan.hf.max, 28976);
 eq('海南·基数下限(琼人社发〔2026〕71号)', A.CITIES.haik.pension.min, 4952.4);
 eq('海南·基数上限', A.CITIES.haik.pension.max, 24762);
 eq('海南·下限/60% 与上限/300% 精确相等（同件自校验）', 4952.4 / 0.6 === 24762 / 3, true);
@@ -2963,8 +2965,11 @@ ok('海西note不再出现2024年度33836作为现值', A.CITIES.hxz.note.indexO
 eq('海北下限2080（随青海全省统一最低工资，2025年度州政府通知）', A.CITIES.hbz.hf.min, 2080);
 ok('海北note写明下限2080来源与年度', A.CITIES.hbz.note.indexOf('下限2080') >= 0, true);
 eq('海北warn 保留', A.CITIES.hbz.warn, true);
-ok('黄南note补记省直取整口径2024年已变更', A.CITIES.hnz.note.indexOf('以元为单位四舍五入后再合计') >= 0, true);
-ok('青海7市州除海西外全部无2025/2026年度件', ['haid','hbz','hnz','hnan','glz','ysz'].every(function(k){ return A.CITIES[k].warn === true; }), true);
+ok('黄南note说明上限来自微信转载、发布主体未核实', A.CITIES.hnz.note.indexOf('发布主体与原文均未核实') >= 0, true);
+ok('青海四州（海北/黄南/果洛/玉树）保留warn', ['hbz','hnz','glz','ysz'].every(function(k){ return A.CITIES[k].warn === true; }), true);
+ok('海东/海南州已清warn', ['haid','hnan'].every(function(k){ return A.CITIES[k].warn === undefined; }), true);
+ok('海东note引用2025年年度报告与月缴存额自洽', A.CITIES.haid.note.indexOf('海东市住房公积金2025年年度报告') >= 0 && A.CITIES.haid.note.indexOf('6814=28392×12%×2') >= 0, true);
+ok('海南州note引用2025年年度报告逐字2026年度', A.CITIES.hnan.note.indexOf('海南州住房公积金2025年年度报告') >= 0 && A.CITIES.hnan.note.indexOf('6954=28976×12%×2') >= 0, true);
 eq('定西·公积金上限22046→22977', A.CITIES.dx.hf.max, 22977);
 eq('定西·算式自校验 91910÷12 向下取整 = 7659', Math.floor(91910 / 12), 7659);
 eq('定西·算式自校验 7659×3 = 22977', 7659 * 3, 22977);
@@ -4940,7 +4945,7 @@ section('23. 337 城数值自洽性审计与 P8 巡检工具契约');
 
   // 五、warn 集合与 dataYear 分布
   const warnC = K.filter(k => A.CITIES[k].warn);
-eq('warn 城 99 个', warnC.length, 99);
+eq('warn 城 97 个', warnC.length, 97);
   const dy = {};
   K.forEach(k => { dy[A.CITIES[k].dataYear] = (dy[A.CITIES[k].dataYear] || 0) + 1; });
   eq('dataYear 分布 2025-2026:30 / 2026:294 / 2025:13（江西 11 市 2026-11-27 转 2026 年度）',
