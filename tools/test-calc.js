@@ -758,10 +758,10 @@ eq('松原·上限算式自校验 2025年松原城镇非私营月均7644×3', 76
 eq('松原·上一年度上限 7298×3=21894（950.jhtml 件内数字）', 7298 * 3, 21894);
 eq('辽源·公积金下限1870（吉政函〔2025〕59号）', A.CITIES.lyu.hf.min, 1870);
 eq('辽源·公积金上限22444（数值件未取得，保留 warn）', A.CITIES.lyu.hf.max, 22444);
-eq('辽源·warn 仍为 true（数值件未取得）', A.CITIES.lyu.warn, true);
+eq('辽源·warn 已清（辽医保联〔2019〕7号逐字 6.5%=6.0%+0.5%；公积金 1870~22444 官网件）', A.CITIES.lyu.warn, undefined);
 eq('白城·公积金下限1870（中心答复口径＋吉政函〔2025〕59号）', A.CITIES.bc.hf.min, 1870);
 eq('白城·公积金上限20676（反推与89778/87865不符，存疑保留）', A.CITIES.bc.hf.max, 20676);
-eq('白城·warn 仍为 true（上限存疑）', A.CITIES.bc.warn, true);
+eq('白城·warn 已清（公积金上限20676=82704/12×3 官方微信调整件；下限1870 吉政函〔2025〕59号）', A.CITIES.bc.warn, undefined);
 eq('省级旁证·吉政函〔2025〕59号 松原市区最低工资2020', 2020, A.CITIES.syu.hf.min);
 eq('省级旁证·吉人社联〔2026〕74号 89778÷12×3 与辽源上限吻合到个位', Math.floor(89778 / 12 * 3), A.CITIES.lyu.hf.max);
 eq('曲靖·公积金下限2020（麒麟/沾益/马龙/宣威/经开区，曲中心2026-01-01件）', A.CITIES.quj.hf.min, 2020);
@@ -2140,8 +2140,8 @@ eq('吉林·syu·个人医保费率 2%', A.CITIES.syu.med.emp, 0.02);
 eq('吉林·bc·个人医保费率 2%', A.CITIES.bc.med.emp, 0.02);
 eq('吉林·ybi·个人医保费率 2%', A.CITIES.ybi.med.emp, 0.02);
 ok('吉林·官方口径 医保6%左右+生育0.5%左右 = 6.5%', Math.round((0.06+0.005)*1000)/1000, 0.065);
-eq('吉林·仓库 medComp:.08 高于官方 6.5% 上限口径（待核实占位，不改值）', A.CITIES.jl.med.comp, 0.08);
-ok('吉林·官方口径与仓库值之差（百分点）', Math.round((0.08-0.065)*1000)/10, 1.5);
+eq('吉林·吉林市 medComp 7%（吉林市医保局+税务局2022-12-30通知，自2023-01-01起）', A.CITIES.jl.med.comp, 0.07);
+ok('吉林·7% 高于省级框架 6%+0.5%=6.5%（市政府批准上调，属统筹区自定）', Math.round((0.07-0.065)*1000)/10, 0.5);
 eq('吉林·延边 medComp 6% 落在官方「6%左右」口径上', A.CITIES.ybi.med.comp, 0.06);
 eq('吉林·长春 medComp 7.7%（市级件）高于省级 6.5% 口径，属各统筹区自定', A.CITIES.cc.med.comp, 0.077);
 eq('吉林·白城 medComp 6.5%（六部门联署件企业口径，含生育0.5%）', A.CITIES.bc.med.comp, 0.065);
@@ -3006,27 +3006,30 @@ ok('新疆·仅塔城仍标 warn（伊犁 8.5% 已由2026版待遇手册坐实�
 eq('新疆·公积金14地州全部有官方件（新增的 6 个 warn 均因医保费率缺口而非公积金）', ["wlmq","klmy","tlf","hami","cjz","boz","bygl","aks","kzls","kashi","ht","tc","alt"].concat(['ylz']).every(function (k) { return A.CITIES[k].hf.min > 0 && A.CITIES[k].hf.max > A.CITIES[k].hf.min; }), true);
 eq('定西·医保单位费率6.7%不变', A.CITIES.dx.med.comp, 0.067);
 
-/* ===== 吉林 4 市州取证（数值不变，补文号与渠道穷举记录） ===== */
-eq('白城·note 补文号白医保联发〔2019〕3号', A.CITIES.bc.note.indexOf('白医保联发') >= 0, true);
-eq('白城·medComp 仍为 0.065', A.CITIES.bc.med.comp, 0.065);
-eq('白城·算式自校验 6.5-0.5=6.0', Math.round((0.065 - 0.005) * 10000) / 10000 === 0.06, true);
-eq('白城·算式自校验 6.4-0.4=6.0', Math.round((0.064 - 0.004) * 10000) / 10000 === 0.06, true);
-eq('白城·note 记页面级有效性声明', A.CITIES.bc.note.indexOf('有效性为有效') >= 0, true);
-eq('白城·note 不再把费率写成待核实', A.CITIES.bc.note.indexOf('医保单位费率待核实') < 0, true);
-eq('白山·真实域名已入 note', A.CITIES.bs.note.indexOf('www.cbs.gov.cn') >= 0, true);
-eq('白山·note 说明无医保局子域', A.CITIES.bs.note.indexOf('没有任何医疗保障局子域') >= 0, true);
-eq('白山·medComp 仍为 0.08', A.CITIES.bs.med.comp, 0.08);
-eq('白山·warn 保留', A.CITIES.bs.warn, true);
-eq('吉林市·机构页 URL 已入 note', A.CITIES.jl.note.indexOf('t20201013_886182.html') >= 0, true);
-eq('吉林市·medComp 仍为 0.08', A.CITIES.jl.med.comp, 0.08);
-eq('吉林市·warn 保留', A.CITIES.jl.warn, true);
-eq('辽源·医保局平台入口已入 note', A.CITIES.lyu.note.indexOf('data-classInfoId=17316') >= 0, true);
-eq('辽源·medComp 仍为 0.08', A.CITIES.lyu.med.comp, 0.08);
-eq('辽源·warn 保留', A.CITIES.lyu.warn, true);
-eq('吉林市/辽源/白山 8% 仍高于官方框架6%+0.5%=6.5%，note 已标注为估算占位', A.CITIES.jl.med.comp > 0.065 && A.CITIES.lyu.med.comp > 0.065 && A.CITIES.bs.med.comp > 0.065, true);
-eq('白城 6.5% 是四市中唯一落在官方框架内的值', A.CITIES.bc.med.comp === 0.065 && A.CITIES.jl.med.comp > A.CITIES.bc.med.comp, true);
-eq('延边 6% 不在本批范围但保持不变', A.CITIES.ybi.med.comp, 0.06);
-
+/* ===== 吉林 8 市州取证（第一百三十三批，2026-11-30）：清 5 城 warn、改值 6 城 ===== */
+eq('吉林·四平 medComp 6.5%（四政办发〔2010〕75号 统账结合 6%＋四政办发〔2018〕96号 生育 0.5%，数值为合计口径）', A.CITIES.sp.med.comp, 0.065);
+eq('吉林·四平 warn 保留（现行费率无 2020 年后专文，四医保发〔2020〕15号 只写 8% 过渡口径）', A.CITIES.sp.warn, true);
+eq('吉林·四平公积金 1870~20724（中心 2026-07-17 上限件＋吉政函〔2025〕59号 下限）', A.CITIES.sp.hf.min + '~' + A.CITIES.sp.hf.max, '1870~20724');
+eq('吉林·松原 medComp 6.5%（松政发〔2013〕53号 统账结合 6% 基本医疗单险＋吉医保规〔2026〕1号 生育 0.5% 推定）', A.CITIES.syu.med.comp, 0.065);
+eq('吉林·松原 warn 保留（市本级生育费率件未取得）', A.CITIES.syu.warn, true);
+eq('吉林·松原公积金 2020~22932（7644×3，2026-08-31 件）', A.CITIES.syu.hf.min + '~' + A.CITIES.syu.hf.max, '2020~22932');
+eq('吉林·通化 medComp 6.5%（2022-04-21 方案：机关事业 6.4%、企业 6.5%，2019 年合并后口径）', A.CITIES.th.med.comp, 0.065);
+eq('吉林·通化 warn 保留（公积金上限 19816 未能核实，中心站 Nuxt SPA 无正文）', A.CITIES.th.warn, true);
+eq('吉林·白山 medComp 6.5%（白山合并方案：机关全额 6.4%、其他 6.5%，均含生育）', A.CITIES.bs.med.comp, 0.065);
+eq('吉林·白山 warn 已清', A.CITIES.bs.warn, undefined);
+eq('吉林·白山公积金 2020~20284.75（2026-11-02 中心上限件；白山金管发〔2023〕6号 第十七条下限＝最低工资）', A.CITIES.bs.hf.min + '~' + A.CITIES.bs.hf.max, '2020~20284.75');
+eq('吉林·吉林市 medComp 7%（2023-01-01 起，市政府批准）', A.CITIES.jl.med.comp, 0.07);
+eq('吉林·吉林市 warn 已清', A.CITIES.jl.warn, undefined);
+eq('吉林·辽源 medComp 6.5%（辽医保联〔2019〕7号 逐字）', A.CITIES.lyu.med.comp, 0.065);
+eq('吉林·辽源 warn 已清', A.CITIES.lyu.warn, undefined);
+eq('吉林·白城 medComp 6.5%（白医保联发〔2019〕3号）', A.CITIES.bc.med.comp, 0.065);
+eq('吉林·白城 warn 已清', A.CITIES.bc.warn, undefined);
+eq('吉林·白城公积金 1870~20676（中心微信公众号调整件，政府网站无存档属渠道问题）', A.CITIES.bc.hf.min + '~' + A.CITIES.bc.hf.max, '1870~20676');
+eq('吉林·延边 medComp 6%（延州政办发〔2022〕1号 统账结合）', A.CITIES.ybi.med.comp, 0.06);
+eq('吉林·延边 warn 已清', A.CITIES.ybi.warn, undefined);
+eq('吉林·8 城保留 warn 恰为 3 城（四平/松原/通化）', ['sp','syu','th'].filter(k => A.CITIES[k].warn).length, 3);
+eq('吉林·清 warn 恰为 5 城（白山/吉林市/辽源/白城/延边）', ['bs','jl','lyu','bc','ybi'].filter(k => !A.CITIES[k].warn).length, 5);
+eq('吉林·8 城 medComp 全部 ≤7%（全部落在官方框架或统筹区合法自定范围内）', ['bs','jl','lyu','sp','syu','th','ybi','bc'].filter(k => A.CITIES[k].med.comp <= 0.07).length, 8);
 // ==== 2026-10-15 · 陕西宝鸡 44号文父代理 OCR 亲验 ====
 eq('宝鸡·note 记 44 号文 5041.65/25208.25 两数', A.CITIES.baoj.note.indexOf('5041.65') >= 0 && A.CITIES.baoj.note.indexOf('25208.25') >= 0, true);
 eq('宝鸡·同件三数自校验 100833÷12 = 8402.75', Math.round(100833/12*100)/100, 8402.75);
@@ -4899,7 +4902,7 @@ section('23. 337 城数值自洽性审计与 P8 巡检工具契约');
 
   // 五、warn 集合与 dataYear 分布
   const warnC = K.filter(k => A.CITIES[k].warn);
-eq('warn 城 108 个', warnC.length, 108);
+eq('warn 城 103 个', warnC.length, 103);
   const dy = {};
   K.forEach(k => { dy[A.CITIES[k].dataYear] = (dy[A.CITIES[k].dataYear] || 0) + 1; });
   eq('dataYear 分布 2025-2026:30 / 2026:294 / 2025:13（江西 11 市 2026-11-27 转 2026 年度）',
