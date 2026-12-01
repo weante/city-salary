@@ -2432,7 +2432,7 @@ eq('烟台·2210×5%向上取整=111（官方莱阳/栖霞/海阳最低月缴存
 eq('烟台·28692×24%向下取整=6886（官方灵活就业月缴存额上限）', Math.floor(28692 * 0.24), 6886);
 eq('烟台·warn 无（2026年度官方件已取得）', A.CITIES.yt.warn, undefined);
 eq('七台河·公积金上限20598（七台河公积金中心2026-07-09通知）', A.CITIES.qth.hf.max, 20598);
-eq('七台河·公积金下限2010（市区，依黑政规〔2025〕1号）', A.CITIES.qth.hf.min, 2010);
+eq('七台河·公积金下限2150（中心2026-11-20通知，依黑政规〔2026〕2号）', A.CITIES.qth.hf.min, 2150);
 eq('七台河·warn 保留（2026-11-26 复核：医保单位费率无一手件，公积金已坐实）', A.CITIES.qth.warn, true);
 eq('荆州·公积金下限2130（鄂政办发〔2025〕44号荆州区沙市区最低工资）', A.CITIES.jzh.hf.min, 2130);
 eq('荆州·公积金上限22446（2025年城镇非私营月均×3）', A.CITIES.jzh.hf.max, 22446);
@@ -2456,9 +2456,9 @@ eq('大兴安岭·8.5%+0.5%=9% 自校验', 0.085 + 0.005, A.CITIES.dxal.med.comp
 eq('大兴安岭·note 引大署医保联规〔2022〕2号', A.CITIES.dxal.note.includes('大署医保联规〔2022〕2号'), true);
 eq('鹤岗·warn 保留（医保单位费率无一手件）', A.CITIES.hg.warn, true);
 eq('双鸭山·warn 保留（医保单位费率无一手件）', A.CITIES.sys.warn, true);
-eq('牡丹江·warn 保留（医保单位费率无一手件）', A.CITIES.mdj.warn, true);
+eq('牡丹江·warn 已清（牡政办规〔2022〕3号坐实9.5%、牡公管委发〔2026〕8号坐实公积金）', A.CITIES.mdj.warn !== true, true);
 eq('黑河·已清warn（黑市政办规〔2021〕4号第四条：单位6.5%含生育、合并实施）', A.CITIES.hh.warn, undefined);
-eq('黑龙江 8 城复核·4 城医保费率仍无一手件且 medComp 维持 8% 估算', ['hg','sys','qth','mdj'].every(k => A.CITIES[k].warn === true && A.CITIES[k].med.comp === 0.08), true);
+eq('黑龙江 8 城复核·3 城医保费率仍无一手件且 medComp 维持 8% 估算', ['hg','sys','qth'].every(k => A.CITIES[k].warn === true && A.CITIES[k].med.comp === 0.08), true);
 eq('黑龙江 9 城·5 城已清 warn', ['qqhe','jx','suih','dxal','hh'].every(k => A.CITIES[k].warn === undefined), true);
 eq('黑河·医保单位6.5%（含生育，黑市政办规〔2021〕4号第四条）', A.CITIES.hh.med.comp, 0.065);
 eq('黑河·note 引黑市政办规〔2021〕4号', A.CITIES.hh.note.includes('黑市政办规〔2021〕4号'), true);
@@ -2471,7 +2471,17 @@ eq('伊春·note 已注明21189 系宜春误挂并停用', A.CITIES.yc.note.incl
 eq('大庆·note 已注明32701 仅转载平台承载', A.CITIES.dq.note.includes('转载'), true);
 eq('双鸭山·note 已注明双医保发〔2023〕38号被废止', A.CITIES.sys.note.includes('废止'), true);
 eq('鹤岗·note 已引用省级备案目录反证', A.CITIES.hg.note.includes('备案目录'), true);
-eq('黑龙江 8 城复核·7 城保留 warn', ['hg','sys','qth','mdj','yc','dq','jms'].every(k => A.CITIES[k].warn === true), true);
+eq('黑龙江 8 城复核·6 城保留 warn', ['hg','sys','qth','yc','dq','jms'].every(k => A.CITIES[k].warn === true), true);
+// 2026-12-01 · 黑龙江 7 城第一百三十八批：牡丹江清 warn（9.5%坐实）、5 城公积金下限依黑政规〔2026〕2号改2150
+eq('牡丹江·医保单位9.5%（牡政办规〔2022〕3号统账结合，个人2%）', A.CITIES.mdj.med.comp, 0.095);
+eq('牡丹江·公积金上限22451（牡公管委发〔2026〕8号）', A.CITIES.mdj.hf.max, 22451);
+eq('牡丹江·公积金下限2150（黑政规〔2026〕2号第二档）', A.CITIES.mdj.hf.min, 2150);
+eq('牡丹江·note 引牡政办规〔2022〕3号', A.CITIES.mdj.note.includes('牡政办规〔2022〕3号'), true);
+eq('牡丹江·note 引牡公管委发〔2026〕8号', A.CITIES.mdj.note.includes('牡公管委发〔2026〕8号'), true);
+eq('鹤岗·公积金下限2150（中心2026-11-20通知，依黑政规〔2026〕2号）', A.CITIES.hg.hf.min, 2150);
+eq('双鸭山·公积金下限2150（中心2026-11-20通知，依黑政规〔2026〕2号）', A.CITIES.sys.hf.min, 2150);
+eq('伊春·公积金下限2150（中心2026-11-26通知，依黑政规〔2026〕2号）', A.CITIES.yc.hf.min, 2150);
+eq('大庆·医保8%由庆医保规〔2020〕8号坐实（note已剔除已废止〔2020〕1号）', A.CITIES.dq.note.includes('庆医保规〔2020〕8号') && !A.CITIES.dq.note.includes('〔2020〕1号'), true);
 eq('锡林郭勒盟·公积金下限2380', A.CITIES.xlgl.hf.min, 2380);
 eq('锡林郭勒盟·公积金上限28707（2025年度官方值；旧30498系呼市口径已弃用）', A.CITIES.xlgl.hf.max, 28707);
 eq('锡林郭勒盟·warn=true', A.CITIES.xlgl.warn, true);
@@ -4945,7 +4955,7 @@ section('23. 337 城数值自洽性审计与 P8 巡检工具契约');
 
   // 五、warn 集合与 dataYear 分布
   const warnC = K.filter(k => A.CITIES[k].warn);
-eq('warn 城 97 个', warnC.length, 97);
+eq('warn 城 96 个', warnC.length, 96);
   const dy = {};
   K.forEach(k => { dy[A.CITIES[k].dataYear] = (dy[A.CITIES[k].dataYear] || 0) + 1; });
   eq('dataYear 分布 2025-2026:30 / 2026:294 / 2025:13（江西 11 市 2026-11-27 转 2026 年度）',
