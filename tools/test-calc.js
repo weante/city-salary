@@ -1937,6 +1937,24 @@ eq('大理·公积金上限26904→26454（2026年度件暂按2024年上限）',
 eq('大理·note 引 B19877400/2022-00001', A.CITIES.dali.note.indexOf('B19877400/2022-00001') >= 0, true);
 eq('云南·12 城 warn 处置：清 3 城（保山/楚雄/迪庆）', ['baosh','chux','diq'].every(function(k){return A.CITIES[k].warn === undefined;}), true);
 eq('云南·本批清 warn 2 城（玉溪/红河）', ['yux','hongh'].every(function(k){return A.CITIES[k].warn === undefined;}), true);
+// ---------- 第一百四十三批（2026-12-02）云南 7 城 warn 复核准证：全部保 warn、数值零改动 ----------
+eq('云南·第一百四十三批 7 城 warn 全部保留', ['zhaot','lij','nuj','linc','wens','dali','deh'].every(function(k){return A.CITIES[k].warn === true;}), true);
+eq('昭通·note 引昭医保〔2022〕123号原文页', A.CITIES.zhaot.note.indexOf('https://www.zt.gov.cn/contents/3125/212735.html') >= 0, true);
+eq('昭通·note 记大额单位193元/年、个人60元/年', A.CITIES.zhaot.note.indexOf('大额单位193元/年、个人60元/年') >= 0, true);
+eq('临沧·note 记大额单位和个人分别按60%、40%承担（原写反已订正）', A.CITIES.linc.note.indexOf('分别按60%、40%比例承担') >= 0, true);
+eq('临沧·note 引临医保规〔2026〕1号原文页', A.CITIES.linc.note.indexOf('artview/938/342106.html') >= 0, true);
+eq('丽江·note 明示28584仅为计算占位值、不得视为上限', A.CITIES.lij.note.indexOf('仅为计算占位值、不得视为2026年度上限') >= 0, true);
+eq('怒江·note 记三类县下限1770、主城区1920', A.CITIES.nuj.note.indexOf('三类1770') >= 0, true);
+eq('怒江·note 记州本级目录21件与州医保局53条穷举', A.CITIES.nuj.note.indexOf('规范性文件目录21件逐件核对') >= 0, true);
+eq('文山·note 记官方规范性文件库标注有效', A.CITIES.wens.note.indexOf('官方规范性文件库标注有效') >= 0, true);
+eq('文山·note 记2024年仅征求意见稿、正式件未取得', A.CITIES.wens.note.indexOf('征求意见稿') >= 0 && A.CITIES.wens.note.indexOf('正式发文与延期件均未取得') >= 0, true);
+eq('大理·note 引2026-05-29公积金暂定上限件', A.CITIES.dali.note.indexOf('暂按2024年上限26454元执行') >= 0, true);
+eq('大理·note 记11县下限1970', A.CITIES.dali.note.indexOf('其余11县1970') >= 0, true);
+eq('大理·note 引大政办通〔2019〕107号 两险之和规则', A.CITIES.dali.note.indexOf('缴费比例之和') >= 0, true);
+eq('德宏·note 记2025/2026年度续期件未上网', A.CITIES.deh.note.indexOf('2025/2026年度续期件未上网') >= 0, true);
+eq('德宏·note 记2024公告基数6906元/月反算4143.6~20718', A.CITIES.deh.note.indexOf('4143.6~20718') >= 0, true);
+eq('云南7城·数值零改动', ['zhaot','lij','nuj','linc','wens','dali','deh'].map(function(k){return A.CITIES[k].med.min+'~'+A.CITIES[k].med.max;}).join(','), '4403~22017,4403~22017,4403~22017,4403~22017,4403~22017,4403~22017,4403~22017');
+eq('云南7城·公积金区间不变', ['zhaot','lij','nuj','linc','wens','dali','deh'].map(function(k){return A.CITIES[k].hf.min+'~'+A.CITIES[k].hf.max;}).join(','), '2120~25808,2020~28584,1920~32107,2120~28242,2020~27534,2120~26454,1920~25389');
 eq('昆明·医保单位7.9%仍保留', A.CITIES.km.note.indexOf('医保单位7.9%') >= 0, true);
 // ---------- 湖北 / 河南：省级域名修正 + 市级公积金件补齐 ----------
 const _HUB = A.CITIES.wuha, _XYF = A.CITIES.xf, _KF = A.CITIES.kf, _SMX = A.CITIES.smx, _SQIU = A.CITIES.sqiu;
