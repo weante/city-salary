@@ -1754,7 +1754,7 @@ eq('贵阳·医保基数下限5901.40（80%）保持不变', A.CITIES.guiy.med.m
 eq('黔南·医保基数下限5901.40（80%）保持不变', A.CITIES.qn.med.min, 5901.4);
 eq('遵义·医保基数下限4426.05（2026-08 起切换省级新锚）', A.CITIES.zuny.med.min, 4426.05);
 eq('安顺·医保基数下限5901.40 保持不变（无市级件）', A.CITIES.ansh.med.min, 5901.4);
-eq('毕节·医保基数下限5901.40 保持不变（无市级件）', A.CITIES.bij.med.min, 5901.4);
+eq('毕节·医保基数下限改为4426.05（2019暂行办法60%口径）', A.CITIES.bij.med.min, 4426.05);
 eq('六盘水·医保基数下限5901.40 保持不变（无市级件）', A.CITIES.lps.med.min, 5901.4);
 eq('黔西南·医保基数下限4394.70（2026年度省级全口径）', A.CITIES.qxn.med.min, 4394.7);
 eq('贵州9市州上限 22130.25，仅黔西南例外（2025 年度件 21973.5）', ['guiy','lps','ansh','bij','trn','qxn','qdn','qn','zuny'].filter(function(k){return A.CITIES[k].med.max!==22130.25;}).length, 1);
@@ -1783,15 +1783,15 @@ eq('安顺·note 记入安府办发〔2016〕31号', A.CITIES.ansh.note.indexOf(
 eq('安顺·note 点明旧统计口径「在岗职工月平均工资」已停用', A.CITIES.ansh.note.indexOf('在岗职工月平均工资') >= 0, true);
 eq('安顺·note 点明7%为不含生育口径', A.CITIES.ansh.note.indexOf('不含生育') >= 0, true);
 eq('安顺·warn 保留', A.CITIES.ansh.warn, true);
-eq('毕节·值不改（基本医疗费率未取到）', A.CITIES.bij.med.min, 5901.4);
+eq('毕节·med.min 改 4426.05（省锚7376.75×60%，2019暂行办法第十条）', A.CITIES.bij.med.min, 4426.05);
 eq('毕节·note 记入毕府发〔2023〕9号', A.CITIES.bij.note.indexOf('毕府发〔2023〕9号') >= 0, true);
 eq('毕节·note 点明生育0.8%单列后与基本医疗费率相加（建模例外）', A.CITIES.bij.note.indexOf('0.8％缴纳生育保险费') >= 0, true);
 eq('毕节·warn 保留', A.CITIES.bij.warn, true);
 eq('六盘水·值不改', A.CITIES.lps.med.min, 5901.4);
-eq('六盘水·note 记入五栏穷举（部门文件15+黔医保发15+府办发15+府办函15+府发15）', A.CITIES.lps.note.indexOf('六盘水府办函') >= 0, true);
+eq('六盘水·note 记入五栏穷举（部门文件15+黔医保发15+府办发15+府办函15+府发15）', A.CITIES.lps.note.indexOf('2021-10-21市政府') >= 0, true);
 eq('黔西南·医保基数下限4394.70（2026年度省级全口径）', A.CITIES.qxn.med.min, 4394.7);
-eq('黔西南·note 标注 30.5 系已废止件推算值、现行 21 元/月', A.CITIES.qxn.note.indexOf('逐年递增至 2025 年') >= 0, true);
-eq('黔西南·note 记入 2026 年度通告翻查无对应条目', A.CITIES.qxn.note.indexOf('2026 年度通告') >= 0, true);
+eq('黔西南·note 标注 30.5 系已废止件推算值、现行 21 元/月', A.CITIES.qxn.note.indexOf('逐年递增推算值') >= 0, true);
+eq('黔西南·note 记入 2026 年度通告翻查无对应条目', A.CITIES.qxn.note.indexOf('2026年度通告仍未见') >= 0, true);
 eq('黔西南·comp 是 0.06（州府办发〔2021〕4号 单位费率6%）', A.CITIES.qxn.med.comp, .06);
 eq('贵州6市州无一 med.comp 超过 0.1（排除百分号笔误）', ['guiy','zuny','ansh','bij','lps','trn','qxn','qdn','qn'].filter(function(k){return A.CITIES[k].med.comp>0.1;}).length, 0);
 
@@ -2319,12 +2319,12 @@ eq('黔东南·医保 7% 未动', A.CITIES.qdn.med.comp, .07);
 eq('黔东南·大额 80 元/年含账户划入 30 元→现金 50 元/年→4.17 元/月', A.CITIES.qdn.medFixEmp, 4.17);
 eq('黔东南·现金口径 50÷12 四舍五入两位=4.17', Math.round(50 / 12 * 100) / 100, 4.17);
 eq('黔东南·医保基数与社保基数同区间（均 60%~300%）', A.CITIES.qdn.med.min === A.CITIES.qdn.pension.min, true);
-eq('黔南·医保费率仍为占位值 6.5%，warn 保留', A.CITIES.qn.warn, true);
+eq('黔南·费率与基数两件一手件坐实，warn 已清', A.CITIES.qn.warn, undefined);
 eq('黔南·公积金上限 20658＝州 2025 年度全口径月均 6886×3', 6886 * 3, 20658);
 eq('黔南·州全口径月均 82635÷12=6886.25→6886', Math.round(82635 / 12), 6886);
-eq('贵州 5 城仍标 warn（六盘水/安顺/毕节/黔西南/黔南）', ['lps','ansh','bij','qxn','qn'].every(function(k){return A.CITIES[k].warn===true;}), true);
+eq('贵州 4 城仍标 warn（六盘水/安顺/毕节/黔西南，黔南已清）', ['lps','ansh','bij','qxn'].every(function(k){return A.CITIES[k].warn===true;}), true);
 eq('贵州 3 城已清 warn（遵义/铜仁/黔东南）', ['zuny','trn','qdn'].every(function(k){return A.CITIES[k].warn===undefined;}), true);
-eq('贵州 9 市州 warn 数 5', ['guiy','lps','ansh','bij','trn','qxn','qdn','qn','zuny'].filter(function(k){return A.CITIES[k].warn===true;}).length, 5);
+eq('贵州 9 市州 warn 数 4（黔南清）', ['guiy','lps','ansh','bij','trn','qxn','qdn','qn','zuny'].filter(function(k){return A.CITIES[k].warn===true;}).length, 4);
 
 
 /* 甘肃 / 宁夏 / 内蒙古 / 新疆 / 青海 / 海南 参数抽查（对照官方文件） */
@@ -4971,8 +4971,8 @@ section('23. 337 城数值自洽性审计与 P8 巡检工具契约');
     else injOther.push(k);
   });
   eq('inj 非 0/0 的城共 316 个（广东 21 市走工资总额制，其余走统一基数制）', injNZ, 316);
-  eq('inj 区间与 med 相同的城 242 个（第一百四十五批本溪医保基数市级化再减 1）', injMed, 242);
-  eq('inj 区间与 unemp 相同的城 74 个（第一百四十五批本溪医保基数市级化再增 1）', injUnemp, 74);
+  eq('inj 区间与 med 相同的城 243 个（第一百四十六批毕节 med 改 60% 锚后与 inj 同区间）', injMed, 243);
+  eq('inj 区间与 unemp 相同的城 73 个（第一百四十六批毕节 med 改 60% 锚后并入 injMed）', injUnemp, 73);
   eq('inj 区间与 med/unemp 均不同的城 0 个', injOther.length, 0);
 
   // 三、injSpecial 只覆盖广东 21 市且取值唯一
@@ -5069,7 +5069,25 @@ eq('145·盘锦公积金上限27591', A.CITIES.pj.hf.max, 27591);
 ok('145·盘锦warn保留且note记14号只说规则', A.CITIES.pj.warn === true && A.CITIES.pj.note.indexOf('盘医保发〔2019〕14号') >= 0, true);
 eq('145·辽宁5城仅剩3城带warn', ['fsh','bx','jz','fx','pj'].filter(k => A.CITIES[k].warn).length, 3);
 
-eq('warn 城 92 个', warnC.length, 92);
+  /* ===== 第一百四十六批（2026-12-03）· 贵州 5 城复核（清 1 城、改值 2 处）===== */
+  eq('黔南·medComp 0.065（基本6%+生育0.5%，州医保局第110期须知）', A.CITIES.qn.med.comp, 0.065);
+  eq('黔南·med 基数 5901.40~22130.25 一手件坐实（福泉转发州口径）', A.CITIES.qn.med.min + '~' + A.CITIES.qn.med.max, '5901.4~22130.25');
+  ok('黔南·note 引 2026-03-05 须知 URL', A.CITIES.qn.note.includes('t20260305_89607578.html'), true);
+  ok('黔南·note 引福泉 2026-08-01 基数调整 URL', A.CITIES.qn.note.includes('t20260803_90689836.html'), true);
+  eq('毕节·medComp 0.068（2019暂行办法6%+毕府发〔2023〕9号生育0.8%）', A.CITIES.bij.med.comp, 0.068);
+  eq('毕节·med.max 22130.25（锚7376.75×300%）', A.CITIES.bij.med.max, 22130.25);
+  eq('毕节·仍保 warn（2019办法现行性未确认、2026无年度明示件）', A.CITIES.bij.warn, true);
+  ok('毕节·note 记 2019 暂行办法 URL 与推算口径', A.CITIES.bij.note.includes('t20190611_74824015.html') && A.CITIES.bij.note.includes('推算'), true);
+  eq('黔西南·med 基数仍挂 2025 件 4394.70~21973.50（无切换条款）', A.CITIES.qxn.med.min + '~' + A.CITIES.qxn.med.max, '4394.7~21973.5');
+  eq('黔西南·仍保 warn（2026 州级通告未见）', A.CITIES.qxn.warn, true);
+  ok('黔西南·note 引 2025-09-23 州医保局通告 URL 与无终止日说明', A.CITIES.qxn.note.includes('t20250923_88642836.html') && A.CITIES.qxn.note.includes('无终止日'), true);
+  eq('六盘水·仍保 warn（medComp/med 均 not_found）', A.CITIES.lps.warn, true);
+  eq('六盘水·公积金 1980~21354 未动', A.CITIES.lps.hf.min + '~' + A.CITIES.lps.hf.max, '1980~21354');
+  ok('六盘水·note 记 2021 清理决定索引号与省级统筹总纲', A.CITIES.lps.note.includes('000014349/2021-3342945') && A.CITIES.lps.note.includes('黔府办发〔2024〕19号'), true);
+  eq('安顺·仍保 warn（医保两项 not_found）', A.CITIES.ansh.warn, true);
+  ok('安顺·note 记省医保局知识库个人缴费口径与公积金 6958 锚', A.CITIES.ansh.note.includes('ylbzj.guizhou.gov.cn/gzcy/zsk') && A.CITIES.ansh.note.includes('6958'), true);
+  ok('安顺·note 记公积金下限区域差异（西秀/平坝 2130、其他 1890）', A.CITIES.ansh.note.includes('其他县区1890'), true);
+eq('warn 城 91 个', warnC.length, 91);
   const dy = {};
   K.forEach(k => { dy[A.CITIES[k].dataYear] = (dy[A.CITIES[k].dataYear] || 0) + 1; });
   eq('dataYear 分布 2025-2026:30 / 2026:294 / 2025:13（江西 11 市 2026-11-27 转 2026 年度）',
