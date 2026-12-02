@@ -3142,9 +3142,20 @@ ok('渭南·算式自校验 44643÷12=3720.25→3720、223213÷12=18601.08→186
 eq('延安·医保基数 4412~22059（88241÷12=7353，×60%/×300%）', A.CITIES.yanan.med.min + '~' + A.CITIES.yanan.med.max, '4412~22059');
 ok('延安·下限算式自校验 round(7353×0.6)=4412', Math.round(7353 * 0.6), 4412);
 eq('榆林·医保 8.7%（其他用人单位，基本8%+生育0.7%）', A.CITIES.yul.med.comp, 0.087);
-eq('榆林·医保基数 5239.5~26197.5', A.CITIES.yul.med.min + '~' + A.CITIES.yul.med.max, '5239.5~26197.5');
-ok('榆林·基数自校验 8732.5×0.6=5239.5、×3=26197.5', Math.round(8732.5 * 0.6 * 100) / 100 === 5239.5 && Math.round(8732.5 * 3 * 100) / 100 === 26197.5, true);
-eq('陕西·仍保留 warn 的 7 市集合', Object.keys(A.CITIES).filter(function(k){return A.CITIES[k].region==='陕西' && A.CITIES[k].warn}).sort().join(','), 'baoj,hanz,tch,wn,xy,yanan,yul');
+eq('榆林·医保基数 5424~27120（榆医保函〔2026〕284号正式件）', A.CITIES.yul.med.min + '~' + A.CITIES.yul.med.max, '5424~27120');
+ok('榆林·基数自校验 9040×0.6=5424、×3=27120', Math.round(9040 * 0.6 * 100) / 100 === 5424 && Math.round(9040 * 3 * 100) / 100 === 27120, true);
+eq('陕西·仍保留 warn 的 6 市集合', Object.keys(A.CITIES).filter(function(k){return A.CITIES[k].region==='陕西' && A.CITIES[k].warn}).sort().join(','), 'baoj,hanz,tch,wn,xy,yanan');
+// ==== 2026-12-02 · 第一百四十一批 · 陕西 7 城复核（warn 95 → 94）====
+eq('榆林·医保基数 5424~27120（榆医保函〔2026〕284号，9040元/月全口径）', A.CITIES.yul.med.min + '~' + A.CITIES.yul.med.max, '5424~27120');
+ok('榆林·基数 5424/9040=60%、27120/9040=300% 同锚自校验', Math.abs(A.CITIES.yul.med.min / 9040 - 0.6) < 1e-9 && Math.abs(A.CITIES.yul.med.max / 9040 - 3) < 1e-9, true);
+ok('榆林·note 引榆医保函〔2026〕284号与 scan 件名', A.CITIES.yul.note.includes('榆医保函〔2026〕284号') && A.CITIES.yul.note.includes('W020261202325544795433_ORIGIN.jpg'), true);
+ok('榆林·已清 warn（正式件直给上下限）', A.CITIES.yul.warn === undefined, true);
+ok('榆林·note 不含 H-2 不确定词', !/未找到|未公布|未取得|未发布|未更新|待核实|待确认|待公布|暂按|暂用|暂算|存疑|未能核查|延续未|未见/.test(A.CITIES.yul.note), true);
+ok('延安·note 已取得六部门 2019 件与 2020 延续件原文 URL', A.CITIES.yanan.note.includes('1573196485158359041.html') && A.CITIES.yanan.note.includes('1573196590200508418.html'), true);
+ok('延安·note 删除「本轮仍不可取得/属待核实」旧措辞、费率 6.9% 坐实但上限仍反推', A.CITIES.yanan.note.indexOf('本轮仍不可取得') < 0 && A.CITIES.yanan.note.indexOf('属待核实') < 0 && A.CITIES.yanan.note.includes('warn保留'), true);
+ok('汉中·note 补两份公积金官方 URL 并标注第25号原文未取得', A.CITIES.hanz.note.includes('1a47a465fd6946ebb76ee25634225650.shtml') && A.CITIES.hanz.note.includes('33a8fdbeefba436bb4a797499d9ab8ee.shtml') && A.CITIES.hanz.note.includes('原文链接本轮未取得'), true);
+ok('铜川·note 明确市级全口径不得套省级三项基数', A.CITIES.tch.note.includes('不可顶替') && A.CITIES.tch.note.includes('省级三项社保口径4737~23685'), true);
+ok('陕西·6 城保留 warn、榆林已清（集合精确）', ['baoj','hanz','tch','wn','xy','yanan'].every(function(k){return A.CITIES[k].warn === true}) && A.CITIES.yul.warn === undefined, true);
 ok('陕西·10 市医保基数下限去重达 6 种以上（逐市核定）', new Set(Object.keys(A.CITIES).filter(function(k){return A.CITIES[k].region==='陕西'}).map(function(k){return A.CITIES[k].med.min})).size >= 6, true);
 ok('陕西·note 不含 Markdown 符号（H-4）', Object.keys(A.CITIES).filter(function(k){return A.CITIES[k].region==='陕西'}).every(function(k){return !/\*\*|`|\|/.test(A.CITIES[k].note||'')}), true);
 eq('林芝·公积金 2360~42581 一手件零偏差（件挂林芝市公安局站，无独立发文文号）', A.CITIES.linzhi.hf.min + '~' + A.CITIES.linzhi.hf.max, '2360~42581');
@@ -4976,7 +4987,7 @@ section('23. 337 城数值自洽性审计与 P8 巡检工具契约');
 
   // 五、warn 集合与 dataYear 分布
   const warnC = K.filter(k => A.CITIES[k].warn);
-eq('warn 城 95 个', warnC.length, 95);
+eq('warn 城 94 个', warnC.length, 94);
   const dy = {};
   K.forEach(k => { dy[A.CITIES[k].dataYear] = (dy[A.CITIES[k].dataYear] || 0) + 1; });
   eq('dataYear 分布 2025-2026:30 / 2026:294 / 2025:13（江西 11 市 2026-11-27 转 2026 年度）',
