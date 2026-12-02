@@ -5005,6 +5005,41 @@ section('23. 337 城数值自洽性审计与 P8 巡检工具契约');
 
   // 五、warn 集合与 dataYear 分布
   const warnC = K.filter(k => A.CITIES[k].warn);
+
+// ===== 2026-12-02 · 第一百四十四批：B 类 8 城（鹤岗/佳木斯/七台河/双鸭山/巴彦淖尔/锡林郭勒盟/渭南/丽水）=====
+//  结论：8 城全部保留 warn、数值零改动；note 全部重写补入本轮新证据。
+//  唯二实质增补：①双鸭山公积金上限 21818 与下限 2150 取得 2026 年度官方原文（此前 21818 仅为自洽推算值）；
+//  ②锡林郭勒盟基本医疗单位费率 6% 由 锡署办发〔2011〕68号 第八条坐实（此前记「无市级费率件」），
+//  但生育全盟缺件（仅二连浩特 0.2%，低于 内医保发〔2025〕22号「0.5%-1%」下限），故 medComp 6.5% 仍属估算。
+{
+  const B8 = ['hg', 'jms', 'qth', 'sys', 'byne', 'xlgl', 'wn', 'lish'];
+  eq('第一百四十四批·B 类 8 城 warn 全部保留', B8.every(k => A.CITIES[k].warn === true), true);
+  eq('第一百四十四批·8 城 medComp 照旧不改',
+    [A.CITIES.hg.med.comp, A.CITIES.jms.med.comp, A.CITIES.qth.med.comp, A.CITIES.sys.med.comp,
+     A.CITIES.byne.med.comp, A.CITIES.xlgl.med.comp, A.CITIES.wn.med.comp, A.CITIES.lish.med.comp].join(','),
+    '0.08,0.08,0.08,0.08,0.065,0.065,0.07,0.08');
+  eq('双鸭山·公积金上限 21818（中心 2026-06-30 通知，2026-07-01 起执行）', A.CITIES.sys.hf.max, 21818);
+  eq('双鸭山·上限 21818 与 87276÷12×3=21819 相差 1（官方截尾取整）', 87276 / 12 * 3 - 21818, 1);
+  eq('双鸭山·note 载入 87276 与月缴上限 2618.16', A.CITIES.sys.note.includes('87276') && A.CITIES.sys.note.includes('2618.16'), true);
+  eq('双鸭山·note 载入 2025 年度信息公开年报「制发 0 件」结构性证据', A.CITIES.sys.note.includes('制发行政规范性文件0件'), true);
+  eq('鹤岗·公积金上限 20900 保留（中心子站 502、无 2026 年度原文）', A.CITIES.hg.hf.max, 20900);
+  eq('鹤岗·note 载入中心子站 502', A.CITIES.hg.note.includes('502'), true);
+  eq('佳木斯·公积金上限 22660 保留（仅搜狐转载件）', A.CITIES.jms.hf.max, 22660);
+  eq('七台河·公积金上限 20598（2026-07-09 发布值，原文不可回溯）', A.CITIES.qth.hf.max, 20598);
+  eq('七台河·note 载入《政府信息公开指南》载体证据', A.CITIES.qth.note.includes('政府信息公开指南'), true);
+  eq('巴彦淖尔·med 6.5%＋大额 3.33 元、公积金 2310~26236 保留', A.CITIES.byne.med.comp === 0.065 && A.CITIES.byne.medFixEmp === 3.33 && A.CITIES.byne.hf.min === 2310 && A.CITIES.byne.hf.max === 26236, true);
+  eq('巴彦淖尔·note 载入内医保发〔2025〕22号 2026-03 落地要求', A.CITIES.byne.note.includes('2026年3月底前落地'), true);
+  eq('锡林郭勒·基本医疗单位费率 6% 坐实（锡署办发〔2011〕68号第八条）', A.CITIES.xlgl.note.includes('锡署办发〔2011〕68号第八条'), true);
+  eq('锡林郭勒·note 载入二连浩特 6.2%＝医疗6%＋生育0.2%', A.CITIES.xlgl.note.includes('6.2%') && A.CITIES.xlgl.note.includes('0.2%'), true);
+  eq('锡林郭勒·medComp 6.5%（6%＋0.5% 生育估算）', A.CITIES.xlgl.med.comp, 0.065);
+  eq('渭南·medComp 7% 维持估算、医保基数 3720~18601', A.CITIES.wn.med.comp === 0.07 && A.CITIES.wn.med.min === 3720 && A.CITIES.wn.med.max === 18601, true);
+  eq('渭南·note 载入省医保局政策文件全查与省税务局 412', A.CITIES.wn.note.includes('ybj.shaanxi.gov.cn') && A.CITIES.wn.note.includes('412'), true);
+  eq('丽水·medComp 8% 维持暂算、生育 0.5% 单列坐实', A.CITIES.lish.med.comp === 0.08 && A.CITIES.lish.note.includes('生育保险费率统一为0.5%'), true);
+  eq('丽水·note 载入「经市政府批准后实施」授权未公开', A.CITIES.lish.note.includes('经市政府批准后实施'), true);
+  eq('第一百四十四批·8 城 note 均已重写并载入本轮载体证据',
+    B8.every(k => /502|2025年度政府信息公开|政府信息公开指南|2026年3月底前落地|0.5%-1%|ybj.shaanxi|待相关统计指标/.test(A.CITIES[k].note)), true);
+}
+
 eq('warn 城 94 个', warnC.length, 94);
   const dy = {};
   K.forEach(k => { dy[A.CITIES[k].dataYear] = (dy[A.CITIES[k].dataYear] || 0) + 1; });
