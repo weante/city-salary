@@ -1478,7 +1478,7 @@ eq('抚顺·医保基数下限4533（辽宁统一）', A.CITIES.fsh.med.min, 453
 eq('抚顺·医保基数上限22665（辽宁统一）', A.CITIES.fsh.med.max, 22665);
 eq('抚顺·公积金下限2080', A.CITIES.fsh.hf.min, 2080);
 eq('抚顺·公积金上限23016', A.CITIES.fsh.hf.max, 23016);
-eq('抚顺·warn 保留（医保已坐实，仅 2026 年度公积金上下限件未取得）', A.CITIES.fsh.warn, true);
+eq('抚顺·warn 已清（2026 年度公积金上下限件 fsgjj.org.cn/tzgg/4467 逐字坐实 2080~23016）', A.CITIES.fsh.warn, undefined);
 // 第一百一十七批：辽宁 12 城逐市核证——医保费率清 warn 7 城（鞍山/营口/铁岭/辽阳/葫芦岛/朝阳/丹东）；保留 warn 5 城（本溪/盘锦/锦州为医保费率缺件，阜新/抚顺医保已坐实、仅公积金缺件）
 // ===== 大连：大房金发〔2026〕12号（政策法规栏 https://gjj.dl.gov.cn/art/2026/7/15/art_5552_2523410.html）=====
 // 原文：「自2026年7月1日起，全市职工住房公积金月缴存基数调整为职工2025年月平均工资额。
@@ -2253,10 +2253,10 @@ for (const k of _LN_REAL) {
   eq('辽宁·社保基数上限 22665 · '+k, A.CITIES[k].pension.max, 22665);
   eq('辽宁·社保基数下限 4533 · '+k, A.CITIES[k].pension.min, 4533);
 }
-for (const k of _LN_REAL.filter(function(k){ return ['as','fx','jz','cy','hld'].indexOf(k)<0; })) {
+for (const k of _LN_REAL.filter(function(k){ return ['as','bx','fx','jz','cy','hld'].indexOf(k)<0; })) {
   eq('辽宁·医保基数仍沿用社保口径 · '+k, A.CITIES[k].med.max, 22665);
 }
-eq('辽宁·医保基数已按市级全口径改写的城市数（鞍山/锦州/朝阳/阜新/葫芦岛）', _LN_REAL.filter(function(k){ return A.CITIES[k].med.max!==22665; }).length, 5);
+eq('辽宁·医保基数已按市级全口径改写的城市数（鞍山/本溪/锦州/朝阳/阜新/葫芦岛）', _LN_REAL.filter(function(k){ return A.CITIES[k].med.max!==22665; }).length, 6);
 const _LN = ['sy','dl','as','fsh','bx','dd','jz','yk','fx','lyo','pj','tl','cy','hld'];
 eq('辽宁·14 市全部纳入省级断言集合', _LN.length, 14);
 for (const _k of _LN) {
@@ -2266,7 +2266,7 @@ for (const _k of _LN) {
 /* 阜新医保基数是市级全口径 3563~17817，不与省级社保基数同值 */
 eq('辽宁·阜新·医保基数下限 3563（市级全口径）', A.CITIES.fx.med.min, 3563);
 eq('辽宁·阜新·医保基数上限 17817（市级全口径）', A.CITIES.fx.med.max, 17817);
-eq('辽宁·9 市医保基数仍与社保基数同值（as/fx/jz/cy/hld 已市级化）', _LN.filter(function(k){ return ['as','fx','jz','cy','hld'].indexOf(k)<0; }).filter(function(k){ return A.CITIES[k].med.max===A.CITIES[k].pension.max; }).length, 9);
+eq('辽宁·8 市医保基数仍与社保基数同值（as/bx/fx/jz/cy/hld 已市级化）', _LN.filter(function(k){ return ['as','bx','fx','jz','cy','hld'].indexOf(k)<0; }).filter(function(k){ return A.CITIES[k].med.max===A.CITIES[k].pension.max; }).length, 8);
 eq('辽宁·锦州·医保基数下限3556.8（市级全口径）', A.CITIES.jz.med.min, 3556.8);
 eq('辽宁·锦州·医保基数上限17784（市级全口径）', A.CITIES.jz.med.max, 17784);
 eq('贵州·基数下限(黔人社发〔2026〕7号)', A.CITIES.guiy.pension.min, 4426.05);
@@ -3309,7 +3309,7 @@ eq('青海 8 市州中仅西宁与海西有中心自有域名（xnzfgjj.com / hx
 
   /* ===== 2026-10-15 · 辽宁 6 城医保费率渠道穷举 + 朝阳医保基数现行性坐实 ===== */
   ok('辽宁·费率已清 warn 7 城（鞍山/营口/铁岭/辽阳/葫芦岛/朝阳/丹东）', ['as','yk','tl','lyo','hld','cy','dd'].every(k => A.CITIES[k].warn === undefined), true);
-ok('辽宁·费率保留 warn 5 城（本溪/盘锦/锦州缺件；阜新/抚顺仅公积金缺件）', ['bx','pj','jz','fx','fsh'].every(k => A.CITIES[k].warn === true), true);
+ok('辽宁·费率保留 warn 3 城（盘锦/锦州/阜新；本溪、抚顺已清）', ['pj','jz','fx'].every(k => A.CITIES[k].warn === true) && A.CITIES.bx.warn === undefined && A.CITIES.fsh.warn === undefined, true);
 ok('辽宁·7 城费率逐市不同（证明已逐市取件而非统一 8%）', ['as','yk','tl','lyo','hld','cy','dd'].map(k => A.CITIES[k].med.comp).join(',') === '0.078,0.075,0.077,0.075,0.075,0.08,0.077', true);
 eq('辽宁·鞍山 7.8%＝7%+0.8%（鞍医保发〔2024〕11号「合并征收费率为7.8%」）', A.CITIES.as.med.comp, .078);
 eq('辽宁·营口 7.5%＝7%+0.5%（营医保发〔2020〕1号）', A.CITIES.yk.med.comp, .075);
@@ -4971,8 +4971,8 @@ section('23. 337 城数值自洽性审计与 P8 巡检工具契约');
     else injOther.push(k);
   });
   eq('inj 非 0/0 的城共 316 个（广东 21 市走工资总额制，其余走统一基数制）', injNZ, 316);
-  eq('inj 区间与 med 相同的城 243 个（第一百四十批巴中/阿坝医保基数改值后与三险口径分离再减 2）', injMed, 243);
-  eq('inj 区间与 unemp 相同的城 73 个（第一百四十批巴中/阿坝医保基数改值后分离再增 2）', injUnemp, 73);
+  eq('inj 区间与 med 相同的城 242 个（第一百四十五批本溪医保基数市级化再减 1）', injMed, 242);
+  eq('inj 区间与 unemp 相同的城 74 个（第一百四十五批本溪医保基数市级化再增 1）', injUnemp, 74);
   eq('inj 区间与 med/unemp 均不同的城 0 个', injOther.length, 0);
 
   // 三、injSpecial 只覆盖广东 21 市且取值唯一
@@ -5040,7 +5040,36 @@ section('23. 337 城数值自洽性审计与 P8 巡检工具契约');
     B8.every(k => /502|2025年度政府信息公开|政府信息公开指南|2026年3月底前落地|0.5%-1%|ybj.shaanxi|待相关统计指标/.test(A.CITIES[k].note)), true);
 }
 
-eq('warn 城 94 个', warnC.length, 94);
+// ===== 第一百四十五批（2026-12-03）· 辽宁 5 城（抚顺/阜新/锦州/本溪/盘锦）复核 =====
+ok('145·抚顺 warn 已清', A.CITIES.fsh.warn === undefined, true);
+eq('145·抚顺公积金下限2080', A.CITIES.fsh.hf.min, 2080);
+eq('145·抚顺公积金上限23016', A.CITIES.fsh.hf.max, 23016);
+ok('145·抚顺note记中心2026通知与县区1930', A.CITIES.fsh.note.indexOf('fsgjj.org.cn/tzgg/4467.jhtml') >= 0 && A.CITIES.fsh.note.indexOf('1930') >= 0, true);
+ok('145·本溪 warn 已清', A.CITIES.bx.warn === undefined, true);
+eq('145·本溪医保单位8.5%（基本8%+生育0.5%）', A.CITIES.bx.med.comp, 0.085);
+eq('145·本溪医保基数下限3734（市级6224×60%）', A.CITIES.bx.med.min, 3734);
+eq('145·本溪医保基数上限18672（6224×300%）', A.CITIES.bx.med.max, 18672);
+eq('145·本溪公积金下限2100', A.CITIES.bx.hf.min, 2100);
+eq('145·本溪公积金上限21933', A.CITIES.bx.hf.max, 21933);
+ok('145·本溪note记合并细则逐字8.5%', A.CITIES.bx.note.indexOf('8.5%') >= 0 && A.CITIES.bx.note.indexOf('0.5%') >= 0, true);
+ok('145·本溪note记门户可读路径纠正', A.CITIES.bx.note.indexOf('publicity_bxsylbzj') >= 0, true);
+eq('145·锦州医保单位8%（仍为暂估）', A.CITIES.jz.med.comp, 0.08);
+eq('145·锦州医保基数下限3556.8', A.CITIES.jz.med.min, 3556.8);
+eq('145·锦州医保基数上限17784', A.CITIES.jz.med.max, 17784);
+eq('145·锦州公积金上限20610（2025年度值）', A.CITIES.jz.hf.max, 20610);
+ok('145·锦州warn保留且note记子域纠正', A.CITIES.jz.warn === true && A.CITIES.jz.note.indexOf('ylbz.jz.gov.cn') >= 0, true);
+eq('145·阜新医保单位9%', A.CITIES.fx.med.comp, 0.09);
+eq('145·阜新医保基数下限3563', A.CITIES.fx.med.min, 3563);
+eq('145·阜新公积金下限1930（坐实）', A.CITIES.fx.hf.min, 1930);
+eq('145·阜新公积金上限21201（推算）', A.CITIES.fx.hf.max, 21201);
+ok('145·阜新warn本因改为上限通告缺失', A.CITIES.fx.warn === true && A.CITIES.fx.note.indexOf('21201') >= 0 && A.CITIES.fx.note.indexOf('1023506') >= 0, true);
+eq('145·盘锦医保单位8%（生育1%推定）', A.CITIES.pj.med.comp, 0.08);
+eq('145·盘锦公积金下限2080', A.CITIES.pj.hf.min, 2080);
+eq('145·盘锦公积金上限27591', A.CITIES.pj.hf.max, 27591);
+ok('145·盘锦warn保留且note记14号只说规则', A.CITIES.pj.warn === true && A.CITIES.pj.note.indexOf('盘医保发〔2019〕14号') >= 0, true);
+eq('145·辽宁5城仅剩3城带warn', ['fsh','bx','jz','fx','pj'].filter(k => A.CITIES[k].warn).length, 3);
+
+eq('warn 城 92 个', warnC.length, 92);
   const dy = {};
   K.forEach(k => { dy[A.CITIES[k].dataYear] = (dy[A.CITIES[k].dataYear] || 0) + 1; });
   eq('dataYear 分布 2025-2026:30 / 2026:294 / 2025:13（江西 11 市 2026-11-27 转 2026 年度）',
