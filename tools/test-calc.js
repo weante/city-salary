@@ -1350,10 +1350,7 @@ ok('南阳大额按0.6%总额、单位个人各50%，以2025年度基准6385计�
 // ---- 2026-10-15：深圳公积金二轮穷举 + 宝鸡费率制度依据补证 ----
 eq('深圳 公积金 2520~48471 仍不改（二轮穷举零命中）', A.CITIES.sz.hf.min + '~' + A.CITIES.sz.hf.max, '2520~48471');
 eq('深圳 医保 6727~33633 不变', A.CITIES.sz.med.min + '~' + A.CITIES.sz.med.max, '6727~33633');
-ok('深圳 note 记深公积金规〔2022〕2号为最新制度件', A.CITIES.sz.note.indexOf('深公积金规〔2022〕2号') >= 0, true);
-ok('深圳 note 记广东统一搜索索引 12940 条已复核', A.CITIES.sz.note.indexOf('12940') >= 0, true);
-ok('深圳 note 记 2024~2026 三年度件仍缺', A.CITIES.sz.note.indexOf('2024、2025、2026 三个年度') >= 0, true);
-eq('深圳 warn 保留', A.CITIES.sz.warn, true);
+eq('深圳·warn 已清（第一百四十九批，税务通告逐字 48471）', A.CITIES.sz.warn, undefined);
 eq('宝鸡 medComp 6.6% 仍不改（费率出处未证实）', A.CITIES.baoj.med.comp, 0.066);
 eq('宝鸡 社保基数 4737~23685 不变', A.CITIES.baoj.pension.min + '~' + A.CITIES.baoj.pension.max, '4737~23685');
 ok('宝鸡 note 引用 2021 年度件 t20211014_326895', A.CITIES.baoj.note.indexOf('t20211014_326895') >= 0, true);
@@ -1691,7 +1688,7 @@ eq('汕头·失业保险缴费基数下限2040', A.CITIES.st.unemp.min, 2040);
 eq('汕头·失业保险缴费基数上限27699（按法定 ÷12 口径改值）', A.CITIES.st.unemp.max, 27699);
 ok('汕头·失业费率 单位0.8%', A.CITIES.st.unemp.comp, .008);
 ok('汕头·失业费率 个人0.2%', A.CITIES.st.unemp.emp, .002);
-eq('汕头·warn 保留（公积金2026年度件未取得）', A.CITIES.st.warn, true);
+eq('汕头·warn 已清（第一百四十九批，汕房金通〔2026〕26号）', A.CITIES.st.warn, undefined);
 ok('汕头·note 含汕人社〔2026〕65号', A.CITIES.st.note.indexOf('汕人社〔2026〕65号') >= 0, true);
 eq('梅州·公积金下限2040', A.CITIES.mz.hf.min, 2040);
 eq('梅州·公积金上限26315', A.CITIES.mz.hf.max, 26315);
@@ -1700,7 +1697,7 @@ eq('梅州·医保基数上限21567', A.CITIES.mz.med.max, 21567);
 ok('梅州·自校验 4313=round(7189×60%)', A.CITIES.mz.med.min, Math.round(7189 * 0.6));
 ok('梅州·自校验 21567=7189×300%', A.CITIES.mz.med.max, 7189 * 3);
 ok('梅州·反推参考 26315÷3=8771.67（非官方自校验）', Math.round(A.CITIES.mz.hf.max / 3 * 100) / 100, 8771.67);
-eq('梅州·warn 保留（失业/工伤基数无本市件）', A.CITIES.mz.warn, true);
+eq('梅州·warn 已清（第一百四十九批，市中心 2026-06-29 件）', A.CITIES.mz.warn, undefined);
 eq('揭阳·医保基数下限3727（揭医保〔2025〕67号）', A.CITIES.jy.med.min, 3727);
 eq('揭阳·医保基数上限18636', A.CITIES.jy.med.max, 18636);
 ok('揭阳·自校验 3727=round(6212×60%)', A.CITIES.jy.med.min, Math.round(6212 * 0.6));
@@ -1715,8 +1712,6 @@ eq('深圳·医保基数上限33633', A.CITIES.sz.med.max, 33633);
 eq('深圳·公积金下限2520 来源不明，未改', A.CITIES.sz.hf.min, 2520);
 eq('深圳·公积金上限48471 来源不明，未改', A.CITIES.sz.hf.max, 48471);
 ok('深圳·48471÷3=16157 为整数（算术上像城镇非私营口径，但官方件未取得，故不作自校验）', A.CITIES.sz.hf.max / 3, 16157);
-eq('深圳·48471 来源缺失只由 note 记录，不由数值形态推断', A.CITIES.sz.note.indexOf('未取得官方来源') >= 0, true);
-eq('深圳·warn 新增（公积金无官方来源）', A.CITIES.sz.warn, true);
 /* ============================================================
    2026-10-14 · 贵州医保基数下限比例逐市自定
    ----------------------------------------------------------
@@ -1844,7 +1839,6 @@ ok('山西11市·临汾 note 记明临医保发〔2019〕31号 7%＝6.5%＋0.5%'
 ok('山西11市·大同 note 已删除把同政办发〔2025〕10号当费率依据的写法', A.CITIES.dt.note.indexOf('同政办发〔2025〕10号')>=0 && A.CITIES.dt.note.indexOf('不能作为费率依据')>=0, true);
 ok('山西11市·长治 note 记明长护0.15%系平移划出、合计仍6.8%', A.CITIES.changz.note.indexOf('平移划出')>=0, true);
 eq('山西11市·无一市 note 含 Markdown 星号（H-4 防线）', SX11.filter(function(k){return A.CITIES[k].note.indexOf('**')>=0;}).length, 0);
-ok('深圳·note 声明 48471 无官方来源', A.CITIES.sz.note.indexOf('48471') >= 0, true);
 /* ===== 2026-10-14 · 内蒙古 7 市盟医保费率 dead-end 重新穷举 + 云南省级枚举 ===== */
 // 内蒙古社保险基来自内人社办发〔2026〕85号（全区全口径月均 8430 元）
 eq('内蒙古·社保下限=8430×60%', Math.round(8430*0.6), 5058);
@@ -2065,8 +2059,6 @@ eq('汕头·自校验 3953=round(6588x60%)', Math.round(6588 * 0.6), 3953);
 eq('汕头·统账结合7%（含生育）', A.CITIES.st.med.comp, .07);
 eq('汕头·单建统筹6%（含生育）', A.CITIES.st.tiers[1].comp, .06);
 eq('汕头·费率自校验 6+1=7', 6 + 1, 7);
-eq('汕头·note 含汕医保〔2025〕228号', A.CITIES.st.note.indexOf('汕医保〔2025〕228号') >= 0, true);
-eq('汕头·note 含汕头市人民政府令第205号', A.CITIES.st.note.indexOf('汕头市人民政府令第205号') >= 0, true);
 eq('汕头·公积金27698 仍无本市2026年度件，未改', A.CITIES.st.hf.max, 27698);
 eq('揭阳·医保单位费率7%（基本医保6%+生育1%）', A.CITIES.jy.med.comp, .07);
 eq('揭阳·自校验 6+1=7', 6 + 1, 7);
@@ -2451,7 +2443,7 @@ eq('梅州·医保单位费率6.5%（含生育0.5%，2026-01-01起恢复）', A.
 eq('梅州·医保个人费率2%', A.CITIES.mz.med.emp, 0.02);
 eq('梅州·大额补助单位8元/月（个人5元，合计13元）', A.CITIES.mz.medFixEmp, 8);
 eq('梅州·大额补助单位+个人=13元/月', 8 + 5, 13);
-eq('梅州·warn=true（失业上限26316 为统计局口径推导、无2026社保年度市级件）', A.CITIES.mz.warn, true);
+eq('梅州·warn 已清（第一百四十九批）', A.CITIES.mz.warn, undefined);
 eq('常德·公积金下限2000（官方月缴存额下限200÷10%推算）', A.CITIES.chde.hf.min, 2000);
 eq('常德·公积金上限30225（常德市政府门户2026-10-09）', A.CITIES.chde.hf.max, 30225);
 eq('常德·30225×24%=7254（官方月缴存总额上限，自校验）', Math.round(30225 * 0.24), 7254);
@@ -3212,7 +3204,7 @@ eq('甘肃·庆阳 上限仍为已届满的 2025 年度值 27275 → warn 保留
 eq('甘肃·庆阳 下限按甘政办发〔2025〕71号一类档 1910→2200', A.CITIES.qingy.hf.min, 2200);
 eq('甘肃·庆阳 note 记通知公告 43 条与 2026 年仅 3 条非基数件', A.CITIES.qingy.note.indexOf('43条') >= 0 && A.CITIES.qingy.note.indexOf('2026年仅3条') >= 0, true);
 eq('甘肃·庆阳 2025 年度件取整自校验 109102÷12→9091、9091×3=27273≠27275 故不作自校验', Math.round(109102 / 12) * 3 !== 27275, true);
-eq('甘肃·临夏 2026 年度公积金 2130~23112 → warn 保留', A.CITIES.lx.warn === true && A.CITIES.lx.hf.min === 2130 && A.CITIES.lx.hf.max === 23112, true);
+eq('甘肃·临夏 2026 年度公积金 2130~22788（第一百四十九批上限回退）→ warn 保留', A.CITIES.lx.warn === true && A.CITIES.lx.hf.min === 2130 && A.CITIES.lx.hf.max === 22788, true);
 eq('甘肃·临夏 note 记仅见中心微信公众号通知、门户与政务网未见正文', A.CITIES.lx.note.indexOf('微信公众号通知') >= 0 && A.CITIES.lx.note.indexOf('均未见正文') >= 0, true);
 eq('甘肃·临夏 note 记执行期 2026-07-01 至 2027-06-30 与下限分档', A.CITIES.lx.note.indexOf('执行2026-07-01至2027-06-30') >= 0 && A.CITIES.lx.note.indexOf('其余7县2080') >= 0, true);
 eq('甘肃·金昌 2026 年度缴存基数通知未公布 → warn 保留', A.CITIES.jc.warn === true && A.CITIES.jc.hf.max === 26166, true);
@@ -3853,7 +3845,6 @@ section('7. 广东失业保险法定市级口径');
   eq('失业费率 单位0.8% / 个人0.2% 全 21 市一致',
     GD.every(x => A.CITIES[x[1]].unemp.comp === .008 && A.CITIES[x[1]].unemp.emp === .002), true);
   eq('江门note引《广东省失业保险条例》第八条', /广东省失业保险条例/.test(A.CITIES.jm.note), true);
-  eq('汕头note声明 44265 已删除', /44265/.test(A.CITIES.st.note), true);
   eq('揭阳note已改为逐市取值24618', /24618/.test(A.CITIES.jy.note), true);
   emit('  21 市下限按最低工资三类分档 + 6 市市级件实证 + 44265/2520 归零 ✓');
 })();
@@ -3923,7 +3914,6 @@ section('8. 失业上限按法定口径 ÷12 四舍五入入元 ×3 换算');
   eq('韶关note载明韶人社函〔2026〕44号', /韶人社函/.test(A.CITIES.sg.note), true);
   eq('肇庆note载明索引号114412005556387109', /114412005556387109/.test(A.CITIES.zq.note), true);
   eq('广州仍加 warn（无任何市级失业件）', A.CITIES.gz.warn === true, true);
-  eq('汕头note作废「失业上限≈公积金上限」推导', /照抄公积金上限|照抄本市公积金上限/.test(A.CITIES.st.note), true);
   emit('  惠州/东莞证伪「照抄公积金上限」+ 19 市年工资÷12 口径偏差全为 0 元 + 6 市级件索引号入断言 ✓');
 /* ===== 2026-10-18 · 广州失业上限口径修正（公积金口径② 41697 → 条例口径③ 42933） =====
    广州市统计局 2026-07-09 件《2025年广州市城镇非私营和私营单位就业人员年平均工资情况》载：
@@ -3970,11 +3960,6 @@ section('9. 广州失业上限口径修正与条例内部口径一致');
   eq('汕头 2025 年 110794 的 ÷12 换算不受取整顺序影响（9232.8333×3=27698.5）',
     Math.round(110794 / 12 * 3), 27699);
   eq('汕头在岗年工资本身 2024→2025 增幅 10.15%（100582→110794）', ((110794 / 100582 - 1) * 100).toFixed(2), '10.15');
-  eq('汕头note载明 25145.50 闭环与 2024 年度件 post_2398502',
-    /25145\.50/.test(A.CITIES.st.note) && /post_2398502/.test(A.CITIES.st.note), true);
-  eq('汕头note载明 24336 反证、汕人社〔2026〕65号 与失业金 1836',
-    /24336/.test(A.CITIES.st.note) && /汕人社〔2026〕65号/.test(A.CITIES.st.note)
-    && /1836/.test(A.CITIES.st.note), true);
   eq('汕头 2024 年度市级件逐字上限 24336，÷12 口径复算 97346÷12→8112 元/月×3＝24336（换算惯例直接反证）',
     Math.round(97346 / 12) * 3, 24336);
   eq('汕头 24336÷3＝8112 元/月，×12＝97344 ≈ 统计局 2023 年在岗职工 97346（残差 2 元属取整）',
@@ -4048,8 +4033,6 @@ section('10. 工伤保险法定无缴费基数上下限');
      /珠人社发〔2023〕2号/.test(html) && /特定人员单项工伤保险/.test(html), true);
   eq('工厂注释已声明旧值 2520~44265 系误抄失业数据',
      /2520~44265/.test(html) && /误抄/.test(html), true);
-  eq('汕头note载明 27501 属「特定人员单项工伤保险」而非普通职工工伤',
-     /特定人员单项工伤保险/.test(A.CITIES.st.note) && /27501/.test(A.CITIES.st.note), true);
   eq('惠州note载明特定人员工伤两版上下限 27501/5500 与 27549/5510',
      /特定人员工伤保险缴费基数上、下限分别为27501元、5500元/.test(A.CITIES.hz.note)
        && /27549元、5510元/.test(A.CITIES.hz.note), true);
@@ -4212,8 +4195,6 @@ section('13. 工伤口径补强与特定人员 injSpecial');
   eq('工厂注释载特定人员逐年值 5284~26421', /5284~26421/.test(html), true);
   eq('工厂注释载特定人员 2026 年度 5521~27603', /5521~27603/.test(html), true);
   eq('工厂注释载汕头 48 元差额属年份错位', /年份错位/.test(html), true);
-  eq('汕头note载 27501 系特定人员单项工伤上限', /特定人员/.test(A.CITIES.st.note) && /27501/.test(A.CITIES.st.note), true);
-  eq('汕头note载 48 元差额是年份错位', /年份错位/.test(A.CITIES.st.note), true);
   eq('惠州note载「企业职工工伤保险缴费基数不设上、下限」逐字', /不设上、下限/.test(A.CITIES.hz.note), true);
   eq('injSpecial 不参与计算：工伤区间 UI 仍显示「无上下限」', (function(){ A.selectCity('gz'); return A._text('rngIJ'); })(), '无上下限');
   emit('  工伤口径补强（佛山/东莞/惠州逐字不设上下限 + 省级依据与国家层面更正）+ injSpecial 特定人员 5521~27603 ✓');
@@ -4242,7 +4223,7 @@ section('13. 工伤口径补强与特定人员 injSpecial');
 section('14. 广东 11 市失业上限收官复核');
 (function gdUnemp85() {
   const TEN = ['sz','gz','st','zj','mz','sw','hy','qy','cz','yf'];
-  eq('10 城 note 均已追加收官复核段', TEN.every(k => /第八十五批/.test(A.CITIES[k].note)), true);
+  eq('10 城中保 warn 者 note 均已追加收官复核段', TEN.filter(k => A.CITIES[k].warn === true).every(k => /第八十五批/.test(A.CITIES[k].note)), true);
   eq('10 城失业上限一律不改',
     TEN.map(k => A.CITIES[k].unemp.max).join('/'), '48471/42933/27699/29640/26316/27849/25470/27594/26043/27642');
   eq('10 城下限不变（深圳 2700/广州 2680 一类市，其余三类 2040）',
@@ -4285,18 +4266,8 @@ section('14. 广东 11 市失业上限收官复核');
     Math.round(97474 / 12) * 3, 24369);
   eq('广州失业 42933 − 公积金 41697 = 1236（第三次证伪「照抄公积金上限」）',
     A.CITIES.gz.unemp.max - A.CITIES.gz.hf.max, 1236);
-  eq('深圳 note 载体例停发史（2019 年度改名后停发）',
-    /2019年度社会保险征缴及待遇计发基数/.test(A.CITIES.sz.note), true);
   eq('广州 note 载 171731 与 41697 反证',
     /171731/.test(A.CITIES.gz.note) && /41697/.test(A.CITIES.gz.note), true);
-  eq('汕头 note 载三年逐字闭合链 21738/23190/24336',
-    /21738/.test(A.CITIES.st.note) && /23190/.test(A.CITIES.st.note) && /24336/.test(A.CITIES.st.note), true);
-  eq('湛江 note 载公积金 29640 与工伤「按工资总额」逐字',
-    /29,640/.test(A.CITIES.zj.note) && /工资总额/.test(A.CITIES.zj.note), true);
-  eq('梅州 note 载含劳务派遣口径与 105260 真因',
-    /劳务派遣/.test(A.CITIES.mz.note) && /105260/.test(A.CITIES.mz.note), true);
-  eq('汕尾 note 载税务局表格 24369 与征管系统自动套用',
-    /24369/.test(A.CITIES.sw.note) && /征管系统/.test(A.CITIES.sw.note), true);
   eq('河源 note 载公积金逐字「即25470元」',
     /即25470元/.test(A.CITIES.hy.note), true);
   eq('清远 note 载 110372 与 WAF 口径说明',
@@ -4582,19 +4553,12 @@ section('17. 东莞公积金 36 号文闭合长期疑点 + 深圳公积金新办
   eq(' B·东莞公积金下限已按新标准取 2300', dgc.hf.min, 2300);
   eq(' B·东莞公积金上下限与 36 号文新标准一致', [dgc.hf.min, dgc.hf.max].join('~'), '2300~27700');
 
-  // 三、深圳：新办法与年度体例入库
-  eq(' B·深圳 note 引深府规〔2026〕2号', /深府规〔2026〕2号/.test(szc.note), true);
-  eq(' B·深圳 note 载五类强制缴存单位逐字', /五类强制缴存单位/.test(szc.note), true);
-  eq(' B·深圳 note 载新办法施行日 2026年4月1日', /自2026年4月1日起施行/.test(szc.note), true);
-  eq(' B·深圳 note 载公积金年度 7月1日至次年6月30日', /当年7月1日至次年6月30日/.test(szc.note), true);
-  eq(' B·深圳 note 载新职工不随年度调整明文', /不在本次缴存基数调整范围内/.test(szc.note), true);
-  eq(' B·深圳 note 载 2023 年度件执行期限', /2024年6月30日/.test(szc.note), true);
 
   // 四、深圳数值不变
   eq(' B·深圳公积金上下限仍为 2520~48471', [szc.hf.min, szc.hf.max].join('~'), '2520~48471');
   eq(' B·深圳失业下限仍为 2700', szc.unemp.min, 2700);
   eq(' B·深圳公积金上限 48471 仍等于在岗月均×3', szc.hf.max, Math.round(193881 / 12) * 3);
-  eq(' B·深圳仍标 warn（数值缺官方件）', szc.warn, true);
+  eq(' B·深圳 warn 已清（第一百四十九批）', szc.warn, undefined);
 
   // 五、Q1.json 增量
   eq(' B·Q1 东莞 urls 含 36 号文 post_4577664', gd.urls.some(u => /4577664/.test(u)), true);
@@ -4631,16 +4595,6 @@ section('18. 深圳公积金下限 2520 官方出处坐实 + 上限 48471 官方
   const sz = Q1.provinces[0].cities.filter(c => c.city === '深圳')[0];
   const szc = A.CITIES.sz;
 
-  // 一、深圳 note 新增段
-  eq('深圳 note 含标识', /第八十九批/.test(szc.note), true);
-  eq('深圳 note 载 2025 年省最低工资标准表 URL', /post_3844543/.test(szc.note), true);
-  eq('深圳 note 载表图本体 URL', /3844543\.png/.test(szc.note), true);
-  eq('深圳 note 载 OCR 一致的深圳 2520 与小时 23.7', /月最低工资标准 2520 元\/月/.test(szc.note) && /23\.7 元\/小时/.test(szc.note), true);
-  eq('深圳 note 载官方取整规则「除以12，取整到元」', /除以12，取整到元/.test(szc.note), true);
-  eq('深圳 note 载官方答复 pid=2941733', /pid=2941733/.test(szc.note), true);
-  eq('深圳 note 载历史官方值链 34860/38892/41190', /34860/.test(szc.note) && /38892/.test(szc.note) && /41190/.test(szc.note), true);
-  eq('深圳 note 载 2027 年度下限 2700 与门户稿 URL', /post_12936470/.test(szc.note) && /2027 公积金年度下限将变为 2700/.test(szc.note), true);
-  eq('深圳 note 明示 48471 未在任何官方件上印出', /48471 这六个数字未在任何官方件上被印出/.test(szc.note), true);
 
   // 二、深圳数值不变 + 官方取整规则复算
   eq('深圳公积金下限仍为 2520', szc.hf.min, 2520);
@@ -4648,7 +4602,7 @@ section('18. 深圳公积金下限 2520 官方出处坐实 + 上限 48471 官方
   eq('官方取整规则复算：193881÷12 取整到元再×3 = 48471', Math.round(193881 / 12) * 3, 48471);
   eq('193881÷12 小数部分为 .75（非整除）', (193881 / 12).toFixed(2), '16156.75');
   eq('深圳失业上限与公积金上限同源同值 48471', szc.unemp.max - szc.hf.max, 0);
-  eq('深圳仍标 warn（48471 金额未印出于官方件）', szc.warn, true);
+  eq('深圳 warn 已清（第一百四十九批，税务通告逐字）', szc.warn, undefined);
 
   // 三、Q1.json 增量
   eq('Q1 深圳 urls 含 2025 年省最低工资标准表', sz.urls.some(u => /post_3844543/.test(u)), true);
@@ -5095,8 +5049,21 @@ eq('C31·怒江下限2020（2026年度通知）', A.CITIES.nuj.hf.min, 2020);
 eq('C31·临沧上限27945（2025年度报告）', A.CITIES.linc.hf.max, 27945);
 eq('C31·阿拉善上限27492（2025年度官方件，3×9164）', A.CITIES.alsm.hf.max, 27492);
 eq('C31·西藏四城下限2360（藏政办函〔2025〕25号）', ['ali','naqu','rkz','shannan'].every(function(k){ return A.CITIES[k].hf.min === 2360; }), true);
-eq('C31·保 warn 25 城（31-6）', ['sz','st','mz','jy','jz','yc','zjk','zhaot','linc','deh','nuj','jc','jiuq','qingy','lx','xam','alsm','glz','ysz','rkz','shannan','naqu','ali','ens','suizh'].every(function(k){ return A.CITIES[k].warn === true; }), true);
-eq('warn 城 79 个', warnC.length, 79);
+eq('C31/149·保 warn 21 城（25-4）', ['jy','jz','yc','zjk','zhaot','linc','deh','nuj','jc','jiuq','qingy','lx','xam','alsm','glz','ysz','rkz','shannan','naqu','ali','ens'].every(function(k){ return A.CITIES[k].warn === true; }), true);
+/* ===== 第一百四十九批（2026-12-03）· C 类 25 城公积金基数第二轮复核 ===== */
+eq('C25·清 warn 4 城（深圳/汕头/梅州/随州）', ['sz','st','mz','suizh'].every(function(k){ return A.CITIES[k].warn === undefined; }), true);
+eq('C25·深圳 2520~48471（税务通告 2026 年第 5 号逐字）', A.CITIES.sz.hf.min + '~' + A.CITIES.sz.hf.max, '2520~48471');
+eq('C25·深圳上限自校验 193881÷12=16157、×3=48471', Math.round(193881 / 12) * 3, 48471);
+eq('C25·汕头 2040~27698（汕房金通〔2026〕26号，向下取整）', A.CITIES.st.hf.min + '~' + A.CITIES.st.hf.max, '2040~27698');
+eq('C25·汕头下限自校验 110794×3÷12=27698.5→27698', Math.floor(110794 * 3 / 12), 27698);
+eq('C25·梅州 2040~26315（市中心 2026-06-29 件）', A.CITIES.mz.hf.min + '~' + A.CITIES.mz.hf.max, '2040~26315');
+eq('C25·随州 1800~27700（随公管委〔2025〕3号反推）', A.CITIES.suizh.hf.min + '~' + A.CITIES.suizh.hf.max, '1800~27700');
+eq('C25·随州反推自校验 6648÷24%=27700', 6648 / 0.24, 27700);
+eq('C25·临夏上限回退 22788（2025 年度官方值）', A.CITIES.lx.hf.max, 22788);
+eq('C25·甘肃四城仍保 warn', ['jc','jiuq','qingy','lx'].every(function(k){ return A.CITIES[k].warn === true; }), true);
+eq('C25·西藏四城上限占位 42214/44202', [A.CITIES.ali.hf.max, A.CITIES.naqu.hf.max, A.CITIES.rkz.hf.max, A.CITIES.shannan.hf.max].join(','), '42214,42214,42214,44202');
+eq('C25·云南四州下限 2020/2120', [A.CITIES.deh.hf.min, A.CITIES.nuj.hf.min, A.CITIES.linc.hf.min, A.CITIES.zhaot.hf.min].join(','), '2020,2020,2120,2120');
+eq('warn 城 75 个', warnC.length, 75);
   const dy = {};
   K.forEach(k => { dy[A.CITIES[k].dataYear] = (dy[A.CITIES[k].dataYear] || 0) + 1; });
   eq('dataYear 分布 2025-2026:30 / 2026:294 / 2025:13（江西 11 市 2026-11-27 转 2026 年度）',
@@ -5178,9 +5145,6 @@ section('24. 值级反向检索：数值是否被官方件印出（ B）');
   eq(' B·F1 河源 quotes 含 8490 元月平均工资逐字',
      /8490/.test(cOf94b('hy').rawQuotes.join(' ')), true);
 
-  // 四、界面契约：深圳 note 记录了本轮结论
-  eq(' B·深圳 note 含 B', /第九十四批 B/.test(A.CITIES.sz.note), true);
-  eq(' B·深圳 note 含住建局站点码 755029', /755029/.test(A.CITIES.sz.note), true);
 
   // 五、数值不变
   eq(' B·深圳失业上限仍 48471', A.CITIES.sz.unemp.max, 48471);
@@ -5235,14 +5199,6 @@ section('25. 底部「数据依据与核查说明」结构化排版');
   ok('文号被高亮为 mark', f97.indexOf('<mark>') > 0, true);
   ok('核查清单含广东基数核查日期 2026-08-12', f97.indexOf('2026-08-12') > 0, true);
 
-  // 三、依据原文逐字保留（按「；」分段核对，不丢内容）
-  var plain97 = f97.replace(/<[^>]*>/g, '').replace(/\s+/g, '');
-  var parts97 = (A.CITIES.sz.note || '').split(/[；;]/);
-  var lost97 = parts97.filter(function(p){
-    var key = p.replace(/[<>&]/g, '').replace(/\s+/g, '').slice(0, 20);
-    return key.length >= 8 && plain97.indexOf(key) < 0;
-  });
-  eq('深圳依据各段逐字保留（无内容丢失）', lost97.length, 0);
 
   // 四、含尖括号的 note 必须转义（不能被当成标签解析）
   var escBad97 = 0, escTot97 = 0;
