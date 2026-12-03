@@ -1705,8 +1705,8 @@ ok('揭阳·自校验 18636=6212×300%', A.CITIES.jy.med.max, 6212 * 3);
 ok('揭阳·自校验 揭市人社〔2024〕154号 21384=7128×300%（市级口径，与养老全省口径不同源）', Math.round(7128 * 3), 21384);
 ok('揭阳·自校验 27501=9167×300%（养老用全省全口径）', Math.round(9167 * 3), 27501);
 ok('揭阳·两套口径确实不同源 21384≠27501', Math.round(7128 * 3) === Math.round(9167 * 3), false);
-eq('揭阳·公积金上限24618 本批未改（2026缴存年度件未取得）', A.CITIES.jy.hf.max, 24618);
-eq('揭阳·warn 保留', A.CITIES.jy.warn, true);
+eq('揭阳·公积金上限24618（2026年度件坐实，第一百五十批清 warn）', A.CITIES.jy.hf.max, 24618);
+eq('揭阳·warn 已清', A.CITIES.jy.warn, undefined);
 eq('深圳·医保基数下限6727', A.CITIES.sz.med.min, 6727);
 eq('深圳·医保基数上限33633', A.CITIES.sz.med.max, 33633);
 eq('深圳·公积金下限2520 来源不明，未改', A.CITIES.sz.hf.min, 2520);
@@ -2064,8 +2064,9 @@ eq('揭阳·医保单位费率7%（基本医保6%+生育1%）', A.CITIES.jy.med.
 eq('揭阳·自校验 6+1=7', 6 + 1, 7);
 eq('揭阳·医保基数3727~18636 未改', A.CITIES.jy.med.min, 3727);
 eq('揭阳·note 含揭府规〔2026〕5号', A.CITIES.jy.note.indexOf('揭府规〔2026〕5号') >= 0, true);
-eq('揭阳·note 含有效期至2031-09-30', A.CITIES.jy.note.indexOf('2031-09-30') >= 0, true);
-eq('揭阳·warn 保留（公积金24618无2026缴存年度件）', A.CITIES.jy.warn, true);
+eq('揭阳·第一百五十批清 warn（公积金2026件逐字+党媒转载+统计公示三环闭合）', A.CITIES.jy.warn, undefined);
+eq('揭阳·公积金2026上限24618', A.CITIES.jy.hf.max, 24618);
+eq('揭阳·公积金2026下限2040', A.CITIES.jy.hf.min, 2040);
 eq('深圳·公积金48471 仍无官方来源，未改', A.CITIES.sz.hf.max, 48471);
 /* 广东 4 城社保险基数落在不同年度口径上，不得互相套用 */
 eq('广东4城养老下限同为省级5521（粤人社发〔2026〕24号统一下限，已不划分片区）', A.CITIES.st.pension.min, 5521);
@@ -5049,7 +5050,10 @@ eq('C31·怒江下限2020（2026年度通知）', A.CITIES.nuj.hf.min, 2020);
 eq('C31·临沧上限27945（2025年度报告）', A.CITIES.linc.hf.max, 27945);
 eq('C31·阿拉善上限27492（2025年度官方件，3×9164）', A.CITIES.alsm.hf.max, 27492);
 eq('C31·西藏四城下限2360（藏政办函〔2025〕25号）', ['ali','naqu','rkz','shannan'].every(function(k){ return A.CITIES[k].hf.min === 2360; }), true);
-eq('C31/149·保 warn 21 城（25-4）', ['jy','jz','yc','zjk','zhaot','linc','deh','nuj','jc','jiuq','qingy','lx','xam','alsm','glz','ysz','rkz','shannan','naqu','ali','ens'].every(function(k){ return A.CITIES[k].warn === true; }), true);
+eq('C150·第一百五十批清 warn 1 城（揭阳），保 warn 20 城', ['jz','yc','zjk','zhaot','linc','deh','nuj','jc','jiuq','qingy','lx','xam','alsm','glz','ysz','rkz','shannan','naqu','ali','ens'].every(function(k){ return A.CITIES[k].warn === true; }) && A.CITIES.jy.warn === undefined, true);
+eq('C150·恩施公积金下限改1970（鄂政办发〔2025〕44号第三档）', A.CITIES.ens.hf.min, 1970);
+eq('C150·恩施公积金上限25850 维持', A.CITIES.ens.hf.max, 25850);
+eq('C150·昭通25808无2026官方件保warn', A.CITIES.zhaot.warn, true);
 /* ===== 第一百四十九批（2026-12-03）· C 类 25 城公积金基数第二轮复核 ===== */
 eq('C25·清 warn 4 城（深圳/汕头/梅州/随州）', ['sz','st','mz','suizh'].every(function(k){ return A.CITIES[k].warn === undefined; }), true);
 eq('C25·深圳 2520~48471（税务通告 2026 年第 5 号逐字）', A.CITIES.sz.hf.min + '~' + A.CITIES.sz.hf.max, '2520~48471');
@@ -5063,7 +5067,8 @@ eq('C25·临夏上限回退 22788（2025 年度官方值）', A.CITIES.lx.hf.max
 eq('C25·甘肃四城仍保 warn', ['jc','jiuq','qingy','lx'].every(function(k){ return A.CITIES[k].warn === true; }), true);
 eq('C25·西藏四城上限占位 42214/44202', [A.CITIES.ali.hf.max, A.CITIES.naqu.hf.max, A.CITIES.rkz.hf.max, A.CITIES.shannan.hf.max].join(','), '42214,42214,42214,44202');
 eq('C25·云南四州下限 2020/2120', [A.CITIES.deh.hf.min, A.CITIES.nuj.hf.min, A.CITIES.linc.hf.min, A.CITIES.zhaot.hf.min].join(','), '2020,2020,2120,2120');
-eq('warn 城 75 个', warnC.length, 75);
+eq('第一百五十批复核：揭阳公积金2026件逐字+下限件多环闭合', A.CITIES.jy.note.indexOf('一分百五十批') < 0 && A.CITIES.jy.note.indexOf('第一百五十批') < 0 && A.CITIES.jy.note.indexOf('2026年度') >= 0, true);
+eq('warn 城 74 个', warnC.length, 74);
   const dy = {};
   K.forEach(k => { dy[A.CITIES[k].dataYear] = (dy[A.CITIES[k].dataYear] || 0) + 1; });
   eq('dataYear 分布 2025-2026:30 / 2026:294 / 2025:13（江西 11 市 2026-11-27 转 2026 年度）',

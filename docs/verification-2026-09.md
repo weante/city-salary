@@ -4085,3 +4085,23 @@ sn2-wn-hanz 建议汉中「有条件清 warn」，理由是基数有 2025〕25�
 - 生成物：cities.json 5 城 docRate/docNote 更新 → gen-city-params --write/--check 通过；warn-backlog 75 城（A 0 / B 1 / C 21 / D 53）；sync 后 check-sync 无漂移。
 - 政策文档 3 份追加第一百四十九批（甘肃/内蒙古/青海、黑龙江/辽宁、广东/河北/湖北/西藏/云南）。
 - 九项守卫全绿：test-calc 9,865、check-golden 16×4、check-dom、check-sync 无漂移、data-quality、test-export、e2e-smoke 15、check-jsdoc、gen-city-params --check。**未使用 check-golden --update**。
+## 第一百五十批（2026-12-03）· C 类 21 城公积金基数二轮复核（warn 75 → 74）
+
+### 结论速览
+
+- **清 warn 1 城**：揭阳（公积金 2026 缴存年度件中心 2026-06-23 通知经揭阳广电全文转载，上限 24618=98472×3÷12 与统计局 2025 年在岗年均公示同源；下限 2026-09-01 起 2040，调整件逐字；多环闭合，note 重写并删除 warn）。
+- **改值 1 处**：恩施公积金下限 1800→1970（鄂政办发〔2025〕44号 第三档，恩施州执行件逐字「恩施州各县市均执行第三档最低工资 1970 元/月」，2025-12-01 起）；上限 25850 维持（2025 年度件值）。
+- **保 warn 20 城**：西藏 4（阿里/那曲/日喀则/山南，无 2026 年度件，拉萨/林芝/昌都各自发文互不通用，山南 44202 为占位）、云南 4（德宏/临沧/怒江/昭通，均为第三方转载或旧年度值或占位）、甘肃 4（金昌/酒泉/临夏/庆阳，2026 年度中心件未见）、内蒙古 2（阿拉善盟/兴安盟，2026 红头件未见）、青海 2（果洛/玉树，qhgjj 停更、占位旧值）、粤冀黑鄂辽混合 5（张家口/伊春/锦州 2025 年度值、恩施改下限后仍保 warn）；20 城 note 统一追加「第一百五十批复核（2026-12-03）：2026 年度公积金缴存基数通知仍未见公开发布」段。
+
+### 落码与连带
+
+- `calculator.html`：揭阳块 opt 重建（unemp 保留、note 全重写、删 warn:true 行），恩施 hf.min 1800→1970，20 城 note 追加；5,571 行 CRLF/bareLF 0/337 城。
+- `tools/test-calc.js`：揭阳 warn 断言 3 处改 undefined（:1709 区域、:2067-2068 区域）、保 warn 集合 21→20 城、全局 warn 75→74、新增 157 条；**9,870 项全部通过**。
+- `cities.json`：揭阳删 warn 字段、docRate 重写「7%/2%（基本6%+生育1%，揭府规〔2026〕5号）；公积金2026年度2040~24618（中心2026-06-23通知逐字，经揭阳广电全文转载；下限2026-09-01起）」，恩施 docRate 补「下限按鄂政办发〔2025〕44号第三档1970」；--write/--check 通过。
+- 生成物：warn-backlog 74 城（A0/B1/C20/D53）；sync 同步 site/index.html；check-sync 修复 8 处（5 份文档断言数 9865→9870、maintenance-calendar warn 行 75→74）后**零漂移**。
+- 守卫：check-golden 16×4 逐字节一致（揭阳不在 golden-cases、hf.min 改值不影响徽标）、check-dom、data-quality、test-export、e2e-smoke 15、check-jsdoc 全通过。
+- 提交与推送：`_c21_*` 临时文件与备份已清理，显式 git add 清单后 commit，GitHub API 推送（探路直连；diff-tree 用本地 HEAD~1、远端 ref 作 parent/base_tree）。
+
+### 变更文件
+
+README.md、SKILL.md、CONTRIBUTING.md、docs/calculation-spec.md、skills/city-salary/SKILL.md（断言数 9865→9870）、docs/maintenance-calendar.md、docs/warn-backlog.md、skills/city-salary/assets/calculator.html、site/index.html、skills/city-salary/data/cities.json、skills/city-salary/references/city-parameters.md、docs/policy-cqsdlnjlhlj-2026.md、docs/policy-ganingmengxinqingqiong-2026.md、docs/policy-jijinshanguiyungui-2026.md、docs/policy-jsxcq-2026.md、docs/policy-xizang-2026.md、docs/policy-yuejinghu-2026.md、docs/policy-yuexiangwanmingan-2026.md、docs/verification-2026-09.md
