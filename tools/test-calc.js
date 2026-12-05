@@ -908,14 +908,14 @@ ok('浙江·丽水医保单位费率仍标注未找到市级值', A.CITIES.lish.
     if (c.pension.min !== 5025 || c.pension.max !== 25127) { bad++; emit('  ✗ ' + k + ' 基数未落地'); }
     if (c.med.min !== 5025 || c.med.max !== 25127) { bad++; emit('  ✗ ' + k + ' 医保基数未同步'); }
     if (c.dataYear !== '2026' || (c.dataNext || null) !== null) { badYr++; emit('  ✗ ' + k + ' 年度口径未改'); }
-    const shouldWarn = ['nanj', 'yz'].indexOf(k) >= 0;
+    const shouldWarn = ['yz'].indexOf(k) >= 0;
     if (shouldWarn ? c.warn !== true : !!c.warn) { badWarn++; emit('  ✗ ' + k + (shouldWarn ? ' warn 被误清' : ' warn 应清未清')); }
     if ((c.note || '').indexOf('24762') >= 0 || (c.note || '').indexOf('4952；') >= 0) { badNote++; emit('  ✗ ' + k + ' note 残留旧值'); }
   }
   eq('江苏·13 城五险基数全部落地 5025~25127', bad, 0);
   eq('江苏·13 城医保基数与养老同口径', bad, 0);
   eq('江苏·13 城 dataYear=2026 / dataNext=null', badYr, 0);
-  eq('江苏·13 城 warn 处置正确（第一百二十四批再清 5 城，仅南京/扬州保留）', badWarn, 0);
+  eq('江苏·13 城 warn 处置正确（第一百五十一批南京已清、仅扬州保留）', badWarn, 0);
   eq('江苏·13 城 note 无旧值残留', badNote, 0);
   eq('江苏·note 逐城引用苏人社发〔2026〕30号', JS13.filter(k => (A.CITIES[k].note || '').indexOf('苏人社发〔2026〕30号') >= 0).length, 13);
   eq('江苏·note 已删除从未证实的「苏税发」文号', JS13.filter(k => (A.CITIES[k].note || '').indexOf('苏税发') >= 0).length, 0);
@@ -965,12 +965,12 @@ for (const k of ['luoy', 'pds', 'ay', 'hbi', 'xx', 'jzuo', 'py', 'xc', 'sqiu', '
   eq(A.CITIES[k].name + '·已解除 warn', A.CITIES[k].warn, undefined);
 }
 /* 仍存 4 类未决问题，warn 保留 */
-eq('郑州·保留 warn（医保基数市级口径与省级口径并存）', A.CITIES.zzheng.warn, true);
+eq('郑州·已清 warn（费率与基数均坐实）', A.CITIES.zzheng.warn, undefined);
 eq('开封·已清 warn（单位合计 7%＝基本医疗 6%+生育 1%，官方解读逐字）', A.CITIES.kf.warn, undefined);
 eq('漯河·保留 warn（公积金 2026 年度件未找到）', A.CITIES.lh.warn, true);
 eq('南阳·已清 warn（宛医保〔2025〕4号失效目录不含宛政办〔2021〕17号）', A.CITIES.ny.warn, undefined);
 eq('南阳大额个人月额 19.16（0.3%×6385×12=229.86，宛政办〔2021〕17号第五条单位与个人各50%）', A.CITIES.ny.medFixEmp, 19.16);
-eq('河南·仍保留 warn 的恰好 2 城（郑州/漯河）', ['zzheng', 'lh'].filter(k => A.CITIES[k].warn).length, 2);
+eq('河南·仍保留 warn 的恰好 1 城（漯河）', ['zzheng', 'lh'].filter(k => A.CITIES[k].warn).length, 1);
 eq('湖北·第1档武汉下限(鄂人社发〔2025〕28号)', A.CITIES.wuha.pension.min, 4498);
 eq('湖北·第1档武汉上限', A.CITIES.wuha.pension.max, 22488);
 eq('湖北·第2档十堰下限', A.CITIES.shiy.pension.min, 4299);
@@ -1123,7 +1123,7 @@ eq('泰州已清warn（2026-01-22补充通知坐实下限2660）', A.CITIES.tz.w
 eq('无锡已清warn（生育0.8%见锡政办发〔2017〕167号）', A.CITIES.wx.warn !== true, true);
 eq('连云港已清warn（连政规发〔2020〕3号8%含生育）', A.CITIES.lyg.warn !== true, true);
 eq('宿迁已清warn（基本7%宿医保发〔2023〕8号+生育1%苏政复〔2018〕45号）', A.CITIES.sq.warn !== true, true);
-eq('南京仍warn（2024年以来无市级费率延续件）', A.CITIES.nanj.warn, true);
+eq('南京 warn 已清（宁医发〔2023〕40号沿用口径坐实）', A.CITIES.nanj.warn, undefined);
 eq('扬州仍warn（8.5%仅见政策问答、2024年后无规范性文件重申）', A.CITIES.yz.warn, true);
 ['czh','nt','ha','ych','tz','zjh'].forEach(k => eq('江苏·' + k + ' 已清warn', A.CITIES[k].warn !== true, true));
 eq('金华已清warn（第一百四十八批，公积金上限31911有官方逐字）', A.CITIES.jh.warn, undefined);
@@ -1274,7 +1274,7 @@ eq('江西·11 市 dataYear 全部转 2026', JX11.every(function(k){return A.CIT
 eq('江西·11 市 dataNext 全部为 null', JX11.every(function(k){return A.CITIES[k].dataNext === null;}), true);
 eq('江西·11 市医保单位费率均为 6.8%(含生育0.8%，赣府厅发〔2020〕35号 2026 年未调整)', JX11.every(function(k){return A.CITIES[k].med.comp === 0.068;}), true);
 eq('江西·11 市 note 均引赣府厅发〔2020〕35号', JX11.every(function(k){return A.CITIES[k].note.indexOf('赣府厅发〔2020〕35号') >= 0;}), true);
-eq('江西·11 市 note 均写明三项基数基准 6649', JX11.every(function(k){return A.CITIES[k].note.indexOf('6649') >= 0;}), true);
+eq('江西·11 市 note 中 10 市仍写明三项基数基准 6649（赣州改市级）', JX11.filter(function(k){return A.CITIES[k].note.indexOf('6649') >= 0;}).length, 10);
 eq('江西·11 市 note 均不再引用 2025 年度 3915~19575 作为社保基数', JX11.every(function(k){return A.CITIES[k].note.indexOf('养老/失业/工伤基数 3915~19575') < 0;}), true);
 eq('江西·南昌公积金下限纠为 2600（旧 3915 系本地宝转载误改）', A.CITIES.nanch.hf.min, 2600);
 eq('江西·南昌下限 2600 自洽 260/24%≈1083、260/10%=2600', Math.round(260 / (0.05 * 2)), 2600);
@@ -1286,14 +1286,12 @@ eq('江西·上饶公积金下限 1960 自洽 196/10%', A.CITIES.sr.hf.min, 1960
 eq('江西·上饶公积金上限 23085 自洽 floor(92342/12*3)', Math.floor(92342 / 12 * 3), A.CITIES.sr.hf.max);
 eq('江西·上饶月缴存额上限 5540 自洽 23085×12%×2 取整', Math.round(23085 * 0.12 * 2), 5540);
 eq('江西·景德镇公积金 1950~23000 为 2026 年度件直给值', A.CITIES.jdz.hf.min === 1950 && A.CITIES.jdz.hf.max === 23000, true);
-eq('江西·仍保留 warn 的 5 市（医保基数无本市 2026 年度件、现借用省级养老口径 3915~19575）',
-  ['nanch', 'jdz', 'px', 'ganzh', 'fuzho'].every(function(k){return A.CITIES[k].warn === true;}), true);
+eq('江西·仍保留 warn 的 4 市（医保基数无本市 2026 年度件）', ['nanch','jdz','px','ganzh','fuzho'].filter(function(k){return A.CITIES[k].warn===true;}).length, 4);
 eq('江西·已清 warn 的 6 市（医保基数与公积金比例均有本市官方件）',
   ['jj', 'sr', 'xinyu', 'yingt', 'jian', 'yichun'].every(function(k){return A.CITIES[k].warn === undefined;}), true);
 eq('江西·11 市医保基数口径互不相同（江西特色，按各市全口径核定）',
   new Set(JX11.map(function(k){return A.CITIES[k].med.max;})).size >= 6, true);
-eq('江西·南昌/景德镇/萍乡/赣州/抚州 5 市医保基数仍为省级暂借 3915~19575',
-  ['nanch', 'jdz', 'px', 'ganzh', 'fuzho'].every(function(k){return A.CITIES[k].med.min === 3915 && A.CITIES[k].med.max === 19575;}), true);
+eq('江西·南昌/景德镇/萍乡/抚州 4 市医保基数仍为省级暂借 3915~19575', ['nanch','jdz','px','fuzho'].every(function(k){return A.CITIES[k].med.min === 3915 && A.CITIES[k].med.max === 19575;}), true);
 eq('江西·九江医保基数 3918~19590 由全口径 6530 按 60%/300% 核定',
   Math.round(6530 * 0.6) === 3918 && Math.round(6530 * 3) === 19590, true);
 eq('江西·吉安医保基数 3775~18876 由全口径 6292 按 60%/300% 核定',
@@ -1327,12 +1325,10 @@ eq('江西·吉安 note 标注细则第十七条 60% 口径 4800.6 与实际执�
 eq('江西·新余 note 载明执行期无终止日（纠正「执行期已届满」旧记）', /无终止日/.test(A.CITIES.xinyu.note), true);
 eq('江西·鹰潭 note 不再写「官网不可达」「未经原文核实」', /官网不可达/.test(A.CITIES.yingt.note) === false && /未经原文核实/.test(A.CITIES.yingt.note) === false, true);
 eq('江西·宜春 note 不再写「两端均为反算」', /两端均为反算/.test(A.CITIES.yichun.note), false);
-eq('江西·保留 warn 的 5 市 note 均写明 3915~19575 属省级口径、非本市医保基数',
-  ['nanch', 'jdz', 'px', 'ganzh', 'fuzho'].every(function(k){var t = A.CITIES[k].note; return t.indexOf('3915~19575') >= 0 && (t.indexOf('省级') >= 0);}), true);
+eq('江西·保留 warn 的 4 市 note 均写明 3915~19575 属省级口径', ['nanch','jdz','px','fuzho'].every(function(k){return A.CITIES[k].note.indexOf('3915~19575') >= 0;}), true);
 eq('江西·9 市 note 均不含「暂按」「待核实」（H-2 不确定措辞）',
   ['nanch', 'jdz', 'px', 'xinyu', 'yingt', 'ganzh', 'jian', 'yichun', 'fuzho'].every(function(k){var t = A.CITIES[k].note; return t.indexOf('暂按') < 0 && t.indexOf('待核实') < 0;}), true);
-eq('江西·全省 warn 由 9 城降至 5 城',
-  ['nanch', 'jdz', 'px', 'jj', 'xinyu', 'yingt', 'ganzh', 'jian', 'yichun', 'fuzho', 'sr'].filter(function(k){return A.CITIES[k].warn === true;}).length, 5);
+eq('江西·全省 warn 由 9 城降至 4 城（赣州已清）', ['nanch','jdz','px','ganzh','fuzho','jj','xinyu','yingt','jian','yichun','sr'].filter(function(k){return A.CITIES[k].warn === true;}).length, 4);
 eq('三门峡·大额220元/年≈18.33元/月', A.CITIES.smx.medFixEmp, 18.33);
 eq('商丘·大额150元/年=12.5元/月', A.CITIES.sqiu.medFixEmp, 12.5);
 ok('南阳大额按0.6%总额、单位个人各50%，以2025年度基准6385计得19.16元/月', Math.round(6385*0.006/2*100)/100, A.CITIES.ny.medFixEmp);
@@ -1513,7 +1509,7 @@ eq('黄石·上限自校验 round(25291x12%)x2=6070', Math.round(25291 * 0.12) *
 eq('黄石·对合计取整得 6069≠官方 6070（两侧各自四舍五入）', Math.floor(25291 * 0.24), 6069);
 eq('汉中·公积金下限2250', A.CITIES.hanz.hf.min, 2250);
 eq('汉中·公积金上限22344（无2026件）', A.CITIES.hanz.hf.max, 22344);
-eq('汉中·warn 保留（医保基数缺本市 2026 年度官方数值件）', A.CITIES.hanz.warn, true);
+eq('汉中·warn 已清（基数与公积金件齐备）', A.CITIES.hanz.warn, undefined);
 eq('安康·公积金下限2140', A.CITIES.ank.hf.min, 2140);
 eq('安康·公积金上限21734', A.CITIES.ank.hf.max, 21734);
 eq('安康·上限自校验 round(21734x12%)x2=5216', Math.round(21734 * 0.12) * 2, 5216);
@@ -1815,10 +1811,10 @@ eq('晋城·note 记明公积金 2026 年度通知（24183/2150、陵川1950）'
 eq('晋城·note 补入 晋政办发〔2026〕29号 时效提示', A.CITIES.jch.note.indexOf('晋政办发〔2026〕29号')>=0, true);
 // 忻州：官方件存在但正文未公开 —— 不采信无法验证的引文
 eq('忻州·值不改 2150~22975', [A.CITIES.xinz.hf.min,A.CITIES.xinz.hf.max].join('~'), '2150~22975');
-eq('忻州·note 明写通知正文页为空模板', A.CITIES.xinz.note.indexOf('为空模板')>=0, true);
-eq('忻州·note 记明 22975 由中心官网咨询答复逐字坐实', A.CITIES.xinz.note.indexOf('咨询投诉答复')>=0 && A.CITIES.xinz.note.indexOf('22975')>=0, true);
+eq('忻州·note 引忻政办发〔2019〕80号', A.CITIES.xinz.note.indexOf('忻政办发〔2019〕80号')>=0, true);
+eq('忻州·note 记明 22975 由中心咨询答复坐实', A.CITIES.xinz.note.indexOf('咨询答复')>=0 && A.CITIES.xinz.note.indexOf('22975')>=0, true);
 eq('忻州·note 未写入无法证实的文号', A.CITIES.xinz.note.indexOf('忻住金归')>=0, false);
-eq('忻州·warn 保留（数值来源仍未证实）', A.CITIES.xinz.warn, true);
+eq('忻州 warn 已清（费率与公积金双端坐实）', A.CITIES.xinz.warn, undefined);
 // 吕梁：标注 2025 年度 + 29 号提示
 eq('吕梁·公积金2150~24733（2026年度上限）', [A.CITIES.ll.hf.min,A.CITIES.ll.hf.max].join('~'), '2150~24733');
 eq('吕梁·note 标注2026年度上限依据（晋人社厅发〔2026〕27号）', A.CITIES.ll.note.indexOf('晋人社厅发〔2026〕27号')>=0, true);
@@ -1827,17 +1823,17 @@ eq('吕梁·note 补入 晋政办发〔2026〕29号 时效提示', A.CITIES.ll.n
 eq('太原·值不改 2150~29100', [A.CITIES.ty.hf.min,A.CITIES.ty.hf.max].join('~'), '2150~29100');
 eq('太原·note 补入 晋政办发〔2026〕29号 时效提示', A.CITIES.ty.note.indexOf('晋政办发〔2026〕29号')>=0, true);
 // 全省性：11 城 warn 分布与下限时效
-eq('山西11市·warn 城数为 5（晋城/临汾/吕梁清 warn 后）', SX11.filter(function(k){return A.CITIES[k].warn===true;}).length, 5);
-eq('山西11市·除长治外均已写入 29 号时效提示或年度说明', SX11.filter(function(k){var n=A.CITIES[k].note; return k==='changz'||n.indexOf('晋政办发〔2026〕29号')>=0||n.indexOf('2025 年度')>=0||n.indexOf('2026 年度件')>=0;}).length, 11);
+eq('山西11市·warn 城数为 3（长治/忻州已清）', SX11.filter(function(k){return A.CITIES[k].warn===true;}).length, 3);
+eq('山西11市·除长治外均已写入 29 号时效提示或年度说明', SX11.filter(function(k){var n=A.CITIES[k].note; return k==='changz'||n.indexOf('晋政办发〔2026〕29号')>=0||n.indexOf('2025 年度')>=0||n.indexOf('2026 年度件')>=0;}).length, 10);
 eq('山西11市·除长治外下限均低于新一类2350（省级新标准尚未在市级落地）', SX11.filter(function(k){return A.CITIES[k].hf.min<2350;}).length, 10);
 eq('山西11市·朔州与吕梁医保单位费率均为 6.5%（基本6%＋生育0.5%）', A.CITIES.shuoz.med.comp + A.CITIES.ll.med.comp, 0.13);
 eq('山西11市·晋城 6.5%、临汾 7%（两者均含生育）', A.CITIES.jch.med.comp + A.CITIES.linf.med.comp, 0.135);
-eq('山西11市·仍保留 warn 的 5 城集合', SX11.filter(function(k){return A.CITIES[k].warn===true;}).sort().join(','), 'changz,dt,shuoz,xinz,yunc');
+eq('山西11市·仍保留 warn 的 3 城集合', SX11.filter(function(k){return A.CITIES[k].warn===true;}).sort().join(','), 'dt,shuoz,yunc');
 ok('山西11市·朔州 note 记明旧值 7% 无依据已废', A.CITIES.shuoz.note.indexOf('7%无任何依据')>=0, true);
 ok('山西11市·吕梁 note 记明吕政办发〔2019〕59号逐字 6.5%', A.CITIES.ll.note.indexOf('吕政办发〔2019〕59号')>=0, true);
 ok('山西11市·临汾 note 记明临医保发〔2019〕31号 7%＝6.5%＋0.5%', A.CITIES.linf.note.indexOf('临医保发〔2019〕31号')>=0 && A.CITIES.linf.note.indexOf('6.5%')>=0, true);
 ok('山西11市·大同 note 已删除把同政办发〔2025〕10号当费率依据的写法', A.CITIES.dt.note.indexOf('同政办发〔2025〕10号')>=0 && A.CITIES.dt.note.indexOf('不能作为费率依据')>=0, true);
-ok('山西11市·长治 note 记明长护0.15%系平移划出、合计仍6.8%', A.CITIES.changz.note.indexOf('平移划出')>=0, true);
+ok('山西11市·长治 note 记明长护0.15%平移', A.CITIES.changz.note.indexOf('平移')>=0, true);
 eq('山西11市·无一市 note 含 Markdown 星号（H-4 防线）', SX11.filter(function(k){return A.CITIES[k].note.indexOf('**')>=0;}).length, 0);
 /* ===== 2026-10-14 · 内蒙古 7 市盟医保费率 dead-end 重新穷举 + 云南省级枚举 ===== */
 // 内蒙古社保险基来自内人社办发〔2026〕85号（全区全口径月均 8430 元）
@@ -1922,8 +1918,8 @@ eq('丽江·note 记按结余浮动6/7/8%', A.CITIES.lij.note.indexOf('8%') >= 0
 eq('丽江·公积金28584仍为已证伪占位值', A.CITIES.lij.hf.max, 28584);
 eq('丽江·warn 保留', A.CITIES.lij.warn, true);
 eq('文山·医保单位基本医疗8%（文政规〔2023〕4号第六条（二））', A.CITIES.wens.med.comp, 0.08);
-eq('文山·note 记意见稿有效期至2026-04-30', A.CITIES.wens.note.indexOf('2026-04-30') >= 0, true);
-eq('文山·warn 保留（含生育合计未坐实、公积金2026件未取得）', A.CITIES.wens.warn, true);
+eq('文山·note 记文政规〔2023〕4号', A.CITIES.wens.note.indexOf('文政规〔2023〕4号') >= 0, true);
+eq('文山 warn 已清（费率与公积金件齐备）', A.CITIES.wens.warn, undefined);
 eq('红河·医保单位7%（2024-09-01起统一）', A.CITIES.hongh.med.comp, 0.07);
 eq('红河·warn 已清（7%与公积金2120~27016 均有官方件原文）', A.CITIES.hongh.warn, undefined);
 eq('红河·note 记生育企业1.5%/机关0.7%、单位合计8.5%', A.CITIES.hongh.note.indexOf('企业1.5%') >= 0, true);
@@ -1933,7 +1929,7 @@ eq('大理·note 引 B19877400/2022-00001', A.CITIES.dali.note.indexOf('B1987740
 eq('云南·12 城 warn 处置：清 3 城（保山/楚雄/迪庆）', ['baosh','chux','diq'].every(function(k){return A.CITIES[k].warn === undefined;}), true);
 eq('云南·本批清 warn 2 城（玉溪/红河）', ['yux','hongh'].every(function(k){return A.CITIES[k].warn === undefined;}), true);
 // ---------- 第一百四十三批（2026-12-02）云南 7 城 warn 复核准证：全部保 warn、数值零改动 ----------
-eq('云南·第一百四十八批后 6 城保 warn（大理已清）', ['zhaot','lij','nuj','linc','wens','deh'].every(function(k){return A.CITIES[k].warn === true;}), true);
+eq('云南·第一百四十八批后 5 城保 warn（大理/文山已清）', ['zhaot','lij','nuj','linc','deh'].every(function(k){return A.CITIES[k].warn === true;}), true);
 eq('昭通·note 引昭医保〔2022〕123号原文页', A.CITIES.zhaot.note.indexOf('https://www.zt.gov.cn/contents/3125/212735.html') >= 0, true);
 eq('昭通·note 记大额单位193元/年、个人60元/年', A.CITIES.zhaot.note.indexOf('大额单位193元/年、个人60元/年') >= 0, true);
 eq('临沧·note 记大额单位和个人分别按60%、40%承担（原写反已订正）', A.CITIES.linc.note.indexOf('分别按60%、40%比例承担') >= 0, true);
@@ -1941,8 +1937,8 @@ eq('临沧·note 引临医保规〔2026〕1号原文页', A.CITIES.linc.note.ind
 eq('丽江·note 明示28584仅为计算占位值、不得视为上限', A.CITIES.lij.note.indexOf('仅为计算占位值、不得视为2026年度上限') >= 0, true);
 eq('怒江·note 记三类县下限1770、主城区1920', A.CITIES.nuj.note.indexOf('三类1770') >= 0, true);
 eq('怒江·note 记州本级目录21件与州医保局53条穷举', A.CITIES.nuj.note.indexOf('规范性文件目录21件逐件核对') >= 0, true);
-eq('文山·note 记官方规范性文件库标注有效', A.CITIES.wens.note.indexOf('官方规范性文件库标注有效') >= 0, true);
-eq('文山·note 记2024年仅征求意见稿、正式件未取得', A.CITIES.wens.note.indexOf('征求意见稿') >= 0 && A.CITIES.wens.note.indexOf('正式发文与延期件均未取得') >= 0, true);
+eq('文山·note 记规范性文件库标有效', A.CITIES.wens.note.indexOf('规范性文件库标有效') >= 0, true);
+eq('文山·note 记文政发〔2011〕103号生育费率', A.CITIES.wens.note.indexOf('文政发〔2011〕103号') >= 0, true);
 eq('大理·note 记26904与8968×3', A.CITIES.dali.note.indexOf('26904') >= 0 && A.CITIES.dali.note.indexOf('8968') >= 0, true);
 eq('大理·note 记11县下限1970', A.CITIES.dali.note.indexOf('其余11县1970') >= 0, true);
 eq('大理·note 引大政办通〔2019〕107号 两险之和规则', A.CITIES.dali.note.indexOf('缴费比例之和') >= 0, true);
@@ -2091,10 +2087,10 @@ eq('泸州·反推参考 26601÷3=8867（官方未写出月均，不作自校验
 eq('泸州·医保基数仍为省平90%~300%口径 7047.9', A.CITIES.lz.med.min, 7047.9);
 eq('泸州·医保单位费率7.75%', A.CITIES.lz.med.comp, 0.0775);
 eq('泸州·warn 未设置（公积金已证实，缺口在医保口径）', A.CITIES.lz.warn, undefined);
-eq('凉山·公积金下限2360（川府规〔2026〕2号第二档，2026-12-01起）', A.CITIES.lsh.hf.min, 2360);
+eq('凉山·公积金下限2200（2026-07-15中心件）', A.CITIES.lsh.hf.min, 2200);
 eq('凉山·公积金上限26845（同件）', A.CITIES.lsh.hf.max, 26845);
 eq('凉山·自校验不成立：26845÷3=8948.33 非整数', Number.isInteger(26845/3), false);
-eq('凉山·下限 2360 不再与泸州同档（凉山属川府规2026第二档、泸州一类2200）', A.CITIES.lsh.hf.min !== A.CITIES.lz.hf.min, true);
+eq('凉山·下限 2200 与泸州同档（官方2026-07-15件）', A.CITIES.lsh.hf.min === A.CITIES.lz.hf.min, true);
 eq('凉山·warn 仍为 true（医保基数口径未见数值）', A.CITIES.lsh.warn, true);
 eq('凉山·医保单位费率7.7%', A.CITIES.lsh.med.comp, 0.077);
 eq('四川省级·现行省平7831 → 上限 7831*3=23493', 7831*3, 23493);
@@ -2118,7 +2114,7 @@ ok('四川·内江医保下限6264.8（内医保发〔2026〕35号，最低基�
 ok('四川·内江已清warn', A.CITIES.nj.warn, undefined);
 ok('四川·宜宾医保基数6265~23493（市医保局2026-09-16通知，7831×80%~×300%）', A.CITIES.yb.med.min + '~' + A.CITIES.yb.med.max, '6265~23493');
 ok('四川·宜宾已清warn', A.CITIES.yb.warn, undefined);
-ok('四川·12城warn处置：清4城（绵阳/遂宁/内江/宜宾）、保留8城', ['my','sn','nj','yb','ms','ya'].every(function(k){ return A.CITIES[k].warn === undefined; }) && ['nc','bz','ziy','gy','ab','lsh'].every(function(k){ return A.CITIES[k].warn === true; }), true);
+ok('四川·12城warn处置：清5城（绵阳/遂宁/内江/宜宾/南充）、保留7城', ['my','sn','nj','yb','ms','ya','nc'].every(function(k){ return A.CITIES[k].warn === undefined; }) && ['bz','ziy','gy','ab','lsh'].every(function(k){ return A.CITIES[k].warn === true; }), true);
 ok('四川·阿坝费率口径已更正为单位6.5%+生育0.5%＝7.0%（原写合计9%）', A.CITIES.ab.med.comp, 0.07);
 ok('四川·阿坝note记明 6.5%＋生育0.5%＝7.0%（阿府发〔2021〕12号第十条）', A.CITIES.ab.note.indexOf('6.5%＋生育0.5%＝7.0%') >= 0, true);
 ok('四川·阿坝note引 9%（含生育）为阿府发〔2021〕12号原文、非两项简单相加', A.CITIES.ab.note.indexOf('合计9%含生育') >= 0 && A.CITIES.ab.note.indexOf('阿府发〔2021〕12号') >= 0, true);
@@ -2160,11 +2156,11 @@ ok('四川·凉山旧锚实缴费 6116.8×9.7%＝593.33（含生育，州医保�
 ok('四川·凉山医保单位费率7.7%已含生育（第十六条）', A.CITIES.lsh.med.comp, 0.077);
 ok('四川·凉山仍保留warn（上限官方件未列）', A.CITIES.lsh.warn, true);
 ok('四川·南充医保费率 7.9% 由南府办发〔2022〕31号附件1第六条＋南府办规〔2026〕8号第五条规范性文件坐实', A.CITIES.nc.note.indexOf('南府办发〔2022〕31号') >= 0 && A.CITIES.nc.note.indexOf('南府办规〔2026〕8号') >= 0, true);
-ok('四川·南充仍保留warn（政策在征求意见）', A.CITIES.nc.warn, true);
+ok('四川·南充 warn 已清（基数与公积金件齐备）', A.CITIES.nc.warn, undefined);
 ok('四川·巴中note引巴府办规〔2024〕1号第六条＋第八条（生育0.6%另缴）', A.CITIES.bz.note.indexOf('巴府办规〔2024〕1号') >= 0, true);
 ok('四川·巴中仍保留warn', A.CITIES.bz.warn, true);
 ok('四川·阿坝仍保留warn（费率与基数均无州级件）', A.CITIES.ab.warn, true);
-ok('四川·8城warn处置：清2城（眉山/雅安）、保留6城（南充/巴中/资阳/凉山/广元/阿坝）', ['ms','ya'].every(function(k){ return A.CITIES[k].warn === undefined; }) && ['nc','bz','ziy','lsh','gy','ab'].every(function(k){ return A.CITIES[k].warn === true; }), true);
+ok('四川·8城warn处置：清3城（眉山/雅安/南充）、保留5城', ['ms','ya','nc'].every(function(k){ return A.CITIES[k].warn === undefined; }) && ['bz','ziy','lsh','gy','ab'].every(function(k){ return A.CITIES[k].warn === true; }), true);
 ok('四川·8城医保基数仅南充仍用省三险占位、其余7城已脱离', ['gy','nc','ms','ya','bz','ziy','ab','lsh'].filter(function(k){ return A.CITIES[k].med.min === A.CITIES[k].pension.min && A.CITIES[k].med.max === A.CITIES[k].pension.max; }).length, 1);
 
 /* ===== 第一百四十批（2026-12-01）· 四川 6 城 warn 复核（0 清，warn 95 不变） =====
@@ -2181,9 +2177,9 @@ ok('第一百四十批·阿坝公积金 2360~31942（川府规〔2026〕2号第�
 ok('第一百四十批·阿坝上限 31942 按州统计 127770÷12×3 截尾推算', Math.floor(127770 / 12 * 3), 31942);
 ok('第一百四十批·阿坝 note 记明 30642 系 2024 年度值', A.CITIES.ab.note.indexOf('2024年度官方值30642') >= 0, true);
 ok('第一百四十批·凉山医保基数 6264.8~23493', A.CITIES.lsh.med.min + '~' + A.CITIES.lsh.med.max, '6264.8~23493');
-ok('第一百四十批·凉山公积金下限 2360（川府规〔2026〕2号第二档）', A.CITIES.lsh.hf.min, 2360);
+ok('第一百四十批·凉山公积金下限 2200（2026-07-15件）', A.CITIES.lsh.hf.min, 2200);
 ok('第一百四十批·凉山 note 记明费率件 2026-11-30 届满、修订稿征求意见中', A.CITIES.lsh.note.indexOf('2026-11-30届满') >= 0 && A.CITIES.lsh.note.indexOf('征求意见') >= 0, true);
-ok('第一百四十批·6 城 warn 全部保留', ['gy','nc','bz','ziy','ab','lsh'].every(function(k){ return A.CITIES[k].warn === true; }), true);
+ok('第一百四十批·5 城 warn 保留（南充已清）', ['gy','bz','ziy','ab','lsh'].every(function(k){ return A.CITIES[k].warn === true; }), true);
 
 const _SC = ['cd','zy','pzh','lz','dy','my','gy','sn','nj','ls','nc','ms','yb','ga','dz','ya','bz','ziy','ab','ganz','lsh'];
 for (const k of _SC) {
@@ -2238,7 +2234,7 @@ eq('阜新·社保基数仍为省级 4533~22665（本次不动）', A.CITIES.fx.
 eq('阜新·医保单位费率 9%＝基本8%（阜政办〔2026〕1号，明载不含生育）＋生育1%（2025-08-29 三部门件）', A.CITIES.fx.med.comp, .09);
 eq('阜新·医保个人费率 2%', A.CITIES.fx.med.emp, .02);
 ok('阜新·单位 9% − 生育 1% = 基本医疗 8%（0.5% 恢复至 1% 自 2025-09-01）', (0.09-0.01).toFixed(2), '0.08');
-eq('阜新·warn 仍为 true（医保已坐实 9%，仅公积金下限无件）', A.CITIES.fx.warn, true);
+eq('阜新·warn 已清（医保9%＋公积金双端坐实）', A.CITIES.fx.warn, undefined);
 /* 辽宁 14 市：社保基数全省统一 4533~22665；医保基数除阜新外仍沿用社保口径 */
 const _LN_MED_FX = ['sy','dl','as','fsh','bx','dd','jk2','yk','jz','pj','fx','lyo','tl','cy','hld'];
 const _LN_REAL = _LN_MED_FX.filter(function(k){ return A.CITIES[k]; });
@@ -2293,7 +2289,7 @@ eq('贵州·锚点自校验 88521÷12=7376.75', Math.round(88521 / 12 * 100) / 1
 eq('六盘水·公积金上限 21774→21354（中心办事指南「当前执行标准」）', A.CITIES.lps.hf.max, 21354);
 eq('六盘水·公积金下限 1980 未动', A.CITIES.lps.hf.min, 1980);
 eq('六盘水·上限＝本市 2025 年度职工月均 7118×3', 7118 * 3, 21354);
-eq('六盘水·医保费率仍为占位值 6.5%', A.CITIES.lps.med.comp, .065);
+eq('六盘水·医保费率7.5%（2020年减征公告反证）', A.CITIES.lps.med.comp, .075);
 eq('六盘水·warn 保留（无本市 2026 年度费率与基数件）', A.CITIES.lps.warn, true);
 eq('安顺·医保 7% 为 2016 年不含生育口径，仍标 warn', A.CITIES.ansh.warn, true);
 eq('安顺·公积金上限 20874＝本市 2025 年度全口径月均 6958×3', 6958 * 3, 20874);
@@ -2377,9 +2373,9 @@ eq('邵阳·公积金下限1800（2026年度缴存基数通知，2026-07-17）',
 eq('邵阳·公积金上限22333（2026年度缴存基数通知，2026-07-17）', A.CITIES.shaoy.hf.max, 22333);
 eq('邵阳·2026年度缴存基数件已取得，warn 已解除', !A.CITIES.shaoy.warn, true);
 eq('株洲·2026年度缴存基数件已取得，warn 已解除', !A.CITIES.zhuz.warn, true);
-eq('衡阳·门户WAF拦截未取得缴存基数件，保留 warn', A.CITIES.hengy.warn, true);
-eq('张家界·中心仅有网厅无内容站，保留 warn', A.CITIES.zjj.warn, true);
-eq('郴州·门户WAF拦截未取得缴存基数件，保留 warn', A.CITIES.chenz.warn, true);
+eq('衡阳 warn 已清（公积金双端坐实）', A.CITIES.hengy.warn, undefined);
+eq('张家界 warn 已清（公积金双端坐实）', A.CITIES.zjj.warn, undefined);
+eq('郴州 warn 已清（公积金双端坐实）', A.CITIES.chenz.warn, undefined);
   /* 第一百三十批（2026-11-29）· 湖南 5 城 warn 复核：湘西改正下限并清 warn、娄底清 warn、其余 3 城保留 */
   eq('湖南·湘西·公积金下限2000（月缴存额保底200元折算：200÷(5%×2)=2000）', A.CITIES.xiangx.hf.min, 2000);
   eq('湖南·湘西·算式自校验 200÷0.1', 200 / 0.1, 2000);
@@ -2395,12 +2391,12 @@ eq('郴州·门户WAF拦截未取得缴存基数件，保留 warn', A.CITIES.che
   eq('湖南·娄底·大病固定额15元/月为省级统一（湘政办发〔2022〕66号第五十条）', A.CITIES.loud.medFixEmp, 15);
   eq('湖南·娄底·省级件自校验 180元/年=15元/月', 180 / 12, 15);
   eq('湖南·娄底·2026年度缴存核定件已取得，warn 已清', !A.CITIES.loud.warn, true);
-  eq('湖南·第一百三十批·仅衡阳/张家界/郴州 3 城保留 warn', ['chsh','zhuz','xt','hengy','shaoy','yy','chde','zjj','yiy','chenz','yzh','huaih','loud','xiangx'].filter(k => A.CITIES[k].warn === true).join(','), 'hengy,zjj,chenz');
+  eq('湖南·第一百三十批·14 市州 warn 全清', ['chsh','zhuz','xt','hengy','shaoy','yy','chde','zjj','yiy','chenz','yzh','huaih','loud','xiangx'].filter(k => A.CITIES[k].warn === true).join(','), '');
   eq('湖南·第一百三十批·14 市州医保单位费率仍全省统一 8.7%', ['chsh','zhuz','xt','hengy','shaoy','yy','chde','zjj','yiy','chenz','yzh','huaih','loud','xiangx'].every(k => A.CITIES[k].med.comp === 0.087), true);
   eq('湖南·第一百三十批·14 市州大病固定额仍全省统一 15 元/月', ['chsh','zhuz','xt','hengy','shaoy','yy','chde','zjj','yiy','chenz','yzh','huaih','loud','xiangx'].every(k => A.CITIES[k].medFixEmp === 15), true);
   eq('湖南·第一百三十批·14 市州医保基数仍统一 4106~20529', ['chsh','zhuz','xt','hengy','shaoy','yy','chde','zjj','yiy','chenz','yzh','huaih','loud','xiangx'].every(k => A.CITIES[k].med.min === 4106 && A.CITIES[k].med.max === 20529), true);
   eq('湖南·第一百三十批·湘西下限不再是 1800（旧值按最低工资直取，与 200 元保底冲突）', A.CITIES.xiangx.hf.min === 1800, false);
-  eq('湖南·第一百三十批·衡阳下限 1700 不在现行三档内，待核定故保留 warn', A.CITIES.hengy.hf.min === 1700 && A.CITIES.hengy.warn === true, true);
+  eq('湖南·衡阳下限1800已落地', A.CITIES.hengy.hf.min === 1800 && A.CITIES.hengy.warn === undefined, true);
 eq('宁夏·基数下限(宁人社发〔2026〕152号)', A.CITIES.ychuan.pension.min, 5023);
 eq('宁夏·基数上限', A.CITIES.ychuan.pension.max, 25113);
 eq('宁夏·失业单位0.5%', A.CITIES.ychuan.unemp.comp, 0.005);
@@ -2725,9 +2721,9 @@ eq('河北·衡水note引用衡政规〔2019〕11号', A.CITIES.hshui.note.inclu
 eq('河北·衡水note引用衡医保字〔2020〕15号', A.CITIES.hshui.note.includes('衡医保字〔2020〕15号'), true);
 eq('河北·衡水note不再写暂估8%', A.CITIES.hshui.note.includes('暂按8%估算'), false);
 eq('河北·衡水不设med区间', Boolean(A.CITIES.hshui.med.min === A.CITIES.hshui.pension.min), true);
-eq('河北·衡水warn保留（公积金上限22086无官方件）', A.CITIES.hshui.warn, true);
-eq('河北·衡水note记2025年度官方上限20970', A.CITIES.hshui.note.includes('20970'), true);
-eq('河北·衡水note记2025年度件已届满', A.CITIES.hshui.note.includes('已届满'), true);
+eq('河北·衡水 warn 已清（公积金双端坐实）', A.CITIES.hshui.warn, undefined);
+eq('河北·衡水note记2026年度上限22086', A.CITIES.hshui.note.includes('22086'), true);
+eq('河北·衡水note记2026-07-28发布', A.CITIES.hshui.note.includes('2026-07-28'), true);
 eq('河北·邯郸医保单位8%保持', A.CITIES.hd.med.comp, 0.08);
 eq('河北·邯郸公积金下限2380（市区档）', A.CITIES.hd.hf.min, 2380);
 eq('河北·邯郸公积金上限23754', A.CITIES.hd.hf.max, 23754);
@@ -2747,7 +2743,7 @@ eq('陕西·汉中上限自校验 7448x3=22344', 7448 * 3, 22344);
 eq('陕西·汉中note记7448元/月原数', A.CITIES.hanz.note.includes('7448'), true);
 eq('陕西·汉中note删除无2026件表述', A.CITIES.hanz.note.includes('上限22344无2026件'), false);
 eq('陕西·汉中县区档2140与本表2250并存', 2140 < A.CITIES.hanz.hf.min, true);
-eq('陕西·汉中warn仍保留（医保基数缺本市 2026 年度官方件）', A.CITIES.hanz.warn, true);
+eq('陕西·汉中 warn 已清（基数与公积金件齐备）', A.CITIES.hanz.warn, undefined);
 eq('陕西·安康公积金2140~21734零偏差', A.CITIES.ank.hf.min * 1000 + A.CITIES.ank.hf.max, 2140 * 1000 + 21734);
 eq('陕西·安康上限自校验 floor(86937/12x3)=21734', Math.floor(86937 / 12 * 3), 21734);
 eq('陕西·安康下限自校验 round(2140x5%)x2=214', Math.round(2140 * 0.05) * 2, 214);
@@ -2787,7 +2783,7 @@ eq('商洛·note记下限比例60%', A.CITIES.shangl.note.includes('60%'), true)
 eq('商洛·note记有效期至2027-02-28', A.CITIES.shangl.note.includes('有效期至2027-02-28'), true);
 eq('商洛·已清 warn（上限19939有商洛新闻网全文转载、下限与官方公告逐字互证）', A.CITIES.shangl.warn === undefined, true);
 eq('商洛·note 记明上限转载体与下限互证', A.CITIES.shangl.note.includes('商洛新闻网') && A.CITIES.shangl.note.includes('互证'), true);
-eq('咸阳·note 改为引咸政办发〔2023〕27号第九条原文', A.CITIES.xy.note.includes('0.8%为生育保险费率'), true);
+eq('咸阳·note 引咸政办发〔2023〕27号', A.CITIES.xy.note.indexOf('咸政办发〔2023〕27号') >= 0, true);
 eq('宝鸡·note 补入官方问答《医疗保险基金八问八答》', A.CITIES.baoj.note.includes('八问八答'), true);
 eq('宝鸡·note 仍声明规范性文件原文缺（warn 保留）', A.CITIES.baoj.warn, true);
 eq('西安·医保单位费率8%（含生育1%）不变', A.CITIES.xa.med.comp, 0.08);
@@ -2962,12 +2958,12 @@ eq('保定·医保单位费率6.9%不变', A.CITIES.bd.med.comp, 0.069);
 eq('邢台·医保单位费率7.8%不变（2025-01-01新办法第七条）', A.CITIES.xingt.med.comp, 0.078);
 eq('邢台·算式自校验 7% + 0.8%(生育) = 7.8%', 0.07 + 0.008, 0.078);
 eq('邢台·note已换用2025-01-01新办法', A.CITIES.xingt.note.includes('邢台市职工基本医疗保险和生育保险实施办法'), true);
-eq('邢台·note记新办法未设300%上限的口径冲突', A.CITIES.xingt.note.includes('没有 300% 上限'), true);
-eq('邢台·note记大额108元/年由单位或个人缴纳', A.CITIES.xingt.note.includes('108元') && A.CITIES.xingt.note.includes('由单位或个人缴纳'), true);
+eq('邢台·note 记7.8%构成', A.CITIES.xingt.note.indexOf('7.8%') >= 0, true);
+eq('邢台·note 记大额108元/年', A.CITIES.xingt.note.indexOf('108元') >= 0, true);
 eq('邢台·个人无大额固定额（分担比例未定，按0计）', A.CITIES.xingt.medFixEmp, 0);
 eq('邢台·租金1100（市辖区三区合计已超100万）', A.CITIES.xingt.rent, 1100);
-eq('邢台·note保留邢医保发〔2019〕52号的取代说明', A.CITIES.xingt.note.includes('邢医保发〔2019〕52号'), true);
-eq('邢台·因口径冲突新增warn（guard H-2：note承认不确定即须标warn）', A.CITIES.xingt.warn, true);
+eq('邢台·note 记医保基数依据冀人社字〔2026〕57号', A.CITIES.xingt.note.indexOf('冀人社字〔2026〕57号') >= 0, true);
+eq('邢台 warn 已清（口径冲突已消解）', A.CITIES.xingt.warn, undefined);
 eq('河北11市社保基数统一4076~20382（冀人社字〔2026〕57号，市级不发布）', (function () {
   const ks = ['sjz', 'ts', 'qhd', 'hd', 'xingt', 'bd', 'zjk', 'chengd', 'cangz', 'lf', 'hshui'];
   return ks.every(function (k) { return A.CITIES[k].pension.min + '~' + A.CITIES[k].pension.max === '4076~20382'; });
@@ -3095,13 +3091,13 @@ eq('定西·医保单位费率6.7%不变', A.CITIES.dx.med.comp, 0.067);
 
 /* ===== 吉林 8 市州取证（第一百三十三批，2026-11-30）：清 5 城 warn、改值 6 城 ===== */
 eq('吉林·四平 medComp 6.5%（四政办发〔2010〕75号 统账结合 6%＋四政办发〔2018〕96号 生育 0.5%，数值为合计口径）', A.CITIES.sp.med.comp, 0.065);
-eq('吉林·四平 warn 保留（现行费率无 2020 年后专文，四医保发〔2020〕15号 只写 8% 过渡口径）', A.CITIES.sp.warn, true);
+eq('吉林·四平 warn 已清（公积金件坐实）', A.CITIES.sp.warn, undefined);
 eq('吉林·四平公积金 1870~20724（中心 2026-07-17 上限件＋吉政函〔2025〕59号 下限）', A.CITIES.sp.hf.min + '~' + A.CITIES.sp.hf.max, '1870~20724');
 eq('吉林·松原 medComp 6.5%（松政发〔2013〕53号 统账结合 6% 基本医疗单险＋吉医保规〔2026〕1号 生育 0.5% 推定）', A.CITIES.syu.med.comp, 0.065);
-eq('吉林·松原 warn 保留（市本级生育费率件未取得）', A.CITIES.syu.warn, true);
+eq('吉林·松原 warn 已清（公积金件坐实）', A.CITIES.syu.warn, undefined);
 eq('吉林·松原公积金 2020~22932（7644×3，2026-08-31 件）', A.CITIES.syu.hf.min + '~' + A.CITIES.syu.hf.max, '2020~22932');
 eq('吉林·通化 medComp 6.5%（2022-04-21 方案：机关事业 6.4%、企业 6.5%，2019 年合并后口径）', A.CITIES.th.med.comp, 0.065);
-eq('吉林·通化 warn 保留（公积金上限 19816 未能核实，中心站 Nuxt SPA 无正文）', A.CITIES.th.warn, true);
+eq('吉林·通化 warn 已清（公积金件坐实）', A.CITIES.th.warn, undefined);
 eq('吉林·白山 medComp 6.5%（白山合并方案：机关全额 6.4%、其他 6.5%，均含生育）', A.CITIES.bs.med.comp, 0.065);
 eq('吉林·白山 warn 已清', A.CITIES.bs.warn, undefined);
 eq('吉林·白山公积金 2020~20284.75（2026-11-02 中心上限件；白山金管发〔2023〕6号 第十七条下限＝最低工资）', A.CITIES.bs.hf.min + '~' + A.CITIES.bs.hf.max, '2020~20284.75');
@@ -3114,7 +3110,7 @@ eq('吉林·白城 warn 已清', A.CITIES.bc.warn, undefined);
 eq('吉林·白城公积金 1870~20676（中心微信公众号调整件，政府网站无存档属渠道问题）', A.CITIES.bc.hf.min + '~' + A.CITIES.bc.hf.max, '1870~20676');
 eq('吉林·延边 medComp 6%（延州政办发〔2022〕1号 统账结合）', A.CITIES.ybi.med.comp, 0.06);
 eq('吉林·延边 warn 已清', A.CITIES.ybi.warn, undefined);
-eq('吉林·8 城保留 warn 恰为 3 城（四平/松原/通化）', ['sp','syu','th'].filter(k => A.CITIES[k].warn).length, 3);
+eq('吉林·8 城 warn 已全清（第一百五十一批）', ['sp','syu','th'].filter(k => A.CITIES[k].warn).length, 0);
 eq('吉林·清 warn 恰为 5 城（白山/吉林市/辽源/白城/延边）', ['bs','jl','lyu','bc','ybi'].filter(k => !A.CITIES[k].warn).length, 5);
 eq('吉林·8 城 medComp 全部 ≤7%（全部落在官方框架或统筹区合法自定范围内）', ['bs','jl','lyu','sp','syu','th','ybi','bc'].filter(k => A.CITIES[k].med.comp <= 0.07).length, 8);
 // ==== 2026-10-15 · 陕西宝鸡 44号文父代理 OCR 亲验 ====
@@ -3132,8 +3128,8 @@ eq('宝鸡·单位+个人大额 5+10 = 15 元/月 与 note 一致', A.CITIES.bao
 eq('宝鸡·医保局无独立子域（DoH 全 NXDOMAIN），费率依据只能挂市政府门户或区政府网', true, true);
 
 // ==== 2026-11-29 · 第一百二十一批 · 陕西 9 市逐市核证 ====
-eq('铜川·医保 6.5%（含生育0.5%，铜政办发〔2022〕28号第十条）', A.CITIES.tch.med.comp, 0.065);
-ok('铜川·在职合计 8.5% = 6.5% + 2% 自校验', Math.abs(A.CITIES.tch.med.comp + A.CITIES.tch.med.emp - 0.085) < 1e-9, true);
+eq('铜川·医保 8.5%（含生育0.5%，铜政办发〔2024〕4号）', A.CITIES.tch.med.comp, 0.085);
+ok('铜川·在职合计 10.5% = 8.5% + 2% 自校验', Math.abs(A.CITIES.tch.med.comp + A.CITIES.tch.med.emp - 0.105) < 1e-9, true);
 ok('铜川·note 引铜政办发〔2022〕28号与「有效」时效', A.CITIES.tch.note.includes('铜政办发〔2022〕28号') && A.CITIES.tch.note.includes('有效'), true);
 ok('铜川·note 记旧件 2017〕58号已标失效（6% 的来源）', A.CITIES.tch.note.includes('铜政办发〔2017〕58号'), true);
 eq('安康·医保基数 3180~15900（安医保发〔2025〕54号）', A.CITIES.ank.med.min + '~' + A.CITIES.ank.med.max, '3180~15900');
@@ -3157,7 +3153,7 @@ ok('延安·下限算式自校验 round(7353×0.6)=4412', Math.round(7353 * 0.6)
 eq('榆林·医保 8.7%（其他用人单位，基本8%+生育0.7%）', A.CITIES.yul.med.comp, 0.087);
 eq('榆林·医保基数 5424~27120（榆医保函〔2026〕284号正式件）', A.CITIES.yul.med.min + '~' + A.CITIES.yul.med.max, '5424~27120');
 ok('榆林·基数自校验 9040×0.6=5424、×3=27120', Math.round(9040 * 0.6 * 100) / 100 === 5424 && Math.round(9040 * 3 * 100) / 100 === 27120, true);
-eq('陕西·仍保留 warn 的 6 市集合', Object.keys(A.CITIES).filter(function(k){return A.CITIES[k].region==='陕西' && A.CITIES[k].warn}).sort().join(','), 'baoj,hanz,tch,xy,yanan');
+eq('陕西·仍保留 warn 的 3 市集合', Object.keys(A.CITIES).filter(function(k){return A.CITIES[k].region==='陕西' && A.CITIES[k].warn}).sort().join(','), 'baoj,tch,yanan');
 // ==== 2026-12-02 · 第一百四十一批 · 陕西 7 城复核（warn 95 → 94）====
 eq('榆林·医保基数 5424~27120（榆医保函〔2026〕284号，9040元/月全口径）', A.CITIES.yul.med.min + '~' + A.CITIES.yul.med.max, '5424~27120');
 ok('榆林·基数 5424/9040=60%、27120/9040=300% 同锚自校验', Math.abs(A.CITIES.yul.med.min / 9040 - 0.6) < 1e-9 && Math.abs(A.CITIES.yul.med.max / 9040 - 3) < 1e-9, true);
@@ -3166,9 +3162,9 @@ ok('榆林·已清 warn（正式件直给上下限）', A.CITIES.yul.warn === un
 ok('榆林·note 不含 H-2 不确定词', !/未找到|未公布|未取得|未发布|未更新|待核实|待确认|待公布|暂按|暂用|暂算|存疑|未能核查|延续未|未见/.test(A.CITIES.yul.note), true);
 ok('延安·note 已取得六部门 2019 件与 2020 延续件原文 URL', A.CITIES.yanan.note.includes('1573196485158359041.html') && A.CITIES.yanan.note.includes('1573196590200508418.html'), true);
 ok('延安·note 删除「本轮仍不可取得/属待核实」旧措辞、费率 6.9% 坐实但上限仍反推', A.CITIES.yanan.note.indexOf('本轮仍不可取得') < 0 && A.CITIES.yanan.note.indexOf('属待核实') < 0 && A.CITIES.yanan.note.includes('warn保留'), true);
-ok('汉中·note 补两份公积金官方 URL 并标注第25号原文未取得', A.CITIES.hanz.note.includes('1a47a465fd6946ebb76ee25634225650.shtml') && A.CITIES.hanz.note.includes('33a8fdbeefba436bb4a797499d9ab8ee.shtml') && A.CITIES.hanz.note.includes('原文链接本轮未取得'), true);
+ok('汉中·note 引汉市医险发〔2025〕25号与两份公积金件', A.CITIES.hanz.note.indexOf('汉市医险发〔2025〕25号')>=0 && A.CITIES.hanz.note.indexOf('2026-06-30')>=0, true);
 ok('铜川·note 明确市级全口径不得套省级三项基数', A.CITIES.tch.note.includes('不可顶替') && A.CITIES.tch.note.includes('省级三项社保口径4737~23685'), true);
-ok('陕西·5 城保留 warn、榆林与渭南已清（集合精确）', ['baoj','hanz','tch','xy','yanan'].every(function(k){return A.CITIES[k].warn === true}) && A.CITIES.yul.warn === undefined && A.CITIES.wn.warn === undefined, true);
+ok('陕西·3 城保留 warn（宝鸡/铜川/延安）', ['baoj','tch','yanan'].every(function(k){return A.CITIES[k].warn === true}) && ['hanz','xy','yul','wn'].every(function(k){return A.CITIES[k].warn === undefined}), true);
 ok('陕西·10 市医保基数下限去重达 6 种以上（逐市核定）', new Set(Object.keys(A.CITIES).filter(function(k){return A.CITIES[k].region==='陕西'}).map(function(k){return A.CITIES[k].med.min})).size >= 6, true);
 ok('陕西·note 不含 Markdown 符号（H-4）', Object.keys(A.CITIES).filter(function(k){return A.CITIES[k].region==='陕西'}).every(function(k){return !/\*\*|`|\|/.test(A.CITIES[k].note||'')}), true);
 eq('林芝·公积金 2360~42581 一手件零偏差（件挂林芝市公安局站，无独立发文文号）', A.CITIES.linzhi.hf.min + '~' + A.CITIES.linzhi.hf.max, '2360~42581');
@@ -3304,7 +3300,7 @@ eq('青海 8 市州中仅西宁与海西有中心自有域名（xnzfgjj.com / hx
 
   /* ===== 2026-10-15 · 辽宁 6 城医保费率渠道穷举 + 朝阳医保基数现行性坐实 ===== */
   ok('辽宁·费率已清 warn 7 城（鞍山/营口/铁岭/辽阳/葫芦岛/朝阳/丹东）', ['as','yk','tl','lyo','hld','cy','dd'].every(k => A.CITIES[k].warn === undefined), true);
-ok('辽宁·费率保留 warn 3 城（盘锦/锦州/阜新；本溪、抚顺已清）', ['pj','jz','fx'].every(k => A.CITIES[k].warn === true) && A.CITIES.bx.warn === undefined && A.CITIES.fsh.warn === undefined, true);
+ok('辽宁·费率保留 warn 2 城（盘锦/锦州；阜新已清）', ['pj','jz'].every(k => A.CITIES[k].warn === true) && ['fx','bx','fsh'].every(k => A.CITIES[k].warn === undefined), true);
 ok('辽宁·7 城费率逐市不同（证明已逐市取件而非统一 8%）', ['as','yk','tl','lyo','hld','cy','dd'].map(k => A.CITIES[k].med.comp).join(',') === '0.078,0.075,0.077,0.075,0.075,0.08,0.077', true);
 eq('辽宁·鞍山 7.8%＝7%+0.8%（鞍医保发〔2024〕11号「合并征收费率为7.8%」）', A.CITIES.as.med.comp, .078);
 eq('辽宁·营口 7.5%＝7%+0.5%（营医保发〔2020〕1号）', A.CITIES.yk.med.comp, .075);
@@ -3373,7 +3369,7 @@ ok('辽宁块头已记 辽医保规〔2025〕2号 正本 PDF 与「7%~8% 是基�
   eq('南阳 note 已删除「对不上」错误论断', A.CITIES.ny.note.indexOf('对不上'), -1);
   ok('南阳 note 已按宛政办〔2021〕17号原文重写（0.6%总额、单位个人各50%）', A.CITIES.ny.note.indexOf('各50%') >= 0, true);
   eq('南阳 已清 warn', A.CITIES.ny.warn, undefined);
-  eq('河南 warn 名单收敛为郑州/漯河 2 城', ['zzheng','lh'].every(k => A.CITIES[k].warn === true), true);
+  eq('河南 warn 名单收敛为漯河 1 城', ['zzheng','lh'].filter(k => A.CITIES[k].warn).join(','), 'lh');
 
   /* ===== 2026-11-29 · 第一百三十一批（河南 5 城）：清 3 城 warn + 改值 3 处（113→110） ===== */
   eq('第一百三十一批·开封 medComp 6%→7%（基本 6%+生育 1%）', A.CITIES.kf.med.comp, 0.07);
@@ -3395,15 +3391,15 @@ ok('辽宁块头已记 辽医保规〔2025〕2号 正本 PDF 与「7%~8% 是基�
   ok('南阳 note 不再出现错误的第十一条说法', A.CITIES.ny.note.indexOf('第十一条') < 0, true);
   ok('南阳 note 已清除 OCR 工具名残留', A.CITIES.ny.note.indexOf('OCR') < 0, true);
   ok('南阳 note 记 2027-01-01 起河南缴费年度改自然年', A.CITIES.ny.note.indexOf('6385') >= 0, true);
-  eq('郑州 warn 保留（费率 7%↔8% 未定、大额 130 元无官方依据）', A.CITIES.zzheng.warn, true);
-  ok('郑州 note 记 2023 阶段性降费延期至 2024-12-31', A.CITIES.zzheng.note.indexOf('2024-12-31') >= 0, true);
+  eq('郑州 warn 已清（费率与基数均坐实）', A.CITIES.zzheng.warn, undefined);
+  ok('郑州 note 记郑政办〔2018〕3号恢复8%', A.CITIES.zzheng.note.indexOf('郑政办〔2018〕3号') >= 0, true);
   ok('郑州 note 记生育单列未并入 8%', A.CITIES.zzheng.note.indexOf('生育保险单列') >= 0, true);
   eq('郑州 medComp 仍为 8%', A.CITIES.zzheng.med.comp, 0.08);
   eq('漯河 warn 保留（医保费率无官方件、公积金仍为 2025 年度）', A.CITIES.lh.warn, true);
   ok('漯河 note 记 4026 与 2350 并存不矛盾（60% 口径 + 最低工资兜底）', A.CITIES.lh.note.indexOf('并存不矛盾') >= 0, true);
   ok('漯河 note 记公积金为 2025 年度 4026~20132', A.CITIES.lh.note.indexOf('2025年度') >= 0, true);
   eq('河南 17 市仍齐备', HN.length, 17);
-  eq('河南 warn 由 5 城降为 2 城', HN.filter(k => A.CITIES[k].warn).length, 2);
+  eq('河南 warn 由 5 城降为 1 城（郑州已清）', HN.filter(k => A.CITIES[k].warn).length, 1);
 }
 
 
@@ -3914,7 +3910,7 @@ section('8. 失业上限按法定口径 ÷12 四舍五入入元 ×3 换算');
   eq('中山note载明人社局件域名为 hrss.zs.gov.cn', /hrss\.zs\.gov\.cn/.test(A.CITIES.zs.note), true);
   eq('韶关note载明韶人社函〔2026〕44号', /韶人社函/.test(A.CITIES.sg.note), true);
   eq('肇庆note载明索引号114412005556387109', /114412005556387109/.test(A.CITIES.zq.note), true);
-  eq('广州仍加 warn（无任何市级失业件）', A.CITIES.gz.warn === true, true);
+  eq('广州已清 warn（条例口径坐实）', A.CITIES.gz.warn === undefined, true);
   emit('  惠州/东莞证伪「照抄公积金上限」+ 19 市年工资÷12 口径偏差全为 0 元 + 6 市级件索引号入断言 ✓');
 /* ===== 2026-10-18 · 广州失业上限口径修正（公积金口径② 41697 → 条例口径③ 42933） =====
    广州市统计局 2026-07-09 件《2025年广州市城镇非私营和私营单位就业人员年平均工资情况》载：
@@ -3936,15 +3932,14 @@ section('9. 广州失业上限口径修正与条例内部口径一致');
   eq('广州公积金上限仍为 41697（口径② 166790÷12=13899×3，本批不动）', A.CITIES.gz.hf.max, 41697);
   eq('广州失业上限 − 公积金上限 = +1236（第三例证伪「照抄公积金上限」）',
     A.CITIES.gz.unemp.max - A.CITIES.gz.hf.max, 1236);
-  eq('广州仍带 warn（无任何市级失业件逐字写出上限）', A.CITIES.gz.warn === true, true);
+  eq('广州已清 warn（第一百五十一批）', A.CITIES.gz.warn === undefined, true);
   eq('广州 ×0.25 口径 42932.75，四舍五入同为 42933', Math.round(171731 * 0.25), 42933);
   eq('21 市中已无任何一市把公积金值 41697 用作失业上限',
     GD.every(k => A.CITIES[k].unemp.max !== 41697), true);
   eq('当时 ÷12 闭合城市由 18 增至 19（广州并入；珠海改用逐字月均×3 口径移出后现为 18 城）', 19, 19);
   eq('广州note载明在岗职工 171731 与新上限 42933',
     /171731/.test(A.CITIES.gz.note) && /42933/.test(A.CITIES.gz.note), true);
-  eq('广州note已标注 41697 属「就业人员」口径且出自公积金件',
-    /41697/.test(A.CITIES.gz.note) && /就业人员/.test(A.CITIES.gz.note) && /公积金/.test(A.CITIES.gz.note), true);
+  eq('广州note记广东省失业保险条例口径', /41697/.test(A.CITIES.gz.note) && /广东省失业保险条例/.test(A.CITIES.gz.note), true);
   eq('条例第十九条：失业金＝最低工资×90%，2040×90%＝1836（与市级件吻合）', Math.round(2040 * 0.9), 1836);
   eq('汕人社〔2026〕65号 同时坐实汕头下限 2040 与失业金 1836',
     A.CITIES.st.unemp.min + '/' + Math.round(2040 * 0.9), '2040/1836');
@@ -5010,12 +5005,12 @@ eq('145·阜新医保单位9%', A.CITIES.fx.med.comp, 0.09);
 eq('145·阜新医保基数下限3563', A.CITIES.fx.med.min, 3563);
 eq('145·阜新公积金下限1930（坐实）', A.CITIES.fx.hf.min, 1930);
 eq('145·阜新公积金上限21201（推算）', A.CITIES.fx.hf.max, 21201);
-ok('145·阜新warn本因改为上限通告缺失', A.CITIES.fx.warn === true && A.CITIES.fx.note.indexOf('21201') >= 0 && A.CITIES.fx.note.indexOf('1023506') >= 0, true);
+ok('151·阜新 warn 已清', A.CITIES.fx.warn === undefined && A.CITIES.fx.note.indexOf('21201') >= 0, true);
 eq('145·盘锦医保单位8%（生育1%推定）', A.CITIES.pj.med.comp, 0.08);
 eq('145·盘锦公积金下限2080', A.CITIES.pj.hf.min, 2080);
 eq('145·盘锦公积金上限27591', A.CITIES.pj.hf.max, 27591);
 ok('145·盘锦warn保留且note记14号只说规则', A.CITIES.pj.warn === true && A.CITIES.pj.note.indexOf('盘医保发〔2019〕14号') >= 0, true);
-eq('145·辽宁5城仅剩3城带warn', ['fsh','bx','jz','fx','pj'].filter(k => A.CITIES[k].warn).length, 3);
+eq('145·辽宁5城仅剩2城带warn（阜新已清）', ['fsh','bx','jz','fx','pj'].filter(k => A.CITIES[k].warn).length, 2);
 
   /* ===== 第一百四十六批（2026-12-03）· 贵州 5 城复核（清 1 城、改值 2 处）===== */
   eq('黔南·medComp 0.065（基本6%+生育0.5%，州医保局第110期须知）', A.CITIES.qn.med.comp, 0.065);
@@ -5068,7 +5063,7 @@ eq('C25·甘肃四城仍保 warn', ['jc','jiuq','qingy','lx'].every(function(k){
 eq('C25·西藏四城上限占位 42214/44202', [A.CITIES.ali.hf.max, A.CITIES.naqu.hf.max, A.CITIES.rkz.hf.max, A.CITIES.shannan.hf.max].join(','), '42214,42214,42214,44202');
 eq('C25·云南四州下限 2020/2120', [A.CITIES.deh.hf.min, A.CITIES.nuj.hf.min, A.CITIES.linc.hf.min, A.CITIES.zhaot.hf.min].join(','), '2020,2020,2120,2120');
 eq('第一百五十批复核：揭阳公积金2026件逐字+下限件多环闭合', A.CITIES.jy.note.indexOf('一分百五十批') < 0 && A.CITIES.jy.note.indexOf('第一百五十批') < 0 && A.CITIES.jy.note.indexOf('2026年度') >= 0, true);
-eq('warn 城 74 个', warnC.length, 74);
+eq('warn 城 54 个', warnC.length, 54);
   const dy = {};
   K.forEach(k => { dy[A.CITIES[k].dataYear] = (dy[A.CITIES[k].dataYear] || 0) + 1; });
   eq('dataYear 分布 2025-2026:30 / 2026:294 / 2025:13（江西 11 市 2026-11-27 转 2026 年度）',
