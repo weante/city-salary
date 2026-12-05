@@ -1220,7 +1220,7 @@ for (const k of _HN) {
   eq('海南·' + A.CITIES[k].name + ' 医保基数同口径 24762', A.CITIES[k].med.max, 24762);
   eq('海南·' + A.CITIES[k].name + ' dataYear 2026（71号文已落地）', A.CITIES[k].dataYear, '2026');
   eq('海南·' + A.CITIES[k].name + ' dataNext null（无待公布年度）', A.CITIES[k].dataNext, null);
-  eq('海南·' + A.CITIES[k].name + ' 医保单位 6.5%（已含生育、对生育保险不再另征；阶段性降费至2026-12-31）', A.CITIES[k].med.comp, 0.065);
+  eq('海南·' + A.CITIES[k].name + ' 医保单位 6.35%（法定 6.5% 中刚性平移 0.15 个百分点用作长护险单位费率，琼医保规〔2025〕4号第九条）', A.CITIES[k].med.comp, 0.0635);
   eq('海南·' + A.CITIES[k].name + ' 工伤一类基准 0.15%（琼人社规〔2026〕2号，全国最低）', A.CITIES[k].inj.comp, 0.0015);
   eq('海南·' + A.CITIES[k].name + ' warn 保留（阶段性降费 2026-12-31 到期、无延续件）', A.CITIES[k].warn, true);
   eq('海南·' + A.CITIES[k].name + ' note 已剔除查无此件的琼医保〔2024〕48号', /琼医保〔2024〕48号/.test(A.CITIES[k].note), false);
@@ -2594,7 +2594,7 @@ eq('海南·基数下限(琼人社发〔2026〕71号)', A.CITIES.haik.pension.mi
 eq('海南·基数上限', A.CITIES.haik.pension.max, 24762);
 eq('海南·下限/60% 与上限/300% 精确相等（同件自校验）', 4952.4 / 0.6 === 24762 / 3, true);
 eq('海南·工伤一类0.15%（全国最低）', A.CITIES.haik.inj.comp, 0.0015);
-eq('海口·医保单位6.5%（全省统一）', A.CITIES.haik.med.comp, 0.065);
+eq('海口·医保单位6.35%（6.5% 中平移 0.15pp 作长护险单位费率）', A.CITIES.haik.med.comp, 0.0635);
 eq('海口·公积金上限30452.67', A.CITIES.haik.hf.max, 30452.67);
 eq('海口·租金1500', A.CITIES.haik.rent, 1500);
 eq('三亚·租金800（户籍80.3万）', A.CITIES.sanya.rent, 800);
@@ -5998,6 +5998,78 @@ section('36. 导出 PDF 过页重复修复 + 趋势图强制落在第二页');
 
   emit(' 导出 PDF 过页重复已修复：趋势图整块落在第 2 页，页与页零重叠（数值不变）✓');
 })();
+
+/* ---------- 第一百五十四批：A 类省份长护险铺开（2026-12-06） ----------
+   判定依据：ltc 字段在计算器里一律「个人缴费基数 pB × 费率」从工资扣（calculator.html calcDeductions），
+   所以只给「省级文件明确个人缴费基数为本人工资收入、与基本医保同步同基数征缴」的省份建字段；
+   「从医保个人账户代扣/划转」的省（B 类）与「扣缴渠道未明确」的省（C 类）一律不建，
+   否则会把到手现金算少。单位侧：仅海南为刚性平移（医保单位费率同步下调 0.15pp），
+   其余省为「结余充足/经批准方可平移」的附条件条款，故 comp 置空避免重复计单位成本。 */
+const _LTC_A = {
+  '四川': 21, '贵州': 9, '广西': 13, '福建': 9,
+  '安徽': 16, '湖北': 13, '湖南': 14, '海南': 4,
+};
+eq('长护险·全库建 ltc 字段的城市数 103（既有 5 + 新增 98）',
+  Object.keys(A.CITIES).filter(k => A.CITIES[k].ltc).length, 103);
+for (const prov of Object.keys(_LTC_A)) {
+  const ks = Object.keys(A.CITIES).filter(k => A.CITIES[k].region === prov && A.CITIES[k].ltc);
+  eq('长护险·' + prov + ' 建字段城市数 ' + _LTC_A[prov], ks.length, _LTC_A[prov]);
+  eq('长护险·' + prov + ' 个人费率统一 0.15%',
+    new Set(ks.map(k => A.CITIES[k].ltc.emp)).size, 1);
+  eq('长护险·' + prov + ' 个人费率值为 0.0015', ks.length && A.CITIES[ks[0]].ltc.emp, 0.0015);
+}
+/* 个人侧 0.15%，与赣/宁/新/辽/吉/渝等省 0.15% 一致；吉林总费率 0.25%（各 0.125%）不在此列 */
+eq('长护险·四川成都 ltc 个人 0.15%', A.CITIES.cd.ltc.emp, 0.0015);
+eq('长护险·贵州贵阳 ltc 个人 0.15%', A.CITIES.guiy.ltc.emp, 0.0015);
+eq('长护险·湖北武汉 ltc 个人 0.15%', A.CITIES.wuha.ltc.emp, 0.0015);
+eq('长护险·湖南长沙 ltc 个人 0.15%', A.CITIES.chsh.ltc.emp, 0.0015);
+eq('长护险·安徽合肥 ltc 个人 0.15%', A.CITIES.hef.ltc.emp, 0.0015);
+eq('长护险·福建福州 ltc 个人 0.15%', A.CITIES.fz.ltc.emp, 0.0015);
+eq('长护险·广西南宁 ltc 个人 0.15%', A.CITIES.nn.ltc.emp, 0.0015);
+/* 非海南的 A 类：单位侧 comp 必须为空（附条件平移，不得与未下调的 med.comp 双算） */
+eq('长护险·非海南 A 类省份 comp 一律置空（避免单位成本重复计算）',
+  Object.keys(A.CITIES).filter(k => A.CITIES[k].ltc && A.CITIES[k].region !== '海南'
+    && !['sz', 'dg', 'zh', 'qy', 'bh'].includes(k)
+    && A.CITIES[k].ltc.comp !== undefined).length, 0);
+/* 海南：琼医保规〔2025〕4号第九条为刚性平移，单位 0.15% + 医保单位费率降 0.15pp */
+for (const k of ['haik', 'sanya', 'ssha', 'danz']) {
+  eq('长护险·海南 ' + A.CITIES[k].name + ' 单位侧 0.15%', A.CITIES[k].ltc.comp, 0.0015);
+  eq('长护险·海南 ' + A.CITIES[k].name + ' 医保单位费率 6.35%（6.5%−0.15pp 平移）', A.CITIES[k].med.comp, 0.0635);
+  eq('长护险·海南 ' + A.CITIES[k].name + ' note 载刚性平移依据', /琼医保规〔2025〕4号/.test(A.CITIES[k].note), true);
+}
+/* B 类（从医保个人账户代扣/划转）必须不建字段 */
+eq('长护险·甘肃（甘政办发〔2026〕70号 个人账户代扣）不建字段',
+  ['lzh', 'jiuq', 'qingy', 'by', 'zyq'].filter(k => A.CITIES[k].ltc).length, 0);
+eq('长护险·云南（云政办规〔2025〕9号 个人账户代扣）不建字段',
+  ['km', 'dali', 'deh', 'linc', 'nuj', 'wens', 'zhaot'].filter(k => A.CITIES[k].ltc).length, 0);
+eq('长护险·吉林（吉政办发〔2026〕3号 个人账户划转、总费率仅 0.25%）不建字段',
+  ['cc', 'jl', 'sp', 'syu', 'th'].filter(k => A.CITIES[k].ltc).length, 0);
+eq('长护险·黑龙江（黑医保规〔2026〕3号 强制从个人账户划转）不建字段',
+  ['heb', 'qqhe', 'jms', 'dq'].filter(k => A.CITIES[k].ltc).length, 0);
+eq('长护险·内蒙古（内政办发〔2025〕50号 个人账户可代缴）不建字段',
+  ['hhht', 'baot', 'tongliao'].filter(k => A.CITIES[k].ltc).length, 0);
+eq('长护险·山东（鲁政办字〔2025〕193号 地市从个人账户代扣）不建字段',
+  ['jn', 'qd', 'yt'].filter(k => A.CITIES[k].ltc).length, 0);
+eq('长护险·江苏（各市定额 20~30 元/年从个人账户划转）不建字段',
+  ['nanj', 'su', 'wx'].filter(k => A.CITIES[k].ltc).length, 0);
+/* C 类（扣缴渠道未明确）必须不建字段 */
+eq('长护险·新疆/山西/陕西/河北/河南/重庆（渠道未明确）不建字段',
+  ['wlmq', 'ty', 'xa', 'sjz', 'zzheng', 'cq'].filter(k => A.CITIES[k].ltc).length, 0);
+/* 上海个人零缴费、天津现行「寄居」大额医疗救助费，均不建字段 */
+eq('长护险·上海（沪府办规〔2025〕19号 个人不缴、从统筹基金按季调剂）不建字段', A.CITIES.sh.ltc, undefined);
+eq('长护险·天津（现行 90 元/年从大额医疗救助费划出）不建字段', A.CITIES.tj.ltc, undefined);
+/* 桂林市级文件为个人账户扣缴（B 类），与自治区文本冲突，按市级件不建字段 */
+eq('长护险·桂林（市级件为个人账户扣缴）不建字段', A.CITIES.gl.ltc, undefined);
+eq('长护险·桂林医保单位费率仍 7.3%（不受长护险影响）', A.CITIES.gl.med.comp, 0.073);
+/* 既有 5 城不受影响 */
+eq('长护险·深圳 0.125% 双侧保持', A.CITIES.sz.ltc.emp === 0.00125 && A.CITIES.sz.ltc.comp === 0.00125, true);
+eq('长护险·东莞/珠海/清远/北海 0.15% 双侧保持',
+  ['dg', 'zh', 'qy', 'bh'].every(k => A.CITIES[k].ltc.emp === 0.0015 && A.CITIES[k].ltc.comp === 0.0015), true);
+/* note 说明必须落地（新增 94 城 + 海南 4 城） */
+eq('长护险·新增城市的 note 均载「长护险单位与个人各0.15%」与代扣口径',
+  Object.keys(A.CITIES).filter(k => A.CITIES[k].ltc && A.CITIES[k].region !== '海南'
+    && A.CITIES[k].region !== '广东' && A.CITIES[k].region !== '广西')
+    .every(k => /长护险单位与个人各0\.15%/.test(A.CITIES[k].note)), true);
 
 /* =========================================================
    汇总
