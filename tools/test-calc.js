@@ -1223,7 +1223,7 @@ for (const k of _HN) {
   eq('海南·' + A.CITIES[k].name + ' 医保单位 6.5%（已含生育、对生育保险不再另征；阶段性降费至2026-12-31）', A.CITIES[k].med.comp, 0.065);
   eq('海南·' + A.CITIES[k].name + ' 工伤一类基准 0.15%（琼人社规〔2026〕2号，全国最低）', A.CITIES[k].inj.comp, 0.0015);
   eq('海南·' + A.CITIES[k].name + ' warn 保留（阶段性降费 2026-12-31 到期、无延续件）', A.CITIES[k].warn, true);
-  eq('海南·' + A.CITIES[k].name + ' note 已剔除查无此件的琼医保〔2024〕48号', /48号/.test(A.CITIES[k].note), false);
+  eq('海南·' + A.CITIES[k].name + ' note 已剔除查无此件的琼医保〔2024〕48号', /琼医保〔2024〕48号/.test(A.CITIES[k].note), false);
   eq('海南·' + A.CITIES[k].name + ' note 写明 6.5% 已含生育、不另征生育保险费', /已含生育、对生育保险不再另外征收生育保险费/.test(A.CITIES[k].note), true);
   eq('海南·' + A.CITIES[k].name + ' note 标出降费起止与到期复核', /自2024-07-01起由8\.5%阶段性降至6\.5%/.test(A.CITIES[k].note) && /有效期至2026-12-31/.test(A.CITIES[k].note), true);
   eq('海南·' + A.CITIES[k].name + ' note 公积金引省级 2026-06-26 通告（索引号 42820293-0/2026-40102）', /42820293-0\/2026-40102/.test(A.CITIES[k].note), true);
