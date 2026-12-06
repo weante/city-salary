@@ -6009,8 +6009,8 @@ const _LTC_A = {
   '四川': 21, '贵州': 9, '广西': 13, '福建': 9,
   '安徽': 16, '湖北': 13, '湖南': 14, '海南': 4,
 };
-eq('长护险·全库建 ltc 字段的城市数 103（既有 5 + 新增 98）',
-  Object.keys(A.CITIES).filter(k => A.CITIES[k].ltc).length, 103);
+eq('长护险·全库建 ltc 字段的城市数 107（既有 5 + A 类 98 + B 类账户划扣 4）',
+  Object.keys(A.CITIES).filter(k => A.CITIES[k].ltc).length, 107);
 for (const prov of Object.keys(_LTC_A)) {
   const ks = Object.keys(A.CITIES).filter(k => A.CITIES[k].region === prov && A.CITIES[k].ltc);
   eq('长护险·' + prov + ' 建字段城市数 ' + _LTC_A[prov], ks.length, _LTC_A[prov]);
@@ -6047,9 +6047,9 @@ eq('长护险·吉林（吉政办发〔2026〕3号 个人账户划转、总费�
 eq('长护险·黑龙江（黑医保规〔2026〕3号 强制从个人账户划转）不建字段',
   ['heb', 'qqhe', 'jms', 'dq'].filter(k => A.CITIES[k].ltc).length, 0);
 eq('长护险·内蒙古（内政办发〔2025〕50号 个人账户可代缴）不建字段',
-  ['hhht', 'baot', 'tongliao'].filter(k => A.CITIES[k].ltc).length, 0);
+  ['baot', 'tongliao'].filter(k => A.CITIES[k].ltc).length, 0);
 eq('长护险·山东（鲁政办字〔2025〕193号 地市从个人账户代扣）不建字段',
-  ['jn', 'qd', 'yt'].filter(k => A.CITIES[k].ltc).length, 0);
+  ['jn', 'qd'].filter(k => A.CITIES[k].ltc).length, 0);
 eq('长护险·江苏（各市定额 20~30 元/年从个人账户划转）不建字段',
   ['nanj', 'su', 'wx'].filter(k => A.CITIES[k].ltc).length, 0);
 /* C 类（扣缴渠道未明确）必须不建字段 */
@@ -6068,8 +6068,58 @@ eq('长护险·东莞/珠海/清远/北海 0.15% 双侧保持',
 /* note 说明必须落地（新增 94 城 + 海南 4 城） */
 eq('长护险·新增城市的 note 均载「长护险单位与个人各0.15%」与代扣口径',
   Object.keys(A.CITIES).filter(k => A.CITIES[k].ltc && A.CITIES[k].region !== '海南'
-    && A.CITIES[k].region !== '广东' && A.CITIES[k].region !== '广西')
+    && A.CITIES[k].region !== '广东' && A.CITIES[k].region !== '广西'
+    && A.CITIES[k].ltc.pay !== 'account')
     .every(k => /长护险单位与个人各0\.15%/.test(A.CITIES[k].note)), true);
+
+/* ---------- 第一百五十五批：B 类「从医保个人账户划扣」城市（2026-12-06） ----------
+   ltc 默认按「个人缴费基数 × 费率」从工资扣，会让到手现金变少。本批新增
+   city.ltc.pay === "account" 语义：个人侧仍显示费率，但不计入个人社保合计、
+   不作税前扣除，明细与工资条只作说明；city.ltc.base === "med" 时基数改用医保基数 mB。
+   只落「一手件明确 + 2026 年内已在缴 + 个人从医保个人账户划扣」四城：
+     烟台 0.125%（基数＝本人职工医保缴费基数）、聊城 0.125%、
+     呼和浩特 0.2%（基数＝本人基本医保缴费基数）、武威 0.15%。 */
+const _LTCB = { yt: 0.00125, lc: 0.00125, hhht: 0.002, ww: 0.0015 };
+for (const k of Object.keys(_LTCB)) {
+  eq('长护险B类·' + A.CITIES[k].name + ' 建 ltc 字段', !!A.CITIES[k].ltc, true);
+  eq('长护险B类·' + A.CITIES[k].name + ' 个人费率', A.CITIES[k].ltc.emp, _LTCB[k]);
+  eq('长护险B类·' + A.CITIES[k].name + ' 标记为个人账户划扣', A.CITIES[k].ltc.pay, 'account');
+  eq('长护险B类·' + A.CITIES[k].name + ' 单位侧为空（附条件平移，不重复计单位成本）', A.CITIES[k].ltc.comp, undefined);
+  eq('长护险B类·' + A.CITIES[k].name + ' note 载长护险口径', /长护险/.test(A.CITIES[k].note), true);
+}
+eq('长护险B类·烟台以本人职工医保缴费基数为基数', A.CITIES.yt.ltc.base, 'medBase');
+eq('长护险B类·呼和浩特以本人基本医保缴费基数为基数', A.CITIES.hhht.ltc.base, 'medBase');
+eq('长护险B类·聊城/武威未另定基数（沿用养老基数口径）',
+  [A.CITIES.lc.ltc.base, A.CITIES.ww.ltc.base].every(v => v === undefined), true);
+eq('长护险B类·账户划扣城市仅这四座',
+  Object.keys(A.CITIES).filter(k => A.CITIES[k].ltc && A.CITIES[k].ltc.pay === 'account').sort().join(','), 'hhht,lc,ww,yt');
+
+/* 语义验证：账户划扣不得减少到手现金 */
+(function () {
+  A.selectCity('yt');
+  A._check('childOn', false); A._check('eduOn', false); A._check('houseOn', false);
+  A._check('elderlyOn', false); A._check('medicalOn', false);
+  A._setMany({ salary: 20000, month: 7, startMonth: 1, bonus: 0,
+    pBase: 20000, mBase: 20000, uBase: 20000, mtBase: 20000, ijBase: 20000, hfBase: 20000 });
+  A._check('ltcOn', false); A.calc();
+  const before = A._num('resSI');
+  A._check('ltcOn', true); A.calc();
+  const after = A._num('resSI');
+  eq('长护险B类·烟台账户划扣不计入个人社保合计', after, before);
+})();
+
+/* B 类其余城市仍不建字段 */
+eq('长护险B类·山东其余市不建字段',
+  ['jn', 'qd', 'wf', 'zb', 'jng', 'rz', 'zz', 'wh', 'biz', 'dez', 'dyy', 'ta', 'ly', 'hez']
+    .filter(k => A.CITIES[k].ltc).length, 0);
+eq('长护险B类·甘肃其余市州不建字段（仅武威已落地）',
+  Object.keys(A.CITIES).filter(k => A.CITIES[k].region === '甘肃' && k !== 'ww' && A.CITIES[k].ltc).length, 0);
+eq('长护险B类·吉林各市州不建字段（2026 年无城市实际开征）',
+  Object.keys(A.CITIES).filter(k => A.CITIES[k].region === '吉林' && A.CITIES[k].ltc).length, 0);
+eq('长护险B类·黑龙江全省不建字段（2026 年无城市实际开征）',
+  Object.keys(A.CITIES).filter(k => A.CITIES[k].region === '黑龙江' && A.CITIES[k].ltc).length, 0);
+eq('长护险B类·江苏各市定额不建字段',
+  Object.keys(A.CITIES).filter(k => A.CITIES[k].region === '江苏' && A.CITIES[k].ltc).length, 0);
 
 /* =========================================================
    汇总
